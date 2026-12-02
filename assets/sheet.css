@@ -560,8 +560,11 @@ svg.blank .kept .slot, svg.blank .slot.kept { display: none; }
   path.a-grow, rect.a-grow, g.a-grow > rect, g.a-grow > path { transform-origin: left center; animation: grow .5s cubic-bezier(.3, .8, .3, 1) var(--a) both; }
   g.a-grow > :not(rect):not(path):not(title) { animation: appear .4s ease calc(var(--a) + .25s) both; }
 }
-/* A big name's ring is only ever seen while the sheet draws itself in. */
+/* A big name's ring is only ever seen while the sheet draws itself in. It is left out of a print
+   altogether: an invisible shape over the line can still make a printer treat that part of the page
+   as see-through, which some office printers print unevenly. */
 .ripple { fill: none; stroke-width: 2; opacity: 0; }
+@media print { .ripple { display: none; } }
 /* Once the drawing has finished, or for the picture of a shared link or a poster view, every
    part shows as it is, at once. */
 :root.drawn svg.timed *, :root.drawn .layer-base, :root.drawn .layer-over, :root.drawn .route, :root.drawn .branch,
