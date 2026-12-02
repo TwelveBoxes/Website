@@ -83,16 +83,19 @@ html { scrollbar-gutter: stable; }
 .site-nav .more[open] summary::after { transform: translateY(0) rotate(-135deg); }
 .site-nav .menu {
   position: absolute; right: 0; top: calc(100% + 12px); z-index: 50;
-  display: grid; grid-template-columns: repeat(2, max-content); gap: 0 36px; padding: 18px 24px 16px;
+  display: grid; grid-template-columns: repeat(2, max-content); gap: 14px 36px; padding: 18px 24px 16px;
   color: var(--ink); background: var(--paper); border-radius: 3px;
   box-shadow: 0 1px 1px rgb(0 0 0 / .08), 0 10px 30px rgb(0 0 0 / .18);
 }
 .site-nav .menu p { margin: 0 0 6px; font-size: 9.5px; font-weight: 600; letter-spacing: .2em; font-stretch: 88%; text-transform: uppercase; color: var(--ink3); }
-.site-nav .menu a { display: block; padding: 3px 0; font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 16; font-size: 19px; color: inherit; text-decoration: none; }
+.site-nav .menu a, .site-nav .menu .soon { display: block; padding: 3px 0; font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 16; font-size: 19px; color: inherit; text-decoration: none; }
+/* A sheet that is not finished yet: its name, faded, with no link (LIVE in assets/site.js). */
+.site-nav .menu .soon { color: var(--ink4); cursor: default; }
+.site-nav .menu .menu-note { grid-column: 1 / -1; margin: 0; font-family: var(--serif); font-style: italic; font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink2); }
 .site-nav .menu a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .site-nav .menu a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 /* Under the sheets in the menu: the link to the About page, across both columns. */
-.site-nav .menu a.menu-foot { grid-column: 1 / -1; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--hair);
+.site-nav .menu a.menu-foot { grid-column: 1 / -1; padding-top: 12px; border-top: 1px solid var(--hair);
   font-family: var(--sans); font-size: 11px; font-weight: 600; font-variation-settings: normal; letter-spacing: .16em; text-transform: uppercase; color: var(--ink3); }
 .site-nav .menu a.menu-foot:hover { color: var(--ink); }
 
@@ -115,8 +118,8 @@ html { scrollbar-gutter: stable; }
 @media (max-width: 520px) {
   .site-nav { position: relative; }
   .site-nav .more { position: static; }
-  .site-nav .menu { left: 20px; right: 20px; top: 100%; margin-top: 6px; grid-template-columns: 1fr 1fr; gap: 0 20px; padding: 16px 18px 14px; }
-  .site-nav .menu a { font-size: 17px; }
+  .site-nav .menu { left: 20px; right: 20px; top: 100%; margin-top: 6px; grid-template-columns: 1fr 1fr; gap: 14px 20px; padding: 16px 18px 14px; }
+  .site-nav .menu a, .site-nav .menu .soon { font-size: 17px; }
 }
 
 /* On a phone a sheet shrinks to fit the screen, as a preview. Printing still uses the full page size. */
@@ -124,14 +127,45 @@ html { scrollbar-gutter: stable; }
   .canvas svg { min-width: 0; }
 }
 
-/* On a touch screen the drawing zooms inside its frame (assets/site.js). One finger scrolls the
-   page until the drawing is zoomed, and then it moves the drawing instead. */
+/* The drawing zooms inside its frame (assets/site.js). On a touch screen one finger scrolls the
+   page until the drawing is zoomed, and then it moves the drawing instead. With a mouse, a zoomed
+   drawing is dragged with a hand. */
+.canvas { position: relative; }
+.canvas svg { transform-origin: 0 0; }
+.canvas.zoomed { overflow: hidden; }
+:root:not(.touch) .canvas.zoomed svg { cursor: grab; }
+:root:not(.touch) .canvas.dragging svg { cursor: grabbing; }
 .touch .canvas { overflow: hidden; touch-action: pan-y; }
 .touch .canvas.zoomed { touch-action: none; }
-.touch .canvas svg { transform-origin: 0 0; }
 .zoom-hint { margin: -4px 0 10px; font-size: 11px; letter-spacing: .04em; text-align: right; opacity: .6; }
+/* "Whole sheet", in the frame's top right corner while the drawing is zoomed. */
+.fitbtn { display: none; position: absolute; z-index: 2; top: 10px; right: 10px; padding: 8px 14px; border: 0; border-radius: 999px;
+  background: rgb(0 0 0 / .6); color: #fff; font: 600 11px/1 var(--sans); letter-spacing: .14em; font-stretch: 88%; text-transform: uppercase; cursor: pointer; }
+.fitbtn:hover { background: rgb(0 0 0 / .8); }
+.canvas.zoomed .fitbtn { display: block; }
+/* Full screen (site.js): the sheet's frame covers the screen, the page under it cannot scroll,
+   and a round × in the corner closes it. "Whole sheet" sits beside the ×. */
+:root.explore, :root.explore body { overflow: hidden; scrollbar-gutter: auto; }
+.canvas.exploring { position: fixed; inset: 0; z-index: 70; overflow: hidden; border-radius: 0; box-shadow: none; touch-action: none; }
+.canvas.exploring svg { min-width: 0; }
+.canvas.exploring .fitbtn { top: calc(10px + env(safe-area-inset-top, 0px)); right: 64px; height: 44px; padding: 0 16px; }
+.explore-close { display: none; }
+:root.explore .explore-close {
+  display: grid; place-items: center; position: fixed; z-index: 75; top: calc(10px + env(safe-area-inset-top, 0px)); right: 10px;
+  width: 44px; height: 44px; padding: 0 0 3px; border: 0; border-radius: 50%; background: rgb(0 0 0 / .55); color: #fff;
+  font: 28px/1 system-ui, sans-serif; cursor: pointer;
+}
+/* A phone shows a note in a card at the foot of the screen when a name is tapped (site.js). */
+.tap-note { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 80;
+  max-width: 560px; margin: 0 auto; padding: 14px 46px 15px 16px; border-radius: 4px;
+  color: var(--ink); background: var(--paper); box-shadow: 0 2px 4px rgb(0 0 0 / .12), 0 14px 40px rgb(0 0 0 / .28); }
+.tap-note[hidden] { display: none; }
+.tap-note b { display: block; margin: 0 0 4px; font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 16; font-size: 20px; line-height: 1.15; }
+.tap-note p { margin: 0; font-family: var(--serif); font-size: 15px; line-height: 1.45; color: var(--ink2); }
+.tap-note button { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; border: 0; background: none;
+  font-size: 24px; line-height: 1; color: var(--ink3); cursor: pointer; }
 
 @media print {
-  .site-nav, .site-foot, .zoom-hint { display: none !important; }
+  .site-nav, .site-foot, .zoom-hint, .tap-note, .fitbtn, .explore-close { display: none !important; }
   .canvas svg { transform: none !important; }
 }

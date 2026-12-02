@@ -261,12 +261,19 @@
       for (const k in attrs) s.setAttribute(k, attrs[k]);
       return s;
     };
+    // Above the sheet, on the right: Replay, which draws the sheet in again (draw). On a phone,
+    // site.js puts its zoom hint beside it.
+    const icon = svg({ viewBox: "0 0 16 16", "aria-hidden": "true" });
+    icon.innerHTML = '<path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M3.6 1.4v3.2h3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    const tools = html("div", { class: "sheet-tools" },
+      html("button", { type: "button", class: "replay", title: "Draw the sheet again", "aria-label": "Replay the drawing" }, icon, html("span", { class: "label" }, "Replay")));
     const filled = svg({ id: "sheet", viewBox: "0 0 1000 1300", role: "img", "aria-label": cfg.label });
     const blank = svg({ id: "sheetBlank", class: "blank", viewBox: "0 0 1000 1300", role: "img", "aria-label": "The same grid with the words left out, to fill in from memory" });
     // With both sheets shown, the blank sheet comes first, so a stack of printed pairs has the sheet
     // to fill in on top and its answers under it. A page number sits above each one (sheet.css
     // shows it only then).
-    main.prepend(bar,
+    main.prepend(bar, tools,
       html("p", { class: "pagelab p1" }, "Page 1 of 2, blank"), html("div", { class: "canvas blank" }, blank),
       html("p", { class: "pagelab p2" }, "Page 2 of 2, filled"), html("div", { class: "canvas filled" }, filled));
     printMenu(printMore, filled, blank, cfg);
@@ -1691,9 +1698,22 @@
       // On screen the sheet draws itself in (render). Once all of that has finished, "drawn"
       // turns the movements off (sheet.css), so a later change of level or sheet shows at once.
       // A film (?film) keeps them, because it sets their time itself.
-      setTimeout(() => {
-        if (!document.documentElement.classList.contains("film")) document.documentElement.classList.add("drawn");
-      }, ((end || 1.5) + 1.4) * 1000);
+      const root = document.documentElement;
+      let done;
+      const settle = () => {
+        clearTimeout(done);
+        done = setTimeout(() => { if (!root.classList.contains("film")) root.classList.add("drawn"); }, ((end || 1.5) + 1.4) * 1000);
+      };
+      settle();
+      // Replay: "drawn" goes on, which stops every movement, and straight off again once the page
+      // has taken that in, which starts them all again from the beginning.
+      const replay = document.querySelector(".replay");
+      if (replay) replay.addEventListener("click", () => {
+        root.classList.add("drawn");
+        root.getBoundingClientRect();
+        root.classList.remove("drawn");
+        settle();
+      });
       blank.querySelectorAll("title").forEach(t => t.remove());
       slots(blank);
       controls(blank);

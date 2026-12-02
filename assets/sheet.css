@@ -220,6 +220,21 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 .printhow:empty { display: none; }
 .printhow { margin: 12px 0 0; padding-top: 10px; border-top: .75px solid var(--hair); font-size: 11px; line-height: 1.45; color: var(--ink3); }
 
+/* Above the sheet, on the right: Replay (twelve.js), and on a phone the zoom hint beside it
+   (site.js). Replay only shows where the sheet moves as it draws itself in. */
+.sheet-tools { display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin: -6px 0 10px; }
+.sheet-tools .zoom-hint { flex: 0 1 auto; margin: 0; line-height: 1.4; }
+.replay, .fullbtn { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: 0; background: none; color: inherit; cursor: pointer;
+  font: inherit; font-size: 11px; font-weight: 600; letter-spacing: .16em; font-stretch: 88%; text-transform: uppercase; opacity: .6; }
+.replay:hover, .fullbtn:hover { opacity: 1; }
+.replay:focus-visible, .fullbtn:focus-visible { outline: 2px solid var(--c2); outline-offset: 3px; }
+.replay svg, .fullbtn svg { width: 13px; height: 13px; min-width: 0; }
+/* On a phone the buttons are round icons, so the hint fits beside them: Full screen (site.js) and Replay. */
+.touch .sheet-tools .label { display: none; }
+.touch .replay, .touch .fullbtn { justify-content: center; width: 36px; height: 36px; padding: 0; border: 1px solid rgb(127 127 127 / .5); border-radius: 50%; opacity: .8; }
+.touch .replay svg, .touch .fullbtn svg { width: 15px; height: 15px; }
+.touch .sheet-tools { gap: 10px; }
+@media (prefers-reduced-motion: reduce) { .replay { display: none; } }
 .canvas { overflow-x: auto; background: var(--paper); border-radius: 2px;
   box-shadow: 0 1px 1px rgb(0 0 0 / .08), 0 4px 10px rgb(0 0 0 / .06), 0 24px 60px rgb(0 0 0 / .14); }
 /* With both sheets shown, the blank one comes first, and each has its page number above it,
@@ -578,7 +593,7 @@ svg.blank .kept .slot, svg.blank .slot.kept { display: none; }
   /* A Color poster's whole page is its paper tone. */
   :root[data-poster][data-ink="color"], :root[data-poster][data-ink="color"] body { background: var(--paper); }
   main { max-width: none; margin: 0; padding: var(--print-top, 0.28in) 0 0; }
-  div.bar, .sheet-about { display: none; }
+  div.bar, .sheet-tools, .sheet-about { display: none; }
   .canvas { overflow: visible; box-shadow: none; border-radius: 0; }
   .pagelab { display: none !important; }
   :root[data-view="both"] .canvas.filled { break-before: page; padding-top: var(--print-top, 0.28in); }

@@ -37,6 +37,13 @@
   ];
   const PAGES = MAIN.concat(...MORE.map(g => g.pages));
 
+  // The sheets that are finished. On the public site the others show as "Coming soon", and their
+  // own pages send a visitor to the home page. On this computer (localhost, or a file opened from
+  // disk) every sheet opens as usual, so the unfinished ones can still be worked on. Add ?public to
+  // an address here to see that page as a visitor would. When a sheet is ready, add its slug here
+  // and its address to sitemap.xml.
+  const LIVE = ["bible"];
+
   // The site's root folder, worked out from where this file lives (assets/site.js).
   const root = new URL("..", document.currentScript.src);
   // On the web a folder address such as bible/ opens its index.html. A file opened from disk
@@ -50,28 +57,44 @@
 
   const params = new URLSearchParams(location.search);
 
+  const onThisComputer = local || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const soon = p => !LIVE.includes(p.slug) && (!onThisComputer || params.has("public"));
+  // The home page asks this for each of its cards.
+  window.twelveSoon = slug => soon({ slug });
+  const here = PAGES.find(p => location.pathname.includes("/" + p.slug + "/"));
+  if (here && soon(here)) {
+    location.replace(link("./"));
+    return;
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     // ---- The navigation bar ----
-    const here = PAGES.find(p => location.pathname.includes("/" + p.slug + "/"));
     const make = (tag, attrs, ...kids) => {
       const node = document.createElement(tag);
       for (const k in attrs) node.setAttribute(k, attrs[k]);
       node.append(...kids);
       return node;
     };
-    const pageLink = p => make("a", p === here ? { href: link(p.slug + "/"), "aria-current": "page" } : { href: link(p.slug + "/") }, p.name);
+    // A sheet that is not finished yet is a name with no link.
+    const pageLink = p => soon(p) ? make("span", { class: "soon" }, p.name)
+      : make("a", p === here ? { href: link(p.slug + "/"), "aria-current": "page" } : { href: link(p.slug + "/") }, p.name);
+    // The bar shows the finished sheets of the story. The unfinished ones move into the menu.
+    const bar = MAIN.filter(p => !soon(p)), later = MAIN.filter(soon);
+    const groups = (later.length ? [{ group: "The story, in order", pages: later }] : []).concat(MORE);
+    const anySoon = groups.some(g => g.pages.some(soon));
     // "More" opens a small menu. On a sheet from the menu, the button shows that sheet's name.
-    const inMore = here && !MAIN.includes(here);
+    const inMore = here && !bar.includes(here);
     const more = make("details", { class: inMore ? "more here" : "more" },
       make("summary", {}, inMore ? here.name : "More"),
-      make("div", { class: "menu" }, ...MORE.map(g =>
-        make("div", { class: "group" }, make("p", {}, g.group), ...g.pages.map(pageLink))),
+      make("div", { class: "menu" },
+        ...(anySoon ? [make("p", { class: "menu-note" }, "More sheets are coming soon.")] : []),
+        ...groups.map(g => make("div", { class: "group" }, make("p", {}, g.group), ...g.pages.map(pageLink))),
         // Under the sheets, a link to the page about the site, its sources and corrections.
         make("a", location.pathname.includes("/about/") ? { class: "menu-foot", href: link("about/"), "aria-current": "page" } : { class: "menu-foot", href: link("about/") },
           "About, sources and corrections")));
     const nav = make("nav", { class: "site-nav", "aria-label": "Twelve Boxes" },
       make("a", { class: "brand", href: link("./") }, "Twelve ", make("i", {}, "Boxes")),
-      make("div", { class: "right" }, make("div", { class: "links" }, ...MAIN.map(pageLink)), more));
+      make("div", { class: "right" }, make("div", { class: "links" }, ...bar.map(pageLink)), more));
     document.body.prepend(nav);
     // The menu closes on a click anywhere else, or on Escape.
     document.addEventListener("click", e => { if (more.open && !more.contains(e.target)) more.open = false; });
@@ -97,57 +120,269 @@
     sheetZoom();
   });
 
-  // ---- Phones: the page stays put, and only the sheet zooms ----
-  // On a touch screen, pinching on a sheet page zooms only the drawing, inside its frame. One finger
-  // moves around a zoomed drawing, and a double tap zooms in on that spot or back out. The page
-  // around the drawing keeps its size, so the navigation and controls stay where they are.
+  // ---- The sheet zooms, and the page stays put ----
+  // Only the drawing zooms, inside its frame, so the navigation and controls stay where they are.
+  // On a touch screen: pinch to zoom, one finger moves around a zoomed drawing, and a double tap
+  // zooms in on that spot or back out. With a mouse: Ctrl (⌘ on a Mac) and the scroll wheel zoom,
+  // as on a map, and a trackpad pinch does the same. A plain scroll still scrolls the page. Drag to
+  // move around, and double-click to zoom in or back out. "Whole sheet" or Esc zooms back out.
+  // A shared-link picture, a poster view or a film (twelve.js) shows the sheet still, so none of
+  // this is added there.
   function sheetZoom() {
     const canvases = [...document.querySelectorAll(".canvas")];
-    if (!canvases.length || !matchMedia("(pointer: coarse)").matches) return;
-    document.documentElement.classList.add("touch");
-    const viewport = document.querySelector('meta[name="viewport"]');
-    if (viewport) viewport.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1");
-    // Safari on the iPhone ignores that setting, so its own pinch gesture on the page is stopped here.
-    ["gesturestart", "gesturechange"].forEach(type => document.addEventListener(type, e => e.preventDefault()));
-    document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+    if (!canvases.length || ["card", "poster", "film"].some(k => params.has(k))) return;
+    const touch = matchMedia("(pointer: coarse)").matches;
     const hint = document.createElement("p");
     hint.className = "zoom-hint";
-    hint.textContent = "Pinch the sheet to zoom. Double-tap to zoom in or out.";
-    canvases[0].before(hint);
-    canvases.forEach(zoomable);
+    if (touch) {
+      document.documentElement.classList.add("touch");
+      const viewport = document.querySelector('meta[name="viewport"]');
+      if (viewport) viewport.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1");
+      // Safari on the iPhone ignores that setting, so its own pinch gesture on the page is stopped here.
+      ["gesturestart", "gesturechange"].forEach(type => document.addEventListener(type, e => e.preventDefault()));
+      document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+      hint.append("Pinch or double-tap to zoom.", document.createElement("br"), "Tap a name to read its note.");
+    } else {
+      const mac = /Mac|iPhone|iPad/.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform);
+      hint.textContent = (mac ? "⌘" : "Ctrl") + " + scroll or double-click to zoom";
+    }
+    // Beside the Replay button (twelve.js) when the page has one.
+    const tools = document.querySelector(".sheet-tools");
+    if (tools) tools.prepend(hint);
+    else canvases[0].before(hint);
+    const zooms = canvases.map(zoomable);
+    if (tools) fullScreen(tools, hint, canvases, zooms);
+  }
+
+  // ---- Full screen: the sheet on its own ----
+  // The Full screen button (beside Replay) lays the sheet over the whole screen, so it can be
+  // zoomed and explored without the page scrolling under it. There, a plain scroll zooms too, as
+  // on a map. The × in the corner, Esc, or a phone's back button closes it. Where the browser
+  // allows it, its own bars hide as well.
+  function fullScreen(tools, hint, canvases, zooms) {
+    const root = document.documentElement;
+    const NS = "http://www.w3.org/2000/svg";
+    const icon = document.createElementNS(NS, "svg");
+    icon.setAttribute("viewBox", "0 0 16 16");
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = '<path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    const label = document.createElement("span");
+    label.className = "label";
+    label.textContent = "Full screen";
+    const open = document.createElement("button");
+    Object.assign(open, { type: "button", className: "fullbtn", title: "Show the sheet full screen" });
+    open.setAttribute("aria-label", "Show the sheet full screen");
+    open.append(icon, label);
+    hint.after(open);
+    const close = document.createElement("button");
+    Object.assign(close, { type: "button", className: "explore-close", textContent: "×" });
+    close.setAttribute("aria-label", "Close full screen");
+    document.body.append(close);
+
+    // Full screen adds a step to the browser's history, so a phone's back button closes it instead
+    // of leaving the page. Every way of closing it goes back through that step, once ("leaving").
+    let current = null, leaving = false;
+    const exit = () => {
+      leaving = false;
+      if (!current) return;
+      current.exit();
+      current = null;
+      root.classList.remove("explore");
+      hideNote();
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    };
+    const leave = () => {
+      if (!current || leaving) return;
+      leaving = true;
+      history.back();
+    };
+    open.addEventListener("click", () => {
+      // The sheet on show: the blank one when only it is shown, and otherwise the filled one.
+      const k = canvases.findIndex(c => c.classList.contains(root.dataset.view === "blank" ? "blank" : "filled"));
+      current = zooms[Math.max(0, k)];
+      root.classList.add("explore");
+      current.enter();
+      history.pushState({ explore: true }, "");
+      if (root.requestFullscreen) root.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+    });
+    close.addEventListener("click", leave);
+    addEventListener("popstate", exit);
+    // Leaving the browser's full screen some other way (Esc, a swipe, or the back button on
+    // Android) closes the sheet's full screen too.
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) leave(); });
+    // Esc first zooms back out to the whole sheet, then closes full screen.
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape" || !current) return;
+      if (!current.zoomOut()) leave();
+    });
+  }
+
+  // ---- Phones: a tap on a name shows its note ----
+  // On a computer, holding the mouse over a part of the sheet shows its note (an SVG <title>). A
+  // phone has no hover, so a tap shows the note in a card at the foot of the screen instead. The
+  // card closes with its × button, or with the next touch anywhere else.
+  let noteCard = null;
+  function showNote(node) {
+    if (!noteCard) {
+      noteCard = document.createElement("div");
+      noteCard.className = "tap-note";
+      noteCard.setAttribute("role", "status");
+      noteCard.innerHTML = '<b></b><p></p><button type="button" aria-label="Close the note">×</button>';
+      noteCard.querySelector("button").addEventListener("click", hideNote);
+      document.body.append(noteCard);
+      // Once it has been read, the next touch anywhere else closes it: a zoom, a scroll, Replay. A
+      // tap on another name then opens that one's note.
+      document.addEventListener("touchstart", e => {
+        if (!noteCard.hidden && !noteCard.contains(e.target)) hideNote();
+      }, { passive: true });
+    }
+    // The card's heading is the words shown on the sheet, and its text is the note.
+    // A name in a list keeps the comma after it on the sheet, so that is left off. A note that
+    // starts with the name ("Deborah. A prophetess.") drops it, since the heading shows it.
+    const name = [...node.childNodes].filter(c => c.nodeName !== "title").map(c => c.textContent).join(" ")
+      .replace(/\s+/g, " ").replace(/[\s,;:.]+$/, "").trim();
+    let note = node.querySelector(":scope > title").textContent.trim();
+    if (name && note.startsWith(name) && /^[.:]\s/.test(note.slice(name.length))) note = note.slice(name.length + 1).trim();
+    noteCard.querySelector("b").textContent = name;
+    noteCard.querySelector("b").hidden = !name;
+    noteCard.querySelector("p").textContent = note;
+    noteCard.hidden = false;
+  }
+  function hideNote() { if (noteCard) noteCard.hidden = true; }
+  // The part of the sheet with a note at a point on the screen. A finger is wider than a word, so
+  // a few points around the tap are tried too.
+  function noteAt(cx, cy, svg) {
+    for (const [dx, dy] of [[0, 0], [0, -8], [0, 8], [-8, 0], [8, 0], [-7, -7], [7, -7], [-7, 7], [7, 7]]) {
+      for (const hit of document.elementsFromPoint(cx + dx, cy + dy)) {
+        if (!svg.contains(hit)) continue;
+        for (let n = hit; n && n !== svg; n = n.parentNode) if (n.querySelector(":scope > title")) return n;
+      }
+    }
+    return null;
   }
 
   function zoomable(canvas) {
     const svg = canvas.querySelector("svg");
+    const MAX = 6;
     let s = 1, x = 0, y = 0;            // the drawing's scale, and its offset inside the frame
-    let pinch = null, pan = null, lastTap = 0, tap = null;
+    let pinch = null, pan = null, lastTap = 0, tap = null, noteTimer = 0;
+    // While fingers pinch, the drawing is scaled as a picture, which is quick but soft. Once they
+    // let go, it is laid out again at the zoomed size ("sharp"), so every line and letter is drawn
+    // crisply. The frame keeps its height either way.
+    let sharp = false;
+    // Full screen ("exploring"): the frame is the whole screen, and the drawing at scale 1 is sized
+    // to fit inside it whole ("fit", its width), in the middle. On the page, "fit" is 0 and the
+    // drawing is the frame's width.
+    let fit = 0;
+    const ratio = () => { const v = svg.viewBox.baseVal; return v && v.width ? v.height / v.width : 1.3; };
+    const baseW = () => fit || canvas.clientWidth;
     const at = touch => {
       const b = canvas.getBoundingClientRect();
       return { px: touch.clientX - b.left, py: touch.clientY - b.top };
     };
     const show = () => {
-      svg.style.transform = s > 1 ? `translate(${x}px, ${y}px) scale(${s})` : "";
+      const moved = s > 1 || x || y;
+      svg.style.transform = !moved ? "" : sharp ? `translate(${x}px, ${y}px)` : `translate(${x}px, ${y}px) scale(${s})`;
       canvas.classList.toggle("zoomed", s > 1);
     };
-    // The drawing never shrinks below the frame, never grows past six times, and never leaves a gap.
+    const sharpen = on => {
+      canvas.style.height = ""; svg.style.width = fit ? fit + "px" : "";
+      sharp = on && s > 1;
+      if (sharp) {
+        if (!fit) canvas.style.height = canvas.clientHeight + "px";
+        svg.style.width = baseW() * s + "px";
+      }
+      show();
+    };
+    // The drawing never shrinks below the frame, never grows past six times, and never leaves a
+    // gap. Where it is smaller than the frame (full screen), it stays in the middle.
     const keepInside = () => {
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      s = Math.min(6, Math.max(1, s));
-      x = Math.min(0, Math.max(w - w * s, x));
-      y = Math.min(0, Math.max(h - h * s, y));
+      const fw = canvas.clientWidth, fh = canvas.clientHeight, w = baseW() * s, h = w * ratio();
+      x = w > fw ? Math.min(0, Math.max(fw - w, x)) : Math.round((fw - w) / 2);
+      y = h > fh ? Math.min(0, Math.max(fh - h, y)) : Math.round((fh - h) / 2);
     };
     // Zoom to scale "to", keeping the drawing's point that was at (px, py) in the frame at (qx, qy).
+    // The scale is held between 1 and six times first, so pinching past the limit just stops.
     const zoomAround = (from, px, py, qx, qy, to) => {
       const cx = (px - from.x) / from.s, cy = (py - from.y) / from.s;
-      s = to; x = qx - cx * s; y = qy - cy * s;
+      s = Math.min(MAX, Math.max(1, to)); x = qx - cx * s; y = qy - cy * s;
       keepInside(); show();
     };
+    // Back to the whole sheet.
+    // The frame is measured with the drawing at its plain size, since a sharp zoomed drawing is
+    // laid out larger.
+    const whole = () => {
+      s = 1; x = 0; y = 0;
+      canvas.style.height = ""; svg.style.width = "";
+      if (fit) fit = Math.min(canvas.clientWidth, canvas.clientHeight / ratio());
+      keepInside(); sharpen(false);
+    };
+    // A turned phone changes the frame's width, so the drawing goes back to the whole sheet. In full
+    // screen any change of size does, since the browser's bars may come or go.
+    let lastWidth = innerWidth;
+    addEventListener("resize", () => {
+      const turned = innerWidth !== lastWidth;
+      lastWidth = innerWidth;
+      if (fit || (turned && s > 1)) whole();
+    });
+
+    // "Whole sheet": in the frame's corner while the drawing is zoomed, to zoom back out.
+    const fitBtn = document.createElement("button");
+    Object.assign(fitBtn, { type: "button", className: "fitbtn", textContent: "Whole sheet" });
+    fitBtn.addEventListener("click", whole);
+    canvas.append(fitBtn);
+    const onFitBtn = e => e.target.closest && e.target.closest(".fitbtn");
+
+    // ---- With a mouse ----
+    // Ctrl (or ⌘) and the scroll wheel zoom around the pointer. A trackpad pinch arrives the same
+    // way. In full screen there is no page to scroll, so a plain scroll zooms too. The drawing is
+    // laid out sharply once the wheel stops.
+    let wheelTimer = 0;
+    canvas.addEventListener("wheel", e => {
+      if (!(e.ctrlKey || e.metaKey) && !fit) return;
+      e.preventDefault();
+      // A wheel's notch moves about 100; a trackpad's small steps get a larger share each.
+      const dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 800 : 1);
+      const k = Math.abs(dy) < 40 ? 0.012 : 0.0025;
+      if (sharp) sharpen(false);
+      const p = at(e);
+      zoomAround({ s, x, y }, p.px, p.py, p.px, p.py, s * Math.exp(-dy * k));
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(() => { if (s > 1) sharpen(true); else whole(); }, 200);
+    }, { passive: false });
+    // Drag to move around a zoomed drawing.
+    let drag = null;
+    canvas.addEventListener("mousedown", e => {
+      // On a touch screen, a finger moves the drawing (below), so the mouse events a tap also sends are left alone.
+      if (e.button !== 0 || s <= 1 || onFitBtn(e) || document.documentElement.classList.contains("touch")) return;
+      e.preventDefault();
+      drag = { mx: e.clientX, my: e.clientY, x, y };
+      canvas.classList.add("dragging");
+    });
+    addEventListener("mousemove", e => {
+      if (!drag) return;
+      x = drag.x + e.clientX - drag.mx; y = drag.y + e.clientY - drag.my;
+      keepInside(); show();
+    });
+    addEventListener("mouseup", () => { drag = null; canvas.classList.remove("dragging"); });
+    // Double-click zooms in on that spot, or back out to the whole sheet.
+    canvas.addEventListener("dblclick", e => {
+      if (onFitBtn(e) || matchMedia("(pointer: coarse)").matches) return;
+      if (s > 1) { whole(); return; }
+      const p = at(e);
+      zoomAround({ s, x, y }, p.px, p.py, p.px, p.py, 2.5);
+      sharpen(true);
+    });
+    // Esc on the page zooms back out (in full screen, fullScreen handles it).
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !fit && s > 1) whole(); });
 
     canvas.addEventListener("touchstart", e => {
+      if (onFitBtn(e)) { tap = null; return; }
       // A tap is one finger, down and up quickly without moving. Anything else is not a tap.
       tap = e.touches.length === 1 ? { ...at(e.touches[0]), t: Date.now() } : null;
       if (e.touches.length === 2) {
         const [a, b] = [...e.touches].map(at);
+        if (sharp) sharpen(false);
         pinch = { d: Math.hypot(a.px - b.px, a.py - b.py), mx: (a.px + b.px) / 2, my: (a.py + b.py) / 2, s, x, y };
         pan = null;
       } else if (e.touches.length === 1 && s > 1) {
@@ -180,22 +415,37 @@
       }
       if (e.touches.length > 0) return;
       pan = null;
-      // A double tap zooms in on that spot, or back out to the whole sheet.
+      // With every finger lifted, the drawing is laid out sharply at its new size.
+      if (!sharp && s > 1) sharpen(true);
       const now = Date.now(), wasTap = tap && now - tap.t < 300;
       tap = null;
       if (!wasTap) { lastTap = 0; return; }
+      const touch = e.changedTouches[0];
       if (now - lastTap < 320) {
-        const p = at(e.changedTouches[0]);
-        if (s > 1) { s = 1; x = 0; y = 0; show(); }
-        else zoomAround({ s, x, y }, p.px, p.py, p.px, p.py, 2.5);
+        // A double tap zooms in on that spot, or back out to the whole sheet.
+        clearTimeout(noteTimer);
+        const p = at(touch);
+        if (s > 1) whole();
+        else { zoomAround({ s, x, y }, p.px, p.py, p.px, p.py, 2.5); sharpen(true); }
         lastTap = 0;
       } else {
         lastTap = now;
+        // One tap shows the note under it, once it is clear that no second tap is coming.
+        const { clientX, clientY } = touch;
+        noteTimer = setTimeout(() => { const n = noteAt(clientX, clientY, svg); if (n) showNote(n); else hideNote(); }, 320);
       }
     });
 
     // Printing always shows the whole sheet.
-    window.addEventListener("beforeprint", () => { s = 1; x = 0; y = 0; show(); });
+    window.addEventListener("beforeprint", () => { s = 1; x = 0; y = 0; sharpen(false); });
+
+    // Full screen (fullScreen): the frame covers the screen, and the drawing starts whole in the middle.
+    // zoomOut says whether there was anything to zoom out of.
+    return {
+      enter() { canvas.classList.add("exploring"); fit = 1; whole(); },
+      exit() { canvas.classList.remove("exploring"); fit = 0; whole(); },
+      zoomOut() { if (s <= 1) return false; whole(); return true; }
+    };
   }
 
   // ---- Print from the link ----

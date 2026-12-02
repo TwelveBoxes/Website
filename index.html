@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Twelve Boxes · Printable Bible Charts, Timelines and Posters</title>
-<meta name="description" content="Free printable Bible charts and timelines, each on one page in twelve boxes: the whole Bible, its history books, the Gospels, Acts and the church, Revelation, the tribes, the disciples, the nations, the gates, the feasts, the temple, the breastpiece, the parables and the prophecies of Jesus.">
-<!-- What shows when a link to this page is shared. The picture is made from the page itself. -->
+<meta name="description" content="A free printable Bible timeline: the whole story of Scripture on one page, in twelve boxes, with every book in its place. More sheets are coming soon.">
+<!-- What shows when a link to this page is shared. While the Bible is the only sheet that is live,
+     the picture is the Bible sheet's (assets/share/bible.png). -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Twelve Boxes">
 <meta property="og:title" content="The story of Scripture, in twelve boxes">
-<meta property="og:description" content="Printable one-page sheets that draw parts of Scripture in twelve boxes: the Bible, its history books, the Gospels, the church, Revelation, the tribes, the disciples, the nations, the gates, the feasts, the temple, the breastpiece, the parables and the prophecies.">
+<meta property="og:description" content="The whole Bible on one printable page, in twelve boxes, from creation to new creation. More sheets are coming soon.">
 <meta property="og:url" content="https://twelveboxes.com/">
-<meta property="og:image" content="https://twelveboxes.com/assets/share/home.png">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/bible.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Twelve Boxes home page: The story of Scripture, in twelve boxes">
+<meta property="og:image:alt" content="The Bible in twelve boxes: the top of the sheet, with its title, its three columns and its first row of boxes">
 <meta name="twitter:card" content="summary_large_image">
 <!-- For search engines: the page's one address, and what the site is. -->
 <link rel="canonical" href="https://twelveboxes.com/">
@@ -55,6 +56,12 @@
   .sheet h3 { margin: 0; font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 16; font-size: 30px; line-height: 1.05; }
   .sheet h3 a { color: inherit; text-decoration: none; }
   .sheet h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  /* A click anywhere on a card opens its sheet: the title's link covers the whole card, and the
+     print buttons sit above it. */
+  .sheet { position: relative; transition: box-shadow .2s, transform .2s; }
+  .sheet h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .sheet .actions { position: relative; z-index: 1; }
+  .sheet:has(h3 a):hover { transform: translateY(-2px); box-shadow: 0 1px 1px rgb(0 0 0 / .07), 0 6px 14px rgb(0 0 0 / .07), 0 24px 52px rgb(0 0 0 / .14); }
   /* The sheets come in groups, each under a small heading with a rule after it. */
   .group-head { display: flex; align-items: center; gap: 16px; margin: 52px 0 18px; font-size: 11px; font-weight: 600; letter-spacing: .22em; font-stretch: 86%; text-transform: uppercase; opacity: .7; }
   .group-head::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .35; }
@@ -75,6 +82,12 @@
   .view { margin-left: 4px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--ink3); text-decoration: none; }
   .view:hover { color: var(--ink); }
   a:focus-visible { outline: 2px solid var(--c2); outline-offset: 3px; }
+  /* A sheet that is not finished yet (LIVE in assets/site.js): faded, with "Coming soon" in place
+     of its buttons. */
+  .sheet.soon svg { opacity: .45; filter: grayscale(1); }
+  .sheet.soon .meta, .sheet.soon h3, .sheet.soon .cols, .sheet.soon .about { opacity: .55; }
+  .soon-tag { display: inline-block; padding: 7px 16px; border-radius: 999px; border: 1px dashed var(--ink4);
+    font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink3); }
 
   /* How the sheets work */
   .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; margin: 64px 0 0; padding: 30px 0 0; border-top: 1px solid rgb(127 127 127 / .3); }
@@ -339,6 +352,19 @@
 <footer class="site-foot">Print on letter paper at 100% scale. Each sheet fits one page. &middot; <a href="about/">About, sources and corrections</a></footer>
 
 <script>
+  // On the public site, a sheet that is not finished yet keeps its card, with no links and
+  // "Coming soon" in place of its buttons (LIVE in assets/site.js).
+  document.querySelectorAll(".sheet").forEach(card => {
+    const a = card.querySelector("h3 a"), slug = a.getAttribute("href").split("/")[0];
+    if (!window.twelveSoon || !twelveSoon(slug)) return;
+    card.classList.add("soon");
+    a.replaceWith(a.textContent);
+    const tag = document.createElement("span");
+    tag.className = "soon-tag";
+    tag.textContent = "Coming soon";
+    card.querySelector(".actions").replaceChildren(tag);
+  });
+
   // The small drawing on each card: twelve boxes in three colored columns, with the line that runs
   // through each row, dips in the middle column, and returns through the gap to the next row.
   (function () {

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Makes the pictures shown when a link to the site is shared (assets/share/*.png, 1200 x 630).
-# Each sheet's picture is the sheet at ?card; the home page's is the home page itself.
+# Each sheet's picture is the sheet at ?card; the home page's is the home page itself, as visitors
+# see it (?public), with unfinished sheets shown as "Coming soon". While only the Bible sheet is
+# live, the home and About pages use bible.png instead, so home.png is not shown anywhere.
 # Remake them after a sheet changes, since each picture shows the sheet's version.
 #
 # Needs: the local server running at http://localhost:8123 (the "site" entry in
@@ -14,7 +16,7 @@ PROFILE="$(cygpath -w "$TEMP")\\twelve-shot"
 # Start from an empty profile each time, so Chrome cannot reuse an old copy of a page or stylesheet.
 rm -rf "$TEMP/twelve-shot"
 for p in bible history gospels church revelation tribes disciples nations gates feasts temple breastpiece parables prophecies home; do
-  if [ "$p" = home ]; then url="http://localhost:8123/"; else url="http://localhost:8123/$p/?card"; fi
+  if [ "$p" = home ]; then url="http://localhost:8123/?public"; else url="http://localhost:8123/$p/?card"; fi
   out="$(cygpath -w "$PWD/assets/share/$p.png")"
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
     --window-size=1200,630 --virtual-time-budget=8000 --user-data-dir="$PROFILE" \
