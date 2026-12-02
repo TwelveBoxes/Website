@@ -60,11 +60,11 @@
   // or sheet.css that changes how that sheet looks. Set the date part to today, and the last part
   // to the next number for that day (2026.11.30.1, 2026.11.30.2, then 2026.12.1.1 the next day).
   const VERSIONS = {
-    bible: "2026.12.2.2",
+    bible: "2026.12.2.4",
     history: "2026.12.1.1",
-    gospels: "2026.12.1.4",
-    church: "2026.12.1.3",
-    revelation: "2026.12.1.4",
+    gospels: "2026.12.2.1",
+    church: "2026.12.2.1",
+    revelation: "2026.12.2.1",
     tribes: "2026.12.1.1",
     disciples: "2026.12.1.1",
     nations: "2026.12.1.1",
@@ -755,6 +755,18 @@
       s.appendChild(el("path", { class: "find-blade", d: `M${cx - 2.7} ${cy - 0.9} H${cx + 2.7} V${cy + 2} Q${cx + 2.7} ${cy + 4.4} ${cx} ${cy + 5.2} Q${cx - 2.7} ${cy + 4.4} ${cx - 2.7} ${cy + 2} Z` }));
       return s;
     };
+    // A picture of Jesus: a small cross centered on (cx, cy), the same size as a spade.
+    const crossMark = (g, cx, cy, name, tip) => {
+      const s = titled(add(g, "g", name ? { class: "pic", "data-name": name } : { class: "pic" }), tip);
+      if (name) s.appendChild(el("rect", { class: "find-hit", x: cx - 5, y: cy - 8, width: 12, height: 16 }));
+      s.appendChild(el("path", { class: "pic-cross", d: `M${cx} ${cy - 4.9} V${cy + 4.9} M${cx - 3} ${cy - 1.8} H${cx + 3}` }));
+      return s;
+    };
+    // The kinds of small mark a row can put after a name, each with its words in the key.
+    const MARKS = [
+      ["finds", spade, n => `FOUND OUTSIDE THE BIBLE (${n} FINDS)`],
+      ["pictures", crossMark, n => `POINTS AHEAD TO JESUS (${n})`]
+    ];
     // A covenant is one group with one note, so its star, its name and its sign all show the same
     // note, headed with the covenant's name ("data-name", read by site.js). The group moves as one
     // as the sheet draws itself in (".covenant" in RISE).
@@ -845,6 +857,9 @@
         if (ruleAt(k) != null) rules.push(ruleY(k) - top);
         add(base, "path", { class: "hair", d: rules.map(dy => `M${L + 0.5} ${top + dy} H${R - 0.5}`).join(" ") });
       });
+      // The return from the row above comes down the left edge of this row's first box. It is moved
+      // here, after this row's frames, so it sits on top of the frame instead of under it.
+      if (i && pieces[i - 1].link) base.appendChild(pieces[i - 1].link);
 
       // ---- The left margin: the row, its years, and the shelf labels ----
       // A "|" in a row name marks where it breaks. A name that is too wide for the margin
@@ -1455,26 +1470,40 @@
         if (m.cov) covenant(over, nameX + measure(svg, "mark-name", m.name) + 10, nameY - (m.covLift || 0), m.cov, m.covOpen, m.covTip);
       });
 
-      // ---- Finds outside the Bible ("finds") ----
-      // A small spade right after a name in the row, like Jehu's, where something found outside the
-      // Bible names that person or event: here, the Black Obelisk and the Tel Dan Stele. "at" is the
-      // name's words as they stand in the row, drawn last so every name is in place. The spade can
-      // go before the name ("before") and be nudged ("dx", "dy"). Its note says what was found,
-      // when, where, and where it is kept. Finds are details (level 4).
+      // ---- Small marks after a name: finds outside the Bible, and pictures of Jesus ----
+      // A small mark right after a name in the row. A spade ("finds") marks something found
+      // outside the Bible that names that person or event, like the Black Obelisk after Jehu. A
+      // cross ("pictures") marks a person, event or thing the New Testament says points ahead to
+      // Jesus, like the Passover lamb: what theologians call a type, and Paul a shadow (Colossians
+      // 2:17). Prophecies, spoken promises like the Immanuel sign, are drawn on the sheet itself. "at" is the name's words as they stand in the row; these are drawn
+      // last, so every name is in place. A mark can go before the name ("before") and be nudged
+      // ("dx", "dy"). Its note says what it is ("name", "tip"). A name with two marks gets them
+      // side by side. "count" is how many finds or pictures one mark stands for. They are
+      // details (level 4).
       const ownWords = t => [...t.childNodes].filter(c => c.nodeType === 3).map(c => c.textContent).join("").trim();
-      (r.finds || []).forEach(f => {
+      const marked = new Map();
+      MARKS.forEach(([kind, draw]) => (r[kind] || []).forEach(f => {
         LV = 4;
         const label = [...rowG.querySelectorAll("text")].find(t => ownWords(t) === f.at);
-        if (!label) { console.warn("twelve: no name for a find", f.at); return; }
-        const b = label.getBBox();
-        spade(over, (f.before ? b.x - 6 : b.x + b.width + 6) + (f.dx || 0), b.y + b.height / 2 + (f.dy || 0), f.name, f.tip);
-      });
+        if (!label) { console.warn("twelve: no name for a mark", kind, f.at); return; }
+        const b = label.getBBox(), side = (f.before ? "b" : "a") + f.at, n = marked.get(side) || 0;
+        marked.set(side, n + 1);
+        const shift = 10 * n * (f.before ? -1 : 1);
+        draw(over, (f.before ? b.x - 6 : b.x + b.width + 6) + shift + (f.dx || 0), b.y + b.height / 2 + (f.dy || 0), f.name, f.tip);
+      }));
     });
-    // The key to the spades, at the foot of the sheet on the left, when the page has any.
-    if (rows.some(r => r.finds && r.finds.length)) {
+    // The key to the marks, at the foot of the sheet on the left, for each kind the page has.
+    const markCount = kind => rows.reduce((n, r) => n + (r[kind] || []).reduce((m, f) => m + (f.count || 1), 0), 0);
+    const keyed = MARKS.filter(([kind]) => markCount(kind));
+    if (keyed.length) {
       const fy = rowTop(rows.length) - GAP + FOOT - 3.5, key = add(svg.querySelector("g.mast") || svg, "g", { class: "find-key sheet-only" });
-      spade(key, PX + 3, fy - 3.4);
-      T(key, "mast-meta", PX + 11, fy, "FOUND OUTSIDE THE BIBLE (" + rows.reduce((n, r) => n + (r.finds || []).reduce((m, f) => m + (f.count || 1), 0), 0) + " FINDS)", "start");
+      let kx = PX;
+      keyed.forEach(([kind, draw, words]) => {
+        const text = words(markCount(kind));
+        draw(key, kx + 3, fy - 3.4);
+        T(key, "mast-meta", kx + 11, fy, text, "start");
+        kx += 11 + measure(svg, "mast-meta", text) + 20;
+      });
     }
 
     // ---- On screen the line draws itself in, from its beginning to its end ----
@@ -1525,7 +1554,7 @@
     const set = (node, cls, t) => { node.classList.add(cls); node.style.setProperty("--a", Math.max(0, t).toFixed(3) + "s"); };
     // A good king's check mark comes in with his name, and a letter's numbered mark with the
     // letters beside it (a-wake), not before them.
-    const POP = ".mark, .mark-halo, .mark-num, .station, .ndot, .covstar, .find, .arrow, .tick, .branch-end";
+    const POP = ".mark, .mark-halo, .mark-num, .station, .ndot, .covstar, .find, .pic, .arrow, .tick, .branch-end";
     const RISE = ".person, .role, .cap, .cov, .covenant, .note, .side, .emp, .end-note, .person-lead, .leader, .rulers";
     const HEADING = ".tilebar, .box-num, .box-title, .dwell, .house, .strike, .badge";
     svg.querySelectorAll(":scope > g.row").forEach((rowG, i) => {

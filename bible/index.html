@@ -73,6 +73,15 @@
       y: { high: 104, low: 118, dates: 142, place: 151, story: 168, writ: 212 },
       // Each box names its own bottom shelf, so each can hold what belongs to it.
       shelf: [],
+      // Points ahead to Jesus: a small cross after a person, event or thing the New Testament says
+      // points ahead to him (twelve.js, "pictures"). Each note gives the verse that makes the link.
+      // Jonah's three days are in the note on row IV's "3 days", since his name has no room here.
+      pictures: [
+        { at: "Adam and Eve", name: "The last Adam", tip: "Adam \"was a type of the one who was to come\" (Romans 5:14 ESV). Sin and death came into the world through one man, and life comes through the one man Jesus Christ, \"the last Adam\" (Romans 5:12-19; 1 Corinthians 15:45 ESV)." },
+        { at: "Fall", name: "The promised offspring", tip: "God tells the serpent that the woman's offspring \"shall bruise your head, and you shall bruise his heel\" (Genesis 3:15 ESV). \"The reason the Son of God appeared was to destroy the works of the devil\" (1 John 3:8 ESV; Hebrews 2:14)." },
+        { at: "Noah, flood", name: "The ark", tip: "Eight people are brought safely through the water in the ark. Peter says baptism \"corresponds to this\" and saves \"through the resurrection of Jesus Christ\" (1 Peter 3:20-21 ESV). Christ carries his people safely through judgment." },
+        { at: "Isaac", name: "Isaac offered", tip: "God tells Abraham to offer \"your only son Isaac, whom you love\" (Genesis 22:2 ESV), and then provides a ram in his place. Abraham receives Isaac back from the dead, \"figuratively speaking\" (Hebrews 11:17-19 ESV). God \"did not spare his own Son\" (Romans 8:32 ESV)." }
+      ],
       heads: ["The 7 days of creation", "Noah's 3 sons and their nations", "Israel's 12 sons"],
       listTop: 15,
       pitch: 14,
@@ -195,6 +204,15 @@
       shelf: [],
       // Finds outside the Bible: a small spade after the name a find confirms (twelve.js, "finds").
       // The sheet's twelve finds are spread over rows II to IV. Earlier times left few named records.
+      // Pictures of Jesus (see row I).
+      pictures: [
+        { at: "Moses", name: "A prophet like Moses", tip: "Moses promises, \"The LORD your God will raise up for you a prophet like me\" (Deuteronomy 18:15 ESV). Peter says Jesus is that prophet (Acts 3:20-22), and Hebrews says Jesus is worthy of more glory than Moses (Hebrews 3:3)." },
+        { at: "Exodus", name: "The Passover lamb", tip: "At the last plague, the blood of a lamb without blemish on the doorposts saves Israel's firstborn (Exodus 12:5-13). \"Christ, our Passover lamb, has been sacrificed\" (1 Corinthians 5:7 ESV), and none of his bones is broken, like the Passover lamb's (John 19:36; Exodus 12:46)." },
+        { at: "40 years", before: true, count: 3, name: "Manna, the rock and the bronze serpent", tip: "In the wilderness God feeds Israel with manna, and Jesus says, \"I am the bread of life\" (John 6:31-35 ESV). Water comes from the rock, \"and the Rock was Christ\" (1 Corinthians 10:4 ESV). Bitten people look at a bronze serpent on a pole and live, and \"so must the Son of Man be lifted up\" (John 3:14 ESV; Numbers 21:8-9)." },
+        { at: "Tabernacle", name: "The tabernacle", tip: "God dwells among his people in the tabernacle. \"The Word became flesh and dwelt among us\" (John 1:14 ESV), and the word for \"dwelt\" means he pitched his tent. Christ enters \"the greater and more perfect tent\" with his own blood (Hebrews 9:11-12 ESV)." },
+        { at: "Temple built", name: "The temple", tip: "Jesus says, \"Destroy this temple, and in three days I will raise it up.\" \"He was speaking about the temple of his body\" (John 2:19-21 ESV)." },
+        { at: "Solomon", before: true, name: "Greater than Solomon", tip: "Solomon is the son of David who builds God's house and rules in wisdom and peace. Jesus says, \"something greater than Solomon is here\" (Matthew 12:42 ESV)." }
+      ],
       finds: [
         { at: "Judges", name: "Merneptah Stele", tip: "Found in Egypt in 1896, from about 1208 BC, in the days of the judges. Pharaoh Merneptah boasts that \"Israel is laid waste\". It is the oldest mention of Israel outside the Bible, already a people in Canaan. It is kept in the Egyptian Museum in Cairo." }
       ],
@@ -690,7 +708,7 @@
       // The 40 days from the resurrection to the ascension sit over the line between their dots,
       // since the dates line below holds the year 33.
       durs: [{ a: 276, at: "30", b: 364, text: "3 years", tip: "From his baptism in about 30 AD to the cross in 33 AD. John names three Passovers in his ministry (John 2:13; 6:4; 11:55)." },
-        { a: 482, b: 530, rise: 28, text: "3 days", tip: "Jesus dies on the cross and is raised on the third day (Luke 24:7; 1 Corinthians 15:4)." },
+        { a: 482, b: 530, rise: 28, text: "3 days", tip: "Jesus dies on the cross and is raised on the third day (Luke 24:7; 1 Corinthians 15:4). He calls it the sign of Jonah: \"For just as Jonah was three days and three nights in the belly of the great fish, so will the Son of Man be three days and three nights in the heart of the earth\" (Matthew 12:40 ESV)." },
         { a: 530, b: 612, rise: 28, text: "40 days", tip: "After his resurrection Jesus appears to the apostles over 40 days, then is taken up into heaven (Acts 1:3, 9)." }],
       places: [
         { x0: 110, x1: 166, label: "Bethlehem", tip: "Jesus is born in Bethlehem, the town of David (Luke 2:4-7)." },

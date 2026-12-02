@@ -225,6 +225,14 @@
     const touch = matchMedia("(pointer: coarse)").matches;
     const hint = document.createElement("p");
     hint.className = "zoom-hint";
+    // The hint's second line says what a tap or click does on the sheet on show: open a note on the
+    // filled sheet, or fill in a blank on the blank one (sheet.css shows the right one).
+    const either = (filledWords, blankWords) => {
+      const words = document.createDocumentFragment();
+      [["hint-filled", filledWords], ["hint-blank", blankWords]].forEach(([cls, text]) =>
+        words.append(Object.assign(document.createElement("span"), { className: cls, textContent: text })));
+      return words;
+    };
     if (touch) {
       document.documentElement.classList.add("touch");
       const viewport = document.querySelector('meta[name="viewport"]');
@@ -232,10 +240,12 @@
       // Safari on the iPhone ignores that setting, so its own pinch gesture on the page is stopped here.
       ["gesturestart", "gesturechange"].forEach(type => document.addEventListener(type, e => e.preventDefault()));
       document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
-      hint.append("Tap the sheet to open it full screen.", document.createElement("br"), "Pinch to zoom, then tap a name for its note.");
+      hint.append("Tap the sheet to open it full screen.", document.createElement("br"),
+        either("Pinch to zoom, then tap a name for its note.", "Pinch to zoom, then tap a blank to fill it in."));
     } else {
       const mac = /Mac|iPhone|iPad/.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform);
-      hint.append((mac ? "⌘" : "Ctrl") + " + scroll or double-click to zoom.", document.createElement("br"), "Click a name to read its note.");
+      hint.append((mac ? "⌘" : "Ctrl") + " + scroll or double-click to zoom.", document.createElement("br"),
+        either("Click a name to read its note.", "Click a blank to fill it in."));
     }
     // Beside the Replay button (twelve.js) when the page has one.
     const tools = document.querySelector(".sheet-tools");
@@ -309,6 +319,88 @@
       if (e.key !== "Escape" || !current) return;
       if (!current.zoomOut()) leave();
     });
+
+    // ---- Find a name ----
+    // "Find" (before Full screen, and at the top left in full screen) asks for a name, like Gideon,
+    // with the sheet's names offered as you type. It opens the sheet full screen, zooms to that
+    // name, rings it for a moment and shows its note. It searches the filled sheet, so it is
+    // hidden while only the blank sheet is shown (sheet.css).
+    const lens = () => {
+      const s = document.createElementNS(NS, "svg");
+      s.setAttribute("viewBox", "0 0 16 16");
+      s.setAttribute("aria-hidden", "true");
+      s.innerHTML = '<circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.3 10.3L14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
+      return s;
+    };
+    const findLabel = document.createElement("span");
+    findLabel.className = "label";
+    findLabel.textContent = "Find";
+    const findBtn = document.createElement("button");
+    Object.assign(findBtn, { type: "button", className: "findbtn", title: "Find a name on the sheet" });
+    findBtn.setAttribute("aria-label", "Find a name on the sheet");
+    findBtn.append(lens(), findLabel);
+    open.before(findBtn);
+    const findFull = document.createElement("button");
+    Object.assign(findFull, { type: "button", className: "explore-find", title: "Find a name" });
+    findFull.setAttribute("aria-label", "Find a name");
+    findFull.append(lens());
+    document.body.append(findFull);
+    const bar = document.createElement("form");
+    bar.className = "find-bar";
+    bar.hidden = true;
+    bar.innerHTML = '<input type="search" list="find-names" placeholder="Find a name, like Gideon" aria-label="Find a name on the sheet" autocomplete="off"><datalist id="find-names"></datalist><button type="submit">Find</button><button type="button" class="find-close" aria-label="Close">×</button>';
+    document.body.append(bar);
+    const input = bar.querySelector("input");
+    const filled = canvases.find(c => c.classList.contains("filled")) || canvases[0];
+    let names = null;
+    const gather = () => {
+      names = [...filled.querySelectorAll("svg *")].filter(n => n.querySelector(NOTE) && n.getBBox && n.getBBox().width > 0)
+        .map(n => ({ node: n, name: noteParts(n).name })).filter(e => e.name);
+      const list = bar.querySelector("datalist");
+      [...new Set(names.map(e => e.name))].sort((a, b) => a.localeCompare(b)).forEach(n => list.append(Object.assign(document.createElement("option"), { value: n })));
+    };
+    const openBar = () => {
+      if (!names) gather();
+      bar.hidden = false;
+      input.value = "";
+      input.setCustomValidity("");
+      input.focus();
+    };
+    findBtn.addEventListener("click", openBar);
+    findFull.addEventListener("click", openBar);
+    bar.querySelector(".find-close").addEventListener("click", () => { bar.hidden = true; });
+    input.addEventListener("input", () => input.setCustomValidity(""));
+    input.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); bar.hidden = true; } });
+    bar.addEventListener("submit", e => {
+      e.preventDefault();
+      const q = input.value.trim().toLowerCase();
+      if (!q) return;
+      // An exact name first, then a name that starts with the words, then one that holds them.
+      const rank = n => { n = n.toLowerCase(); return n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : 9; };
+      const best = names.map(e => ({ e, r: rank(e.name) })).filter(x => x.r < 9).sort((a, b) => a.r - b.r || a.e.name.length - b.e.name.length)[0];
+      if (!best) { input.setCustomValidity("Nothing on the sheet by that name."); input.reportValidity(); return; }
+      bar.hidden = true;
+      input.blur();
+      // Full screen always shows the filled sheet while Find is on offer.
+      const entering = !current;
+      if (entering) open.click();
+      // Going full screen resizes the page, which sets the zoom back to the whole sheet, so the
+      // zoom to the name waits for that.
+      setTimeout(() => {
+        current.focus(best.e.node);
+        showNote(best.e.node);
+        ring(best.e.node);
+      }, entering ? 500 : 0);
+      window.twelveTrack("find", { sheet: sheetName, item: best.e.name.slice(0, 100) });
+    });
+  }
+
+  // A ring around a part of the sheet for a moment, to show where a found name is.
+  function ring(node) {
+    const svg = node.ownerSVGElement, b = node.getBBox(), r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    [["class", "find-ring"], ["x", b.x - 5], ["y", b.y - 4], ["width", b.width + 10], ["height", b.height + 8], ["rx", 4]].forEach(([k, v]) => r.setAttribute(k, v));
+    svg.append(r);
+    setTimeout(() => r.remove(), 2600);
   }
 
   // ---- A tap or a click on a name shows its note ----
@@ -341,10 +433,19 @@
         if (e.key === "Escape" && !noteCard.hidden) { hideNote(); e.stopImmediatePropagation(); }
       }, true);
     }
-    // The card's heading is the name the sheet gives the part ("data-name", like a covenant's), or
-    // else the words shown on it. Those are read a piece at a time, so a name and a year drawn
-    // apart keep a space between them ("Joel 500"). A name in a list keeps the comma after it on
-    // the sheet, so that is left off.
+    const { name, note } = noteParts(node);
+    noteCard.querySelector("b").textContent = name;
+    noteCard.querySelector("b").hidden = !name;
+    linkRefs(noteCard.querySelector("p"), note);
+    noteCard.hidden = false;
+    window.twelveTrack("note_open", { sheet: sheetName, item: name.slice(0, 100) });
+  }
+  function hideNote() { if (noteCard) noteCard.hidden = true; }
+  // A note card's heading and text. The heading is the name the sheet gives the part ("data-name",
+  // like a covenant's), or else the words shown on it. Those are read a piece at a time, so a name
+  // and a year drawn apart keep a space between them ("Joel 500"). A name in a list keeps the
+  // comma after it on the sheet, so that is left off.
+  function noteParts(node) {
     const words = [];
     const walk = n => n.childNodes.forEach(c => {
       if (c.nodeType === 3) words.push(c.textContent);
@@ -357,13 +458,75 @@
     // shows it, and the heading becomes just that name ("Joel", not "Joel 500").
     const lead = note.match(/^([^.:]{1,60})[.:]\s+/);
     if (lead && name.startsWith(lead[1])) { name = lead[1]; note = note.slice(lead[0].length); }
-    noteCard.querySelector("b").textContent = name;
-    noteCard.querySelector("b").hidden = !name;
-    noteCard.querySelector("p").textContent = note;
-    noteCard.hidden = false;
-    window.twelveTrack("note_open", { sheet: sheetName, item: name.slice(0, 100) });
+    return { name, note };
   }
-  function hideNote() { if (noteCard) noteCard.hidden = true; }
+
+  // ---- The blank sheet as a quiz ----
+  // On the blank sheet, a tap or a click on a blank fills in its word, and another hides it again.
+  // A blank is a "slot" (twelve.js) just before its hidden word, or a book, badge or numbered mark
+  // whose words are hidden (sheet.css shows what is "revealed").
+  // A printed blank sheet is always blank, so any words filled in on screen are hidden again first.
+  addEventListener("beforeprint", () => document.querySelectorAll("svg.blank .revealed").forEach(e => e.classList.remove("revealed")));
+  function revealAt(cx, cy, svg) {
+    for (const [dx, dy] of [[0, 0], [0, -6], [0, 6], [-6, 0], [6, 0]]) {
+      for (const hit of document.elementsFromPoint(cx + dx, cy + dy)) {
+        if (!svg.contains(hit)) continue;
+        const blank = hit.closest(".slot, .book, .badge, .ndot, .wmark, .lmark");
+        if (blank && svg.contains(blank)) { blank.classList.toggle("revealed"); return true; }
+      }
+    }
+    return false;
+  }
+
+  // ---- A note's Bible references open the passage ----
+  // Each reference in a note, like "Judges 6 to 8" or "John 3:16", becomes a link that opens the
+  // passage on esv.org in a new tab. A reference that leaves out its book after a semicolon
+  // ("Genesis 1:27; 2:7-8") keeps the book before it. A list of verses in one chapter ("Luke 23:33,
+  // 46") opens the whole chapter, which holds them all.
+  const BOOKS = ["Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Joshua", "Judges", "Ruth", "1 Samuel", "2 Samuel",
+    "1 Kings", "2 Kings", "1 Chronicles", "2 Chronicles", "Ezra", "Nehemiah", "Esther", "Job", "Psalms", "Psalm", "Proverbs",
+    "Ecclesiastes", "Song of Solomon", "Isaiah", "Jeremiah", "Lamentations", "Ezekiel", "Daniel", "Hosea", "Joel", "Amos",
+    "Obadiah", "Jonah", "Micah", "Nahum", "Habakkuk", "Zephaniah", "Haggai", "Zechariah", "Malachi", "Matthew", "Mark", "Luke",
+    "John", "Acts", "Romans", "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians",
+    "1 Thessalonians", "2 Thessalonians", "1 Timothy", "2 Timothy", "Titus", "Philemon", "Hebrews", "James", "1 Peter",
+    "2 Peter", "1 John", "2 John", "3 John", "Jude", "Revelation"];
+  // A place in a book: a chapter, its verses, a range ("6:1-8", "18:13 to 19:36"), and more verses
+  // after commas. A range never runs on into another book ("1 Kings 12 to 2 Kings 17").
+  const SPOT = "\\d+(?::\\d+)?(?:[-–]\\d+(?::\\d+)?)?(?:,\\s*\\d+(?:[-–]\\d+)?)*(?:\\s+to\\s+\\d+(?::\\d+)?(?!\\s+[A-Z]))?";
+  const REF = new RegExp(`\\b(${BOOKS.slice().sort((a, b) => b.length - a.length).join("|").replace(/ /g, "\\s")})\\s+(${SPOT})`, "g");
+  // A reference after a semicolon with no book of its own, unless a book name follows ("; 1 Peter").
+  const REF_MORE = new RegExp(`^;\\s*(${SPOT})(?![\\d:]|\\s+[A-Z])`);
+  const passage = (book, spot) => {
+    let s = spot.replace(/\s+to\s+/, "-").replace(/–/g, "-");
+    if (s.includes(",")) s = s.split(/[:,]/)[0];
+    return "https://www.esv.org/" + encodeURIComponent(book + " " + s).replace(/%20/g, "+").replace(/%3A/g, ":") + "/";
+  };
+  function linkRefs(p, text) {
+    p.replaceChildren();
+    const link = (book, spot, words) => {
+      const a = document.createElement("a");
+      Object.assign(a, { href: passage(book, spot), target: "_blank", rel: "noopener", textContent: words });
+      a.title = "Read " + book + " " + spot.replace(/\s+to\s+/, "-") + " on esv.org";
+      p.append(a);
+    };
+    let at = 0, m;
+    REF.lastIndex = 0;
+    while ((m = REF.exec(text))) {
+      p.append(text.slice(at, m.index));
+      link(m[1], m[2], m[0]);
+      at = REF.lastIndex;
+      // References after a semicolon with no book of their own belong to the same book.
+      let more;
+      while ((more = text.slice(at).match(REF_MORE))) {
+        const lead = more[0].slice(0, more[0].length - more[1].length);
+        p.append(lead);
+        link(m[1], more[1], more[1]);
+        at += more[0].length;
+      }
+      REF.lastIndex = at;
+    }
+    p.append(text.slice(at));
+  }
   // The part of the sheet with a note at a point on the screen. A finger is wider than a word, so
   // a few points around the tap are tried too.
   function noteAt(cx, cy, svg) {
@@ -492,7 +655,11 @@
       if (downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 4) return;
       clearTimeout(clickTimer);
       const { clientX, clientY } = e;
-      clickTimer = setTimeout(() => { const n = noteAt(clientX, clientY, svg); if (n) showNote(n); else hideNote(); }, 260);
+      clickTimer = setTimeout(() => {
+        if (svg.classList.contains("blank")) { revealAt(clientX, clientY, svg); return; }
+        const n = noteAt(clientX, clientY, svg);
+        if (n) showNote(n); else hideNote();
+      }, 260);
     });
     // Double-click zooms in on that spot, or back out to the whole sheet.
     canvas.addEventListener("dblclick", e => {
@@ -563,10 +730,11 @@
         lastTap = now;
         // One tap, once it is clear that no second tap is coming: on the page, before the sheet is
         // zoomed, it opens full screen, since the sheet is too small there to tap one name. In full
-        // screen, or once zoomed, it shows the note under it.
+        // screen, or once zoomed, it shows the note under it, or on the blank sheet fills in a blank.
         const { clientX, clientY } = touch;
         noteTimer = setTimeout(() => {
           if (!fit && s <= 1 && openFull) { openFull(); return; }
+          if (svg.classList.contains("blank")) { revealAt(clientX, clientY, svg); return; }
           const n = noteAt(clientX, clientY, svg);
           if (n) showNote(n); else hideNote();
         }, 320);
@@ -593,7 +761,15 @@
     return {
       enter() { canvas.classList.add("exploring"); fit = 1; whole(); },
       exit() { canvas.classList.remove("exploring"); fit = 0; whole(); },
-      zoomOut() { if (s <= 1) return false; whole(); return true; }
+      zoomOut() { if (s <= 1) return false; whole(); return true; },
+      // Zoom to a part of the sheet (Find): at least three times, with it a little above the
+      // middle of the screen, clear of the note card at the foot.
+      focus(node) {
+        if (sharp) sharpen(false);
+        const c = canvas.getBoundingClientRect(), b = node.getBoundingClientRect();
+        zoomAround({ s, x, y }, b.left + b.width / 2 - c.left, b.top + b.height / 2 - c.top, canvas.clientWidth / 2, canvas.clientHeight * 0.4, Math.max(s, 3));
+        sharpen(true);
+      }
     };
   }
 

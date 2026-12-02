@@ -224,16 +224,30 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
    (site.js). Replay only shows where the sheet moves as it draws itself in. */
 .sheet-tools { display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin: -6px 0 10px; }
 .sheet-tools .zoom-hint { flex: 0 1 auto; margin: 0; line-height: 1.4; }
-.replay, .fullbtn { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: 0; background: none; color: inherit; cursor: pointer;
+.replay, .fullbtn, .findbtn { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: 0; background: none; color: inherit; cursor: pointer;
   font: inherit; font-size: 11px; font-weight: 600; letter-spacing: .16em; font-stretch: 88%; text-transform: uppercase; opacity: .6; }
-.replay:hover, .fullbtn:hover { opacity: 1; }
-.replay:focus-visible, .fullbtn:focus-visible { outline: 2px solid var(--c2); outline-offset: 3px; }
-.replay svg, .fullbtn svg { width: 13px; height: 13px; min-width: 0; }
-/* On a phone the buttons are round icons, so the hint fits beside them: Full screen (site.js) and Replay. */
+.replay:hover, .fullbtn:hover, .findbtn:hover { opacity: 1; }
+.replay:focus-visible, .fullbtn:focus-visible, .findbtn:focus-visible { outline: 2px solid var(--c2); outline-offset: 3px; }
+.replay svg, .fullbtn svg, .findbtn svg { width: 13px; height: 13px; min-width: 0; }
+/* On a phone the buttons are round icons, so the hint fits beside them: Find and Full screen
+   (site.js), and Replay. */
 .touch .sheet-tools .label { display: none; }
-.touch .replay, .touch .fullbtn { justify-content: center; width: 36px; height: 36px; padding: 0; border: 1px solid rgb(127 127 127 / .5); border-radius: 50%; opacity: .8; }
-.touch .replay svg, .touch .fullbtn svg { width: 15px; height: 15px; }
+.touch .replay, .touch .fullbtn, .touch .findbtn { justify-content: center; width: 36px; height: 36px; padding: 0; border: 1px solid rgb(127 127 127 / .5); border-radius: 50%; opacity: .8; }
+.touch .replay svg, .touch .fullbtn svg, .touch .findbtn svg { width: 15px; height: 15px; }
 .touch .sheet-tools { gap: 10px; }
+/* Find searches the filled sheet, so it is hidden while only the blank sheet is shown. The hint
+   then says what a tap does on the blank sheet. */
+:root[data-view="blank"] .findbtn, :root[data-view="blank"] .explore-find { display: none !important; }
+.hint-blank { display: none; }
+:root[data-view="blank"] .hint-blank { display: inline; }
+:root[data-view="blank"] .hint-filled { display: none; }
+/* The blank sheet as a quiz (site.js): a blank that is tapped or clicked shows its word. */
+svg.blank .slot.revealed + text, svg.blank .revealed text { visibility: visible; }
+svg.blank .slot.revealed rect { opacity: 0; }
+:root:not(.touch) svg.blank .slot, :root:not(.touch) svg.blank :is(.book, .badge, .ndot, .wmark, .lmark) { cursor: pointer; }
+/* The ring around a found name, for a moment (site.js). */
+.find-ring { fill: none; stroke: var(--c2); stroke-width: 2; pointer-events: none; animation: find-ring 1.3s ease-in-out 2; }
+@keyframes find-ring { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .replay { display: none; } }
 .canvas { overflow-x: auto; background: var(--paper); border-radius: 2px;
   box-shadow: 0 1px 1px rgb(0 0 0 / .08), 0 4px 10px rgb(0 0 0 / .06), 0 24px 60px rgb(0 0 0 / .14); }
@@ -428,7 +442,9 @@ stop.s1 { stop-color: var(--c1); } stop.s2 { stop-color: var(--c2); } stop.s3 { 
 .find-blade { fill: var(--ink2); }
 .find-hit { fill: transparent; stroke: none; }
 @media print { .find-hit { display: none; } }
-svg.blank .find, svg.blank .find-key { visibility: hidden; }
+/* A picture of Jesus ("pictures"): a small cross, in the same ink as the spade. */
+.pic-cross { fill: none; stroke: var(--ink2); stroke-width: 1.4; stroke-linecap: round; }
+svg.blank .find, svg.blank .pic, svg.blank .find-key { visibility: hidden; }
 .covstar.open { fill: var(--paper); stroke: var(--ink); stroke-width: .75; stroke-linejoin: round; }
 .side { font-family: var(--serif); font-style: italic; font-size: 12.5px; }
 .note { font-family: var(--serif); font-style: italic; font-size: 11px; fill: var(--ink3); }
