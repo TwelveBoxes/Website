@@ -857,9 +857,12 @@
         if (ruleAt(k) != null) rules.push(ruleY(k) - top);
         add(base, "path", { class: "hair", d: rules.map(dy => `M${L + 0.5} ${top + dy} H${R - 0.5}`).join(" ") });
       });
-      // The return from the row above comes down the left edge of this row's first box. It is moved
-      // here, after this row's frames, so it sits on top of the frame instead of under it.
-      if (i && pieces[i - 1].link) base.appendChild(pieces[i - 1].link);
+      // The return from the row above comes down the left edge of this row's first box, under this
+      // row's frame. Its last stretch, from the top of the box to the line, is drawn again here,
+      // after the frames, so the frame does not show across it. It is the same line in the same
+      // place, and it draws in as the return reaches it (see the end of render). It is a "tail",
+      // not the row's own return, so tools/film.html leaves it out.
+      if (i && pieces[i - 1].link) pieces[i - 1].tail = add(base, "path", { class: "link tail", style: "stroke:" + linkStroke, pathLength: 1, d: `M${GX0} ${top - 1} V${h}` });
 
       // ---- The left margin: the row, its years, and the shelf labels ----
       // A "|" in a row name marks where it breaks. A name that is too wide for the margin
@@ -1532,6 +1535,7 @@
       const linkSpeed = speed * RETURN_PACE;
       time(p.taper, at);
       time(p.link, at, length(p.link) / linkSpeed);
+      if (p.tail) time(p.tail, at + (length(p.link) - length(p.tail)) / linkSpeed, length(p.tail) / linkSpeed);
       p.chevs.forEach((c, k) => time(c, at + p.chevAt[k] / linkSpeed));
       at += length(p.link) / linkSpeed;
     });

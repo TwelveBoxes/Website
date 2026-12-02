@@ -217,7 +217,7 @@
     // The rows: their boxes, and when their line starts and ends in the sheet's own time.
     const rows = [...svg.querySelectorAll(":scope > g.row")].map(g => {
       const tiles = [...g.querySelectorAll("rect.tile")].map(r => ({ x: +r.getAttribute("x"), y: +r.getAttribute("y"), width: +r.getAttribute("width"), height: +r.getAttribute("height") }));
-      const route = g.querySelector(".route"), link = g.querySelector(".link");
+      const route = g.querySelector(".route"), link = g.querySelector(".link:not(.tail)");
       return { g, tiles, top: tiles[0].y, end: sec(route, "--d") + sec(route, "--t"),
         linkEnd: link ? sec(link, "--d") + sec(link, "--t") : null };
     });
