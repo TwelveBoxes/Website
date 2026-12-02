@@ -144,7 +144,7 @@
       hint.append("Pinch or double-tap to zoom.", document.createElement("br"), "Tap a name to read its note.");
     } else {
       const mac = /Mac|iPhone|iPad/.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform);
-      hint.textContent = (mac ? "⌘" : "Ctrl") + " + scroll or double-click to zoom";
+      hint.append((mac ? "⌘" : "Ctrl") + " + scroll or double-click to zoom.", document.createElement("br"), "Click a name to read its note.");
     }
     // Beside the Replay button (twelve.js) when the page has one.
     const tools = document.querySelector(".sheet-tools");
@@ -217,10 +217,11 @@
     });
   }
 
-  // ---- Phones: a tap on a name shows its note ----
-  // On a computer, holding the mouse over a part of the sheet shows its note (an SVG <title>). A
-  // phone has no hover, so a tap shows the note in a card at the foot of the screen instead. The
-  // card closes with its × button, or with the next touch anywhere else.
+  // ---- A tap or a click on a name shows its note ----
+  // On a computer, holding the mouse over a part of the sheet shows its note (an SVG <title>) in
+  // the browser's small tooltip. A phone has no hover, so a tap shows the note in a card at the
+  // foot of the screen instead, and a click does the same on a computer. The card closes with its
+  // × button, with Esc, or with the next touch or click anywhere else.
   let noteCard = null;
   function showNote(node) {
     if (!noteCard) {
@@ -235,6 +236,13 @@
       document.addEventListener("touchstart", e => {
         if (!noteCard.hidden && !noteCard.contains(e.target)) hideNote();
       }, { passive: true });
+      document.addEventListener("mousedown", e => {
+        if (!noteCard.hidden && !noteCard.contains(e.target)) hideNote();
+      });
+      // Esc closes the card first, before it zooms out or leaves full screen.
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && !noteCard.hidden) { hideNote(); e.stopImmediatePropagation(); }
+      }, true);
     }
     // The card's heading is the words shown on the sheet, and its text is the note.
     // A name in a list keeps the comma after it on the sheet, so that is left off. A note that
@@ -365,9 +373,22 @@
       keepInside(); show();
     });
     addEventListener("mouseup", () => { drag = null; canvas.classList.remove("dragging"); });
+    // A click on a name shows its note in the card, as a tap does on a phone. It waits a moment,
+    // since a double-click zooms instead, and a drag is not a click.
+    let downAt = null, clickTimer = 0;
+    canvas.addEventListener("mousedown", e => { downAt = { x: e.clientX, y: e.clientY }; });
+    canvas.addEventListener("click", e => {
+      if (onFitBtn(e) || document.documentElement.classList.contains("touch")) return;
+      if (downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 4) return;
+      clearTimeout(clickTimer);
+      const { clientX, clientY } = e;
+      clickTimer = setTimeout(() => { const n = noteAt(clientX, clientY, svg); if (n) showNote(n); else hideNote(); }, 260);
+    });
     // Double-click zooms in on that spot, or back out to the whole sheet.
     canvas.addEventListener("dblclick", e => {
       if (onFitBtn(e) || matchMedia("(pointer: coarse)").matches) return;
+      clearTimeout(clickTimer);
+      hideNote();
       if (s > 1) { whole(); return; }
       const p = at(e);
       zoomAround({ s, x, y }, p.px, p.py, p.px, p.py, 2.5);

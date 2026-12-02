@@ -135,6 +135,8 @@ html { scrollbar-gutter: stable; }
 .canvas.zoomed { overflow: hidden; }
 :root:not(.touch) .canvas.zoomed svg { cursor: grab; }
 :root:not(.touch) .canvas.dragging svg { cursor: grabbing; }
+/* A part of the sheet with a note shows a pointing hand, since a click opens its note. */
+:root:not(.touch) .canvas:not(.dragging) svg :has(> title) { cursor: pointer; }
 .touch .canvas { overflow: hidden; touch-action: pan-y; }
 .touch .canvas.zoomed { touch-action: none; }
 .zoom-hint { margin: -4px 0 10px; font-size: 11px; letter-spacing: .04em; text-align: right; opacity: .6; }
