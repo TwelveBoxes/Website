@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Testament History Books Chart, Printable · Twelve Boxes</title>
+<meta name="description" content="The twelve history books of the Old Testament, Joshua to Esther, on one printable page: when each one happens, its people, its places, how it ends and a key verse.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="The history books in twelve boxes">
+<meta property="og:description" content="The twelve history books of the Old Testament, Joshua to Esther, on one printable page: when each one happens, its people, its places, how it ends and a key verse.">
+<meta property="og:url" content="https://twelveboxes.com/history/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/history.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/history/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "The history books in twelve boxes", "description": "The twelve history books of the Old Testament, Joshua to Esther, on one printable page: when each one happens, its people, its places, how it ends and a key verse.", "url": "https://twelveboxes.com/history/", "image": "https://twelveboxes.com/assets/share/history.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>The twelve history books of the Old Testament, Joshua to Esther, one book to a box. Each box gives when the book happens, its people, its places, how it ends and a key verse. In each row, the first book begins that part of the story, the second goes on with it, and the third is set beside them in the same years.</p>
+    <ol>
+      <li><b>The land</b><span>Joshua · Judges · Ruth</span></li>
+      <li><b>One kingdom</b><span>1 Samuel · 2 Samuel · 1 Chronicles</span></li>
+      <li><b>The kings</b><span>1 Kings · 2 Kings · 2 Chronicles</span></li>
+      <li><b>The return</b><span>Ezra · Nehemiah · Esther</span></li>
+    </ol>
+    <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // The history books in twelve boxes: the data. assets/twelve.js draws it as a
+  // roster, one book to a box.
+  //
+  // Joshua to Esther is twelve books. The rows are four stretches of Israel's
+  // history: the land, one kingdom, the kings, and the return. In each row the
+  // first two boxes tell the main story, one book after the other, and the third
+  // box is a book set beside them, in the same years: Ruth in the days of the
+  // judges, Chronicles telling the kings again, and Esther in Persia between
+  // Ezra 6 and 7. To keep that pattern, 1 Chronicles sits with David's reign in
+  // row II, one place ahead of its place in the Bible's order.
+  //
+  // Dates follow the ESV Study Bible, as on the Bible page. Wording follows the
+  // ESV, and each fact gives its verse where one fits.
+  // ---------------------------------------------------------------
+  const COLS = [
+    { word: "Begins", sub: "the story" },
+    { word: "Goes on", sub: "with the story" },
+    { word: "Beside", sub: "in the same years" }
+  ];
+
+  // Every box gives these facts, in this order, and a key verse at the foot.
+  //   Time    the years the book covers
+  //   People  the main people in it
+  //   Place   where it happens
+  //   Ends    how the book ends
+  const FIELDS = ["Time", "People", "Place", "Ends"];
+
+  const rows = [
+    {
+      name: "The land",
+      range: ["1406-1050 BC", "into Canaan,", "no king yet"],
+      boxes: [
+        { name: "Joshua", sub: "the land taken and shared out", subTip: "\"So Joshua took the whole land ... And Joshua gave it for an inheritance to Israel\" (Joshua 11:23 ESV).",
+          facts: [
+            { text: "1406 to ~1375 BC" },
+            { text: "Joshua, Rahab, Caleb", ref: "Joshua 2; 14" },
+            { text: "Jericho, then all Canaan", ref: "Joshua 6; 11:23" },
+            { text: "Joshua's farewell and death", ref: "Joshua 24:29" }
+          ],
+          key: { lines: ["But as for me and my house,", "we will serve the LORD."], ref: "Joshua 24:15" } },
+        { name: "Judges", sub: "sin, trouble, a cry, a rescue", subTip: "The cycle repeats through the book (Judges 2:11-19).",
+          tags: [{ t: "12 judges", kind: "twelve", tip: "Othniel, Ehud, Shamgar, Deborah, Gideon, Tola, Jair, Jephthah, Ibzan, Elon, Abdon, Samson (Judges 3 to 16)." }],
+          facts: [
+            { text: "~1375 to 1050 BC" },
+            { text: "Deborah, Gideon, Samson", ref: "Judges 4; 6; 13" },
+            { text: "Canaan, tribe by tribe", ref: "Judges 1" },
+            { text: "war with Benjamin", ref: "Judges 20-21" }
+          ],
+          key: { lines: ["There was no king in Israel. Everyone", "did what was right in his own eyes."], ref: "Judges 21:25", tip: "The last verse of Judges: In those days there was no king in Israel. Everyone did what was right in his own eyes." } },
+        { name: "Ruth", sub: "a redeemer in Bethlehem", subTip: "Boaz redeems Naomi's land and marries Ruth (Ruth 4:9-13).",
+          facts: [
+            { text: "when the judges ruled", ref: "Ruth 1:1" },
+            { text: "Naomi, Ruth, Boaz" },
+            { text: "Moab, then Bethlehem", ref: "Ruth 1:1, 22" },
+            { text: "Obed, David's grandfather", ref: "Ruth 4:17" }
+          ],
+          key: { lines: ["Your people shall be my people,", "and your God my God."], ref: "Ruth 1:16" } }
+      ]
+    },
+    {
+      name: "One kingdom",
+      range: ["1100-970 BC", "Samuel, Saul", "and David"],
+      boxes: [
+        { name: "1 Samuel", sub: "Israel asks for a king", subTip: "Now appoint for us a king to judge us like all the nations (1 Samuel 8:5).",
+          facts: [
+            { text: "~1100 to 1010 BC" },
+            { text: "Samuel, Saul, David" },
+            { text: "Shiloh, Ramah, Gibeah", ref: "1 Samuel 1; 7; 10", tip: "Samuel grows up at the tabernacle in Shiloh (1 Samuel 1:3), judges from his home in Ramah (7:17), and Saul's home is Gibeah (10:26)." },
+            { text: "Saul dies on Mount Gilboa", ref: "1 Samuel 31" }
+          ],
+          key: { lines: ["Man looks on the outward appearance,", "but the LORD looks on the heart."], ref: "1 Samuel 16:7" } },
+        { name: "2 Samuel", sub: "David's reign", subTip: "David is 30 when he begins to reign, and he reigns 40 years (2 Samuel 5:4).",
+          facts: [
+            { text: "1010 to 970 BC", ref: "2 Samuel 5:4" },
+            { text: "David, Nathan, Absalom" },
+            { text: "Hebron, then Jerusalem", ref: "2 Samuel 5:5" },
+            { text: "David's census and altar", ref: "2 Samuel 24" }
+          ],
+          key: { lines: ["Your throne shall be established forever."], ref: "2 Samuel 7:16", tip: "God's covenant with David (2 Samuel 7:12-16)." } },
+        { name: "1 Chronicles", sub: "David's reign, told again", subTip: "Chronicles retells the kings for the people back from exile, with the temple and the line of David at its center.",
+          facts: [
+            { text: "Adam to 970 BC", ref: "1 Chronicles 1:1", tip: "Chapters 1 to 9 trace the families from Adam. Chapters 10 to 29 tell of David." },
+            { text: "David, and the Levites", ref: "1 Chronicles 23" },
+            { text: "Jerusalem" },
+            { text: "David dies, Solomon reigns", ref: "1 Chronicles 29:28" }
+          ],
+          key: { lines: ["Oh give thanks to the LORD, for he is good;", "for his steadfast love endures forever!"], ref: "1 Chronicles 16:34" } }
+      ]
+    },
+    {
+      name: "The kings",
+      range: ["970-538 BC", "Solomon to", "the exile"],
+      boxes: [
+        { name: "1 Kings", sub: "the temple, then the split", subTip: "Solomon builds the temple (1 Kings 6). After him the kingdom splits in two (1 Kings 12).",
+          facts: [
+            { text: "970 to ~850 BC" },
+            { text: "Solomon, Ahab, Elijah" },
+            { text: "Jerusalem and Samaria", ref: "1 Kings 16:24" },
+            { text: "Ahab's son reigns", ref: "1 Kings 22:51", tip: "Ahab dies in battle (1 Kings 22:37), and his son Ahaziah reigns over Israel (1 Kings 22:51)." }
+          ],
+          key: { lines: ["If the LORD is God, follow him;", "but if Baal, then follow him."], ref: "1 Kings 18:21", tip: "Elijah on Mount Carmel (1 Kings 18:21)." } },
+        { name: "2 Kings", sub: "Israel falls, then Judah", subTip: "Assyria takes Israel in 722 BC (2 Kings 17). Babylon takes Judah in 586 BC (2 Kings 25).",
+          facts: [
+            { text: "~850 to 560 BC" },
+            { text: "Elisha, Hezekiah, Josiah" },
+            { text: "Samaria, Jerusalem, Babylon" },
+            { text: "Jehoiachin freed in Babylon", ref: "2 Kings 25:27" }
+          ],
+          key: { lines: ["The people of Israel had sinned", "against the LORD their God."], ref: "2 Kings 17:7", tip: "Why Israel was taken away (2 Kings 17:7)." } },
+        { name: "2 Chronicles", sub: "Judah's kings, told again", subTip: "From Solomon to the exile, told for the people back from exile.",
+          facts: [
+            { text: "970 to 538 BC" },
+            { text: "Solomon, Hezekiah, Josiah" },
+            { text: "Jerusalem" },
+            { text: "Cyrus frees the exiles", ref: "2 Chronicles 36:23" }
+          ],
+          key: { lines: ["The battle is not yours", "but God's."], ref: "2 Chronicles 20:15", tip: "Jahaziel to King Jehoshaphat and all Judah, before a great army (2 Chronicles 20:15)." } }
+      ]
+    },
+    {
+      name: "The return",
+      range: ["538-430 BC", "home from exile"],
+      boxes: [
+        { name: "Ezra", sub: "the temple rebuilt", subTip: "The second temple is finished in 516 BC (Ezra 6:15).",
+          facts: [
+            { text: "538 to 458 BC" },
+            { text: "Zerubbabel, Haggai, Ezra", ref: "Ezra 3:8; 5:1; 7:1" },
+            { text: "Babylon, then Jerusalem", ref: "Ezra 1:11" },
+            { text: "foreign wives sent away", ref: "Ezra 10" }
+          ],
+          key: { lines: ["Ezra had set his heart to study the Law", "of the LORD, and to do it."], ref: "Ezra 7:10" } },
+        { name: "Nehemiah", sub: "the wall rebuilt in 52 days", subTip: "So the wall was finished ... in fifty-two days (Nehemiah 6:15).",
+          facts: [
+            { text: "445 to ~430 BC" },
+            { text: "Nehemiah, Ezra", ref: "Nehemiah 8:9" },
+            { text: "Susa, then Jerusalem", ref: "Nehemiah 1:1" },
+            { text: "Nehemiah's last reforms", ref: "Nehemiah 13" }
+          ],
+          key: { lines: ["The joy of the LORD is your strength."], ref: "Nehemiah 8:10" } },
+        { name: "Esther", sub: "God's people kept safe",
+          tags: [{ t: "God not named", kind: "tag", tip: "The book of Esther never names God, yet he keeps his people all through it." }],
+          facts: [
+            { text: "483 to 473 BC" },
+            { text: "Esther, Mordecai, Haman" },
+            { text: "Susa, in Persia", ref: "Esther 1:2" },
+            { text: "Purim, Mordecai honored", ref: "Esther 9:26; 10:3" }
+          ],
+          key: { lines: ["Who knows whether you have not come", "to the kingdom for such a time as this?"], ref: "Esther 4:14", tip: "Mordecai to Esther (Esther 4:14)." } }
+      ]
+    }
+  ];
+
+  TwelveBoxes.draw({
+    path: "history",
+    layout: "roster",
+    name: "The history books in twelve boxes",
+    title: ["The history books ", "in twelve boxes"],
+    meta: ["JOSHUA TO ESTHER", "12 BOOKS IN 12 BOXES"],
+    label: "The twelve history books of the Old Testament, Joshua to Esther, drawn as a grid of twelve boxes",
+    cols: COLS,
+    fields: FIELDS,
+    keyLabel: "Verse",
+    // The four levels: the books, then what each is about, then the facts, then the verse.
+    levels: ["Books", "Themes", "Facts", "All"],
+    pitch: 24,
+    // As tall as the Gospels and church sheets, so the story sheets share one shape. The extra
+    // height goes mostly between the facts (twelve.js, renderRoster).
+    height: 1340,
+    rows
+  });
+</script>
+</body>
+</html>

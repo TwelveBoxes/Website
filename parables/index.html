@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parables of Jesus Chart, Printable · Twelve Boxes</title>
+<meta name="description" content="Twelve parables of Jesus in four sets of three that the Gospels give together, on one printable page: the story, who heard it, where else it is told, and a line from it.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="The parables in twelve boxes">
+<meta property="og:description" content="Twelve parables of Jesus in four sets of three that the Gospels give together, on one printable page: the story, who heard it, where else it is told, and a line from it.">
+<meta property="og:url" content="https://twelveboxes.com/parables/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/parables.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/parables/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "The parables in twelve boxes", "description": "Twelve parables of Jesus in four sets of three that the Gospels give together, on one printable page: the story, who heard it, where else it is told, and a line from it.", "url": "https://twelveboxes.com/parables/", "image": "https://twelveboxes.com/assets/share/parables.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>Twelve parables of Jesus, in four sets of three that the Gospels tell together. Each box gives the story, who heard it, where else it is told, and a line from it.</p>
+    <ol>
+      <li><b>Seeds</b><span>The sower · The growing seed · The mustard seed</span></li>
+      <li><b>Worth all</b><span>The hidden treasure · The pearl · The net</span></li>
+      <li><b>Lost</b><span>The lost sheep · The lost coin · The lost son</span></li>
+      <li><b>Ready</b><span>The faithful servant · The ten virgins · The talents</span></li>
+    </ol>
+    <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // The parables in twelve boxes: the data. assets/twelve.js draws it as a
+  // roster, one parable to a box.
+  //
+  // Jesus tells many more parables than twelve, so this is a selection, and
+  // the Gospels page keeps the full list. Each row is a set of three that a
+  // Gospel gives together, in the order Jesus tells them: the seeds by the sea
+  // in Galilee (Mark 4), the treasure, the pearl and the net in the house
+  // (Matthew 13), the three lost things on the way to Jerusalem (Luke 15), and
+  // three parables about being ready, on the Mount of Olives in his last week
+  // (Matthew 24 to 25). The columns keep the order of each passage.
+  //
+  // The italic line under each name is the parable's point, kept short. Wording
+  // follows the ESV, and each fact gives its verse.
+  // ---------------------------------------------------------------
+
+  const COLS = [
+    { word: "First", sub: "in the passage" },
+    { word: "Second", sub: "in the passage" },
+    { word: "Third", sub: "in the passage" }
+  ];
+
+  // Every box gives these facts, in this order, and a line from the parable at the foot.
+  //   Story    what happens in it
+  //   Heard    who hears it
+  //   Also in  where another Gospel tells it
+  const FIELDS = ["Story", "Heard", "Also in"];
+  const ONLY = name => ({ text: "only in " + name, none: true });
+
+  const rows = [
+    {
+      name: "Seeds",
+      range: ["Mark 4", "by the sea", "in Galilee"],
+      boxes: [
+        { name: "The sower", sub: "how the word is heard", subTip: "Jesus explains it himself: the seed is the word (Mark 4:14-20).",
+          facts: [
+            { text: "seed on four kinds of soil", ref: "Mark 4:3-8" },
+            { text: "a crowd, by the sea", ref: "Mark 4:1" },
+            { text: "Matthew 13; Luke 8" }
+          ],
+          key: { lines: ["... the ones who hear the word and", "accept it and bear fruit."], ref: "Mark 4:20" } },
+        { name: "The growing seed", sub: "God gives the growth",
+          facts: [
+            { text: "a man sleeps, the seed grows", ref: "Mark 4:26-29" },
+            { text: "a crowd, by the sea", ref: "Mark 4:1" },
+            ONLY("Mark")
+          ],
+          key: { lines: ["The seed sprouts and grows;", "he knows not how."], ref: "Mark 4:27" } },
+        { name: "The mustard seed", sub: "a small start, a great end",
+          facts: [
+            { text: "a tiny seed grows large", ref: "Mark 4:30-32" },
+            { text: "a crowd, by the sea", ref: "Mark 4:1" },
+            { text: "Matthew 13, Luke 13" }
+          ],
+          key: { lines: ["The smallest of all the seeds on earth,", "... grows up and becomes larger."], ref: "Mark 4:31-32" } }
+      ]
+    },
+    {
+      name: "Worth all",
+      range: ["Matthew 13", "in the house", "the same day"],
+      // Each row is a set of three the Gospels give together.
+      gap: "Each row is three parables that one Gospel gives together, in the order Jesus tells them.",
+      boxes: [
+        { name: "The hidden treasure", sub: "the kingdom is worth everything",
+          facts: [
+            { text: "treasure hidden in a field", ref: "Matthew 13:44" },
+            { text: "his disciples, in the house", ref: "Matthew 13:36" },
+            ONLY("Matthew")
+          ],
+          key: { lines: ["In his joy he goes and sells all", "that he has and buys that field."], ref: "Matthew 13:44" } },
+        { name: "The pearl", sub: "the kingdom is worth everything",
+          facts: [
+            { text: "a merchant finds a pearl", ref: "Matthew 13:45" },
+            { text: "his disciples, in the house", ref: "Matthew 13:36" },
+            ONLY("Matthew")
+          ],
+          key: { lines: ["On finding one pearl of great value,", "went and sold all that he had."], ref: "Matthew 13:46" } },
+        { name: "The net", sub: "sorted at the end of the age",
+          facts: [
+            { text: "a net sorts the fish", ref: "Matthew 13:47-48" },
+            { text: "his disciples, in the house", ref: "Matthew 13:36" },
+            ONLY("Matthew")
+          ],
+          key: { lines: ["The angels will come out and separate", "the evil from the righteous."], ref: "Matthew 13:49" } }
+      ]
+    },
+    {
+      name: "Lost",
+      range: ["Luke 15", "on the way to", "Jerusalem"],
+      boxes: [
+        { name: "The lost sheep", sub: "joy over one sinner who repents",
+          tags: [{ t: "1 of 100", kind: "tag", tip: "One sheep of a hundred, then one coin of ten, then one son of two: each lost thing is a larger share of what the owner has." }],
+          facts: [
+            { text: "a shepherd leaves the 99", ref: "Luke 15:3-7" },
+            { text: "Pharisees and scribes", ref: "Luke 15:1-3", tip: "Tax collectors and sinners come near to hear him, and the Pharisees and scribes grumble (Luke 15:1-3)." },
+            { text: "Matthew 18" }
+          ],
+          key: { lines: ["More joy in heaven over one sinner", "who repents."], ref: "Luke 15:7" } },
+        { name: "The lost coin", sub: "joy before the angels",
+          tags: [{ t: "1 of 10", kind: "tag", tip: "One coin of ten." }],
+          facts: [
+            { text: "a woman sweeps the house", ref: "Luke 15:8-10" },
+            { text: "Pharisees and scribes", ref: "Luke 15:1-3" },
+            ONLY("Luke")
+          ],
+          key: { lines: ["Rejoice with me, for I have found", "the coin that I had lost."], ref: "Luke 15:9" } },
+        { name: "The lost son", sub: "the father runs to him",
+          tags: [{ t: "1 of 2", kind: "tag", tip: "One son of two. The older brother will not come in to the feast (Luke 15:28)." }],
+          facts: [
+            { text: "a son comes home", ref: "Luke 15:11-32" },
+            { text: "Pharisees and scribes", ref: "Luke 15:1-3" },
+            ONLY("Luke")
+          ],
+          key: { lines: ["This my son was dead, and is alive", "again; he was lost, and is found."], ref: "Luke 15:24" } }
+      ]
+    },
+    {
+      name: "Ready",
+      range: ["Matthew 24-25", "on the Mount", "of Olives"],
+      boxes: [
+        { name: "The faithful servant", sub: "be found doing his will",
+          facts: [
+            { text: "a servant left in charge", ref: "Matthew 24:45-51" },
+            { text: "his disciples", ref: "Matthew 24:3" },
+            { text: "Luke 12" }
+          ],
+          key: { lines: ["Blessed is that servant whom his master", "will find so doing when he comes."], ref: "Matthew 24:46" } },
+        { name: "The ten virgins", sub: "be ready when he comes",
+          facts: [
+            { text: "five wise, five foolish", ref: "Matthew 25:1-13" },
+            { text: "his disciples", ref: "Matthew 24:3" },
+            ONLY("Matthew")
+          ],
+          key: { lines: ["Watch therefore, for you know neither", "the day nor the hour."], ref: "Matthew 25:13" } },
+        { name: "The talents", sub: "use what he gives",
+          facts: [
+            { text: "five, two and one talent", ref: "Matthew 25:14-30" },
+            { text: "his disciples", ref: "Matthew 24:3" },
+            { text: "Luke 19, as minas", tip: "Luke tells a like parable with minas instead of talents (Luke 19:11-27)." }
+          ],
+          key: { lines: ["Well done, good and faithful servant."], ref: "Matthew 25:21" } }
+      ]
+    }
+  ];
+
+  TwelveBoxes.draw({
+    path: "parables",
+    layout: "roster",
+    name: "The parables in twelve boxes",
+    title: ["The parables ", "in twelve boxes"],
+    meta: ["FOUR SETS OF THREE", "12 PARABLES IN 12 BOXES"],
+    label: "Twelve parables of Jesus in four sets of three, drawn as a grid of twelve boxes",
+    cols: COLS,
+    fields: FIELDS,
+    keyLabel: "Verse",
+    // The four levels: the parables, then their points, then the facts, then the verse.
+    levels: ["Parables", "Points", "Facts", "All"],
+    pitch: 24,
+    // As tall as the timeline sheets, so every sheet has the same shape (twelve.js, renderRoster).
+    height: 1340,
+    rows
+  });
+</script>
+</body>
+</html>

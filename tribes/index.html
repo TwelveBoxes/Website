@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 Tribes of Israel Chart, Printable · Twelve Boxes</title>
+<meta name="description" content="The twelve tribes of Israel in their four camps on one printable page: each tribe's mother, blessings, census, land and people.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="The tribes in twelve boxes">
+<meta property="og:description" content="The twelve tribes of Israel in their four camps on one printable page: each tribe's mother, blessings, census, land and people.">
+<meta property="og:url" content="https://twelveboxes.com/tribes/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/tribes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/tribes/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "The tribes of Israel in twelve boxes", "description": "The twelve tribes of Israel in their four camps on one printable page: each tribe's mother, blessings, census, land and people.", "url": "https://twelveboxes.com/tribes/", "image": "https://twelveboxes.com/assets/share/tribes.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>The twelve tribes of Israel as they camp around the tabernacle in Numbers 2, in four camps of three. Each box gives the tribe’s mother, Moses’ blessing, both census counts, its land, a person from the tribe, and Jacob’s words over it. Levi camps around the tabernacle itself, and Joseph is two tribes, Ephraim and Manasseh.</p>
+    <ol>
+      <li><b>East</b><span>Judah · Issachar · Zebulun</span></li>
+      <li><b>South</b><span>Reuben · Simeon · Gad</span></li>
+      <li><b>West</b><span>Ephraim · Manasseh · Benjamin</span></li>
+      <li><b>North</b><span>Dan · Asher · Naphtali</span></li>
+    </ol>
+    <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // The tribes in twelve boxes: the data. assets/twelve.js draws it as a
+  // roster, one tribe to a box.
+  //
+  // The grid is the camp of Numbers 2. The four rows are the four camps around
+  // the tabernacle, in the order they set out: east (Judah's camp), south
+  // (Reuben's), west (Ephraim's) and north (Dan's). In each camp the first
+  // tribe leads, the second camps next to it, and then comes the third, as
+  // Numbers 2 lists them. Levi has no camp of its own: the Levites camp around
+  // the tabernacle and carry it in the middle of the march (Numbers 1:47-53,
+  // 2:17). Joseph is two tribes, his sons Ephraim and Manasseh, whom Jacob takes
+  // as his own (Genesis 48:5). So the twelve here are the twelve that camp.
+  //
+  // Dates and wording follow the ESV. Each fact gives its verse.
+  // ---------------------------------------------------------------
+  const COLS = [
+    { word: "Leads", sub: "the camp" },
+    { word: "Next", sub: "to him" },
+    { word: "Then", sub: "the third" }
+  ];
+
+  // Every box gives these facts, in this order, and Jacob's words over the tribe at the foot.
+  //   Mother  the tribe's mother, and where the son comes in Jacob's twelve
+  //   Moses   Moses' blessing (Deuteronomy 33)
+  //   Census  the fighting men in the first census and the second (Numbers 1; 26)
+  //   Land    the tribe's land (Joshua 13 to 19)
+  //   Person  someone the Bible names from the tribe
+  //   Jacob   Jacob's blessing (Genesis 49), or his words over Joseph's sons (Genesis 48)
+  const FIELDS = ["Mother", "Moses", "Census", "Land", "Person"];
+
+  const joseph = { t: "Joseph's son", kind: "tag", tip: "Jacob takes Joseph's two sons as his own, so Joseph becomes two tribes (Genesis 48:5)." };
+
+  const rows = [
+    {
+      // Numbers 2:3-9. Judah, Issachar and Zebulun are all sons of Leah.
+      name: "East",
+      range: ["camp of Judah", "186,400 men", "sets out first", "Leah's sons"],
+      boxes: [
+        { name: "Judah", sub: "sounds like \"praise\"", subTip: "\"This time I will praise the LORD\" (Genesis 29:35 ESV).",
+          facts: [
+            { text: "Leah, 4th son", ref: "Genesis 29:35" },
+            { text: "\"Hear, O LORD, the voice of Judah\"", ref: "Deuteronomy 33:7" },
+            { text: "74,600, then 76,500", ref: "Numbers 1:27; 26:22" },
+            { text: "the south, around Hebron", ref: "Joshua 15" },
+            { text: "David, and Jesus", ref: "Revelation 5:5", tip: "David is from Judah (Ruth 4:18-22). Jesus is \"the Lion of the tribe of Judah\" (Revelation 5:5 ESV)." }
+          ],
+          key: { lines: ["The scepter shall not depart from Judah."], ref: "Genesis 49:10" } },
+        { name: "Issachar", sub: "sounds like \"wages\"", subTip: "\"God has given me my wages\" (Genesis 30:18 ESV).",
+          facts: [
+            { text: "Leah, 9th son", ref: "Genesis 30:18" },
+            { text: "\"Issachar, in your tents\"", ref: "Deuteronomy 33:18" },
+            { text: "54,400, then 64,300", ref: "Numbers 1:29; 26:25" },
+            { text: "the Jezreel valley", ref: "Joshua 19:17-23" },
+            { text: "Tola, a judge", ref: "Judges 10:1" }
+          ],
+          key: { lines: ["Issachar is a strong donkey,", "crouching between the sheepfolds."], ref: "Genesis 49:14" } },
+        { name: "Zebulun", sub: "sounds like \"honor\"", subTip: "\"Now my husband will honor me\" (Genesis 30:20 ESV).",
+          facts: [
+            { text: "Leah, 10th son", ref: "Genesis 30:20" },
+            { text: "\"Rejoice ... in your going out\"", ref: "Deuteronomy 33:18" },
+            { text: "57,400, then 60,500", ref: "Numbers 1:31; 26:27" },
+            { text: "lower Galilee", ref: "Joshua 19:10-16" },
+            { text: "Elon, a judge", ref: "Judges 12:11" }
+          ],
+          key: { lines: ["Zebulun shall dwell at the shore of the sea;", "he shall become a haven for ships."], ref: "Genesis 49:13" } }
+      ]
+    },
+    {
+      // Numbers 2:10-16. Reuben and Simeon are sons of Leah, and Gad a son of Zilpah.
+      name: "South",
+      range: ["camp of Reuben", "151,450 men", "sets out second", "Leah and Zilpah"],
+      // Numbers 2:17: after the camps of Judah and Reuben, the tabernacle sets out with the Levites.
+      gap: "The Levites, who have no land of their own, carry the tabernacle in the middle of the march (Numbers 2:17).",
+      boxes: [
+        { name: "Reuben", sub: "means \"see, a son\"", subTip: "Genesis 29:32.",
+          facts: [
+            { text: "Leah, 1st son", ref: "Genesis 29:32" },
+            { text: "\"let Reuben live\"", ref: "Deuteronomy 33:6" },
+            { text: "46,500, then 43,730", ref: "Numbers 1:21; 26:7" },
+            { text: "east of the Jordan", ref: "Joshua 13:15-23" },
+            { text: "Dathan and Abiram", ref: "Numbers 16:1", tip: "Dathan and Abiram, of Reuben, rebel against Moses (Numbers 16:1)." }
+          ],
+          key: { lines: ["Unstable as water, you shall not", "have preeminence."], ref: "Genesis 49:4" } },
+        { name: "Simeon", sub: "sounds like \"heard\"", subTip: "\"The LORD has heard that I am hated\" (Genesis 29:33 ESV).",
+          facts: [
+            { text: "Leah, 2nd son", ref: "Genesis 29:33" },
+            { text: "not named in it", ref: "Deuteronomy 33", none: true, tip: "Moses blesses every tribe but Simeon (Deuteronomy 33)." },
+            { text: "59,300, then 22,200", ref: "Numbers 1:23; 26:14" },
+            { text: "inside Judah's land", ref: "Joshua 19:1-9" },
+            { text: "Zimri", ref: "Numbers 25:14", tip: "Zimri, a chief of Simeon, sins openly at Peor (Numbers 25:14)." }
+          ],
+          key: { lines: ["I will divide them in Jacob", "and scatter them in Israel."], ref: "Genesis 49:7", tip: "Jacob says this of Simeon and Levi together (Genesis 49:5-7)." } },
+        { name: "Gad", sub: "sounds like \"good fortune\"", subTip: "\"Good fortune has come!\" (Genesis 30:11 ESV).",
+          facts: [
+            { text: "Zilpah, 7th son", ref: "Genesis 30:11" },
+            { text: "\"he who enlarges Gad\"", ref: "Deuteronomy 33:20" },
+            { text: "45,650, then 40,500", ref: "Numbers 1:25; 26:18" },
+            { text: "Gilead, east of the Jordan", ref: "Joshua 13:24-28" },
+            { text: "men who join David", ref: "1 Chronicles 12:8", tip: "Men of Gad join David, \"whose faces were like the faces of lions\" (1 Chronicles 12:8 ESV)." }
+          ],
+          key: { lines: ["Raiders shall raid Gad, but he shall", "raid at their heels."], ref: "Genesis 49:19" } }
+      ]
+    },
+    {
+      // Numbers 2:18-24. Ephraim, Manasseh and Benjamin are all Rachel's line.
+      name: "West",
+      range: ["camp of Ephraim", "108,100 men", "sets out third", "Rachel's line"],
+      boxes: [
+        { name: "Ephraim", sub: "sounds like \"fruitful\"", subTip: "\"God has made me fruitful in the land of my affliction\" (Genesis 41:52 ESV).", tags: [joseph],
+          facts: [
+            { text: "Asenath, wife of Joseph", ref: "Genesis 41:50-52" },
+            { text: "\"ten thousands of Ephraim\"", ref: "Deuteronomy 33:17" },
+            { text: "40,500, then 32,500", ref: "Numbers 1:33; 26:37" },
+            { text: "the central hill country", ref: "Joshua 16" },
+            { text: "Joshua son of Nun", ref: "Numbers 13:8" }
+          ],
+          key: { lines: ["His younger brother shall be", "greater than he."], ref: "Genesis 48:19", tip: "Jacob crosses his hands and puts Ephraim, the younger, before Manasseh (Genesis 48:14-20)." } },
+        { name: "Manasseh", sub: "sounds like \"forget\"", subTip: "\"God has made me forget all my hardship\" (Genesis 41:51 ESV).", tags: [joseph],
+          facts: [
+            { text: "Asenath, wife of Joseph", ref: "Genesis 41:50-51" },
+            { text: "\"thousands of Manasseh\"", ref: "Deuteronomy 33:17" },
+            { text: "32,200, then 52,700", ref: "Numbers 1:35; 26:34" },
+            { text: "both sides of the Jordan", ref: "Joshua 17", tip: "Half of Manasseh settles east of the Jordan (Joshua 13:29-31) and half west of it (Joshua 17)." },
+            { text: "Gideon", ref: "Judges 6:15" }
+          ],
+          key: { lines: ["He also shall become a people, and", "he also shall be great."], ref: "Genesis 48:19" } },
+        { name: "Benjamin", sub: "means \"son of the right hand\"", subTip: "Rachel names him Ben-oni, son of my sorrow, and Jacob calls him Benjamin (Genesis 35:18).",
+          facts: [
+            { text: "Rachel, 12th son", ref: "Genesis 35:18" },
+            { text: "\"the beloved of the LORD\"", ref: "Deuteronomy 33:12" },
+            { text: "35,400, then 45,600", ref: "Numbers 1:37; 26:41" },
+            { text: "between Judah and Ephraim", ref: "Joshua 18:11-28" },
+            { text: "Saul, and Paul", ref: "Philippians 3:5", tip: "King Saul is from Benjamin (1 Samuel 9:1-2), and so is Paul (Philippians 3:5)." }
+          ],
+          key: { lines: ["Benjamin is a ravenous wolf."], ref: "Genesis 49:27" } }
+      ]
+    },
+    {
+      // Numbers 2:25-31. Dan and Naphtali are sons of Bilhah, and Asher a son of Zilpah.
+      name: "North",
+      range: ["camp of Dan", "157,600 men", "sets out last", "Bilhah and Zilpah"],
+      boxes: [
+        { name: "Dan", sub: "sounds like \"judged\"", subTip: "\"God has judged me\" (Genesis 30:6 ESV).",
+          facts: [
+            { text: "Bilhah, 5th son", ref: "Genesis 30:6" },
+            { text: "\"a lion's cub\"", ref: "Deuteronomy 33:22" },
+            { text: "62,700, then 64,400", ref: "Numbers 1:39; 26:43" },
+            { text: "the coast, then far north", ref: "Joshua 19:40-48", tip: "Dan's land is by the coast, but Dan moves north and takes Laish (Joshua 19:40-48; Judges 18)." },
+            { text: "Samson", ref: "Judges 13:2" }
+          ],
+          key: { lines: ["Dan shall judge his people as one", "of the tribes of Israel."], ref: "Genesis 49:16" } },
+        { name: "Asher", sub: "sounds like \"happy\"", subTip: "\"Happy am I!\" (Genesis 30:13 ESV).",
+          facts: [
+            { text: "Zilpah, 8th son", ref: "Genesis 30:13" },
+            { text: "\"most blessed of sons\"", ref: "Deuteronomy 33:24" },
+            { text: "41,500, then 53,400", ref: "Numbers 1:41; 26:47" },
+            { text: "the coast north to Sidon", ref: "Joshua 19:24-31" },
+            { text: "Anna the prophetess", ref: "Luke 2:36" }
+          ],
+          key: { lines: ["Asher's food shall be rich, and he", "shall yield royal delicacies."], ref: "Genesis 49:20" } },
+        { name: "Naphtali", sub: "sounds like \"wrestling\"", subTip: "\"With mighty wrestlings I have wrestled with my sister\" (Genesis 30:8 ESV).",
+          facts: [
+            { text: "Bilhah, 6th son", ref: "Genesis 30:8" },
+            { text: "\"sated with favor\"", ref: "Deuteronomy 33:23" },
+            { text: "53,400, then 45,400", ref: "Numbers 1:43; 26:50" },
+            { text: "west of the Sea of Galilee", ref: "Joshua 19:32-39" },
+            { text: "Barak", ref: "Judges 4:6" }
+          ],
+          key: { lines: ["Naphtali is a doe let loose", "that bears beautiful fawns."], ref: "Genesis 49:21" } }
+      ]
+    }
+  ];
+
+  TwelveBoxes.draw({
+    path: "tribes",
+    layout: "roster",
+    name: "The tribes of Israel in twelve boxes",
+    title: ["The tribes ", "in twelve boxes"],
+    meta: ["THE FOUR CAMPS OF NUMBERS 2", "12 TRIBES IN 12 BOXES"],
+    label: "The twelve tribes of Israel in their four camps, drawn as a grid of twelve boxes",
+    cols: COLS,
+    fields: FIELDS,
+    keyLabel: "Jacob",
+    // The four levels: the names, then what each name means, then the facts, then Jacob's words.
+    levels: ["Names", "Meanings", "Facts", "All"],
+    pitch: 23,
+    // As tall as the timeline sheets, so every sheet has the same shape (twelve.js, renderRoster).
+    height: 1340,
+    rows
+  });
+</script>
+</body>
+</html>

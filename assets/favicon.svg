@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Twelve boxes: three columns in the sheet's colors, four rows. -->
+  <rect width="32" height="32" rx="6" fill="#171614"/>
+  <g>
+    <rect x="5" y="5" width="6" height="4.5" rx="1" fill="#c38e0b"/>
+    <rect x="13" y="5" width="6" height="4.5" rx="1" fill="#c23b2e"/>
+    <rect x="21" y="5" width="6" height="4.5" rx="1" fill="#2b5daa"/>
+    <rect x="5" y="11" width="6" height="4.5" rx="1" fill="#c38e0b"/>
+    <rect x="13" y="11" width="6" height="4.5" rx="1" fill="#c23b2e"/>
+    <rect x="21" y="11" width="6" height="4.5" rx="1" fill="#2b5daa"/>
+    <rect x="5" y="17" width="6" height="4.5" rx="1" fill="#c38e0b"/>
+    <rect x="13" y="17" width="6" height="4.5" rx="1" fill="#c23b2e"/>
+    <rect x="21" y="17" width="6" height="4.5" rx="1" fill="#2b5daa"/>
+    <rect x="5" y="23" width="6" height="4.5" rx="1" fill="#c38e0b"/>
+    <rect x="13" y="23" width="6" height="4.5" rx="1" fill="#c23b2e"/>
+    <rect x="21" y="23" width="6" height="4.5" rx="1" fill="#2b5daa"/>
+  </g>
+</svg>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Israel’s Neighbors, Old Testament Nations Chart · Twelve Boxes</title>
+<meta name="description" content="Israel's neighbors on one printable page: where each nation came from, its land, how it met Israel, the prophet who spoke against it, and a verse.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="The nations in twelve boxes">
+<meta property="og:description" content="Israel's neighbors on one printable page: where each nation came from, its land, how it met Israel, the prophet who spoke against it, and a verse.">
+<meta property="og:url" content="https://twelveboxes.com/nations/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/nations.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/nations/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "The nations in twelve boxes", "description": "Israel's neighbors on one printable page: where each nation came from, its land, how it met Israel, the prophet who spoke against it, and a verse.", "url": "https://twelveboxes.com/nations/", "image": "https://twelveboxes.com/assets/share/nations.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>Twelve nations around Israel in the Old Testament. The rows go by direction, and the columns go from nearest to farthest away. Each box gives where the nation came from, its land, how it met Israel, the prophet who spoke against it, and a verse.</p>
+    <ol>
+      <li><b>In the land</b><span>Canaanites · Philistines · Tyre and Sidon</span></li>
+      <li><b>East</b><span>Ammon · Moab · Edom</span></li>
+      <li><b>South</b><span>Amalek · Midian · Egypt</span></li>
+      <li><b>North</b><span>Aram · Assyria · Babylon</span></li>
+    </ol>
+    <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // The nations in twelve boxes: the data. assets/twelve.js draws it as a
+  // roster, one nation to a box.
+  //
+  // The rows are the four sides of Israel: the peoples in and along the land,
+  // the kin across the Jordan to the east, the south toward Egypt, and the
+  // north, where the great invaders came from ("Out of the north disaster shall
+  // be let loose", Jeremiah 1:14). In each row the nations go from nearest to
+  // farthest.
+  //
+  // Each box says where the nation came from, as Genesis tells it. Every one
+  // comes from one of Noah's three sons (Genesis 10:32), and the nearest are
+  // Israel's own kin: Esau's line, Lot's sons, and Abraham's other sons.
+  //
+  // Wording follows the ESV, and each fact gives its verse.
+  // ---------------------------------------------------------------
+
+  const COLS = [
+    { word: "Near", sub: "to Israel" },
+    { word: "Farther", sub: "out" },
+    { word: "Farthest", sub: "away" }
+  ];
+
+  // Every box gives these facts, in this order, and a verse at the foot.
+  //   From     who the nation comes from
+  //   Land     where it lives
+  //   Israel   one time it meets Israel
+  //   Prophet  a prophet who speaks against it
+  const FIELDS = ["From", "Land", "Israel", "Prophet"];
+  const NO_PROPHET = { text: "no book against it", none: true };
+
+  const rows = [
+    {
+      name: "In the land",
+      range: ["Ham's line", "on the coast", "and in the land"],
+      boxes: [
+        { name: "Canaanites", sub: "the peoples of the land", subTip: "The Canaanites, Amorites, Hittites and others who live in the land God promises to Abraham (Genesis 15:18-21).",
+          facts: [
+            { text: "Canaan, Ham's son", ref: "Genesis 10:6" },
+            { text: "from Sidon to Gaza", ref: "Genesis 10:19" },
+            { text: "taken under Joshua", ref: "Joshua 11:23" },
+            NO_PROPHET
+          ],
+          key: { lines: ["The iniquity of the Amorites", "is not yet complete."], ref: "Genesis 15:16", tip: "God tells Abraham why his people must wait 400 years for the land (Genesis 15:13-16)." } },
+        { name: "Philistines", sub: "five cities on the coast", subTip: "Gaza, Ashdod, Ashkelon, Gath and Ekron (Joshua 13:3).",
+          facts: [
+            { text: "Egypt's line", ref: "Genesis 10:13-14", tip: "Casluhim, from whom the Philistines came (Genesis 10:13-14). They come to Canaan from Caphtor (Amos 9:7)." },
+            { text: "the southern coast", ref: "Joshua 13:3" },
+            { text: "Samson, then Goliath", ref: "Judges 16; 1 Samuel 17" },
+            { text: "Amos", ref: "Amos 1:6-8" }
+          ],
+          key: { lines: ["I come to you in the name", "of the LORD of hosts."], ref: "1 Samuel 17:45", tip: "David to Goliath of Gath (1 Samuel 17:45)." } },
+        { name: "Tyre and Sidon", sub: "the cities of the north coast",
+          facts: [
+            { text: "Sidon, Canaan's firstborn", ref: "Genesis 10:15" },
+            { text: "the coast north of Israel" },
+            { text: "Hiram helps build the temple", ref: "1 Kings 5:1-12", tip: "Hiram king of Tyre sends cedar and workmen for the temple (1 Kings 5:1-12). Later Ahab marries Jezebel, daughter of the king of the Sidonians (1 Kings 16:31)." },
+            { text: "Ezekiel", ref: "Ezekiel 26-28" }
+          ],
+          key: { lines: ["Yet even the dogs eat the crumbs", "that fall from their masters' table."], ref: "Matthew 15:27", tip: "A Canaanite woman from the region of Tyre and Sidon, whose daughter Jesus heals (Matthew 15:21-28)." } }
+      ]
+    },
+    {
+      name: "East",
+      range: ["kin of Israel", "across the", "Jordan"],
+      gap: "Every nation here comes from one of Noah's 3 sons, and the nearest are Israel's own kin (Genesis 10:32).",
+      boxes: [
+        { name: "Ammon", sub: "from Lot's younger daughter", subTip: "Genesis 19:36-38.",
+          facts: [
+            { text: "Ben-ammi, Lot's son", ref: "Genesis 19:38" },
+            { text: "Rabbah, east of Gilead", ref: "2 Samuel 12:26" },
+            { text: "Jephthah defeats them", ref: "Judges 11:32-33" },
+            { text: "Amos", ref: "Amos 1:13-15" }
+          ],
+          key: { lines: ["I have given it to the sons of Lot", "for a possession."], ref: "Deuteronomy 2:19", tip: "God tells Israel not to take Ammon's land (Deuteronomy 2:19)." } },
+        { name: "Moab", sub: "from Lot's older daughter", subTip: "Genesis 19:36-37.",
+          facts: [
+            { text: "Moab, Lot's son", ref: "Genesis 19:37" },
+            { text: "east of the Dead Sea", ref: "Numbers 22:1" },
+            { text: "Balak hires Balaam", ref: "Numbers 22:4-6" },
+            { text: "Isaiah, Jeremiah", ref: "Isaiah 15; Jeremiah 48" }
+          ],
+          key: { lines: ["Your people shall be my people,", "and your God my God."], ref: "Ruth 1:16", tip: "Ruth the Moabite, who becomes David's great-grandmother (Ruth 1:16; 4:17)." } },
+        { name: "Edom", sub: "also called Seir", subTip: "Esau settles in the hill country of Seir (Genesis 36:8).",
+          facts: [
+            { text: "Esau, Jacob's brother", ref: "Genesis 36:1" },
+            { text: "Seir, south of the Dead Sea", ref: "Genesis 36:8" },
+            { text: "refuses Israel passage", ref: "Numbers 20:14-21" },
+            { text: "Obadiah", ref: "Obadiah 1-21", tip: "Edom gloats over Judah's fall in 586 BC (Obadiah 10-14)." }
+          ],
+          key: { lines: ["Do not gloat over the day of your brother", "in the day of his misfortune."], ref: "Obadiah 12" } }
+      ]
+    },
+    {
+      name: "South",
+      range: ["toward Egypt", "and Arabia"],
+      boxes: [
+        { name: "Amalek", sub: "the first to attack Israel", subTip: "Amalek attacks Israel at Rephidim, soon after the exodus (Exodus 17:8). Haman is an Agagite, from the line of Amalek's king Agag (Esther 3:1; 1 Samuel 15:8).",
+          facts: [
+            { text: "Amalek, Esau's grandson", ref: "Genesis 36:12" },
+            { text: "the Negeb", ref: "Numbers 13:29" },
+            { text: "attacks at Rephidim", ref: "Exodus 17:8" },
+            { text: "Samuel, to Saul", ref: "1 Samuel 15:2-3" }
+          ],
+          key: { lines: ["I will utterly blot out the memory", "of Amalek from under heaven."], ref: "Exodus 17:14" } },
+        { name: "Midian", sub: "with the Ishmaelites", subTip: "Midianites and Ishmaelites travel together and are named as one (Genesis 37:28, 36; Judges 8:24). Ishmael is Abraham's son by Hagar (Genesis 16:15).",
+          facts: [
+            { text: "Midian, Abraham's son", ref: "Genesis 25:1-2", tip: "Midian is a son of Abraham by Keturah (Genesis 25:1-2)." },
+            { text: "the desert, where Moses flees", ref: "Exodus 2:15" },
+            { text: "Gideon's 300 rout them", ref: "Judges 7" },
+            NO_PROPHET
+          ],
+          key: { lines: ["A sword for the LORD", "and for Gideon!"], ref: "Judges 7:20" } },
+        { name: "Egypt", sub: "where Israel becomes a nation",
+          facts: [
+            { text: "Egypt, Ham's son", ref: "Genesis 10:6" },
+            { text: "the Nile" },
+            { text: "430 years, then the exodus", ref: "Exodus 12:40-41" },
+            { text: "Isaiah, Ezekiel", ref: "Isaiah 19; Ezekiel 29" }
+          ],
+          key: { lines: ["Out of Egypt I called my son."], ref: "Hosea 11:1", tip: "Said of Israel, and fulfilled in Jesus, who comes back from Egypt as a child (Matthew 2:15)." } }
+      ]
+    },
+    {
+      name: "North",
+      range: ["from the north", "Jeremiah 1:14"],
+      boxes: [
+        { name: "Aram", sub: "Syria, with Damascus", subTip: "The head of Syria is Damascus (Isaiah 7:8). The ESV calls Aram Syria in the books of Kings.",
+          facts: [
+            { text: "Aram, Shem's son", ref: "Genesis 10:22" },
+            { text: "Damascus", ref: "Isaiah 7:8" },
+            { text: "Naaman healed in the Jordan", ref: "2 Kings 5:14" },
+            { text: "Amos", ref: "Amos 1:3-5" }
+          ],
+          key: { lines: ["A wandering Aramean was my father."], ref: "Deuteronomy 26:5", tip: "Said of Jacob, whose mother's family lives in Aram (Genesis 28:5)." } },
+        { name: "Assyria", sub: "with Nineveh, that great city", subTip: "Jonah 1:2.",
+          facts: [
+            { text: "Asshur, Shem's son", ref: "Genesis 10:22" },
+            { text: "Nineveh, on the Tigris", ref: "Genesis 10:11" },
+            { text: "takes Israel away in 722", ref: "2 Kings 17:6" },
+            { text: "Jonah, then Nahum", ref: "Jonah 1:2; Nahum 1:1" }
+          ],
+          key: { lines: ["Should not I pity Nineveh,", "that great city?"], ref: "Jonah 4:11" } },
+        { name: "Babylon", sub: "first Babel, then the Chaldeans", subTip: "Babel is the first city of Nimrod's kingdom, in the land of Shinar (Genesis 10:10; 11:2-9).",
+          facts: [
+            { text: "Babel, built by Nimrod", ref: "Genesis 10:8-10" },
+            { text: "Shinar, on the Euphrates", ref: "Genesis 11:2" },
+            { text: "takes Judah away", ref: "2 Kings 25:11" },
+            { text: "Isaiah, Jeremiah", ref: "Isaiah 13; Jeremiah 50" }
+          ],
+          key: { lines: ["Fallen, fallen is Babylon the great!"], ref: "Revelation 18:2" } }
+      ]
+    }
+  ];
+
+  TwelveBoxes.draw({
+    path: "nations",
+    layout: "roster",
+    name: "The nations in twelve boxes",
+    title: ["The nations ", "in twelve boxes"],
+    meta: ["ISRAEL'S NEIGHBORS AND WHERE THEY CAME FROM", "12 NATIONS IN 12 BOXES"],
+    label: "Twelve nations around Israel, on its four sides, drawn as a grid of twelve boxes",
+    cols: COLS,
+    fields: FIELDS,
+    keyLabel: "Verse",
+    // The four levels: the nations, then a note on each, then the facts, then the verse.
+    levels: ["Nations", "Notes", "Facts", "All"],
+    pitch: 23,
+    // As tall as the timeline sheets, so every sheet has the same shape (twelve.js, renderRoster).
+    height: 1340,
+    rows
+  });
+</script>
+</body>
+</html>

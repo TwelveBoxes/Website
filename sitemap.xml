@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every page of the site, for search engines. Add a new sheet here when it is added to the site. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://twelveboxes.com/</loc></url>
+  <url><loc>https://twelveboxes.com/bible/</loc></url>
+  <url><loc>https://twelveboxes.com/history/</loc></url>
+  <url><loc>https://twelveboxes.com/gospels/</loc></url>
+  <url><loc>https://twelveboxes.com/church/</loc></url>
+  <url><loc>https://twelveboxes.com/revelation/</loc></url>
+  <url><loc>https://twelveboxes.com/tribes/</loc></url>
+  <url><loc>https://twelveboxes.com/disciples/</loc></url>
+  <url><loc>https://twelveboxes.com/nations/</loc></url>
+  <url><loc>https://twelveboxes.com/gates/</loc></url>
+  <url><loc>https://twelveboxes.com/feasts/</loc></url>
+  <url><loc>https://twelveboxes.com/temple/</loc></url>
+  <url><loc>https://twelveboxes.com/breastpiece/</loc></url>
+  <url><loc>https://twelveboxes.com/parables/</loc></url>
+  <url><loc>https://twelveboxes.com/prophecies/</loc></url>
+  <url><loc>https://twelveboxes.com/about/</loc></url>
+</urlset>

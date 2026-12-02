@@ -1,0 +1,5 @@
+# Every page may be indexed. The tools folder holds scripts for building the site, not pages.
+User-agent: *
+Disallow: /tools/
+
+Sitemap: https://twelveboxes.com/sitemap.xml

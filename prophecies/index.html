@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messianic Prophecies Fulfilled in Jesus Chart, Printable · Twelve Boxes</title>
+<meta name="description" content="Twelve Old Testament prophecies fulfilled in Jesus, from the Law of Moses, the Prophets and the Psalms, on one printable page: who gave each one, when, where it is fulfilled, and how long it waited.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="The prophecies in twelve boxes">
+<meta property="og:description" content="Twelve Old Testament prophecies fulfilled in Jesus, from the Law of Moses, the Prophets and the Psalms, on one printable page: who gave each one, when, where it is fulfilled, and how long it waited.">
+<meta property="og:url" content="https://twelveboxes.com/prophecies/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/prophecies.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/prophecies/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "The prophecies in twelve boxes", "description": "Twelve Old Testament prophecies fulfilled in Jesus, from the Law of Moses, the Prophets and the Psalms, on one printable page: who gave each one, when, where it is fulfilled, and how long it waited.", "url": "https://twelveboxes.com/prophecies/", "image": "https://twelveboxes.com/assets/share/prophecies.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>Twelve Old Testament prophecies that the New Testament says Jesus fulfilled. The columns are the three parts of Scripture Jesus names in Luke 24:44: the Law of Moses, the Prophets and the Psalms. The rows follow his life. Each box gives who spoke the prophecy and when, where it is fulfilled, how many years it waited, and the verse itself.</p>
+    <ol>
+      <li><b>Birth</b><span>Son of Abraham · Born in Bethlehem · Into the world</span></li>
+      <li><b>Ministry</b><span>The Prophet like Moses · The Anointed · Zeal for his house</span></li>
+      <li><b>Suffering</b><span>The Passover lamb · Wounded for us · My God, my God</span></li>
+      <li><b>Glory</b><span>The first promise · The sign of Jonah · Seated on high</span></li>
+    </ol>
+    <p>Some are promises spoken ahead of time, like Micah’s Bethlehem. Others are pictures in Israel’s life and worship, like the Passover lamb, that the New Testament says point to him.</p>
+    <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // The prophecies in twelve boxes: the data. assets/twelve.js draws it as a
+  // roster, one prophecy to a box.
+  //
+  // The columns are the three parts of Scripture that Jesus names in Luke 24:44:
+  // "the Law of Moses and the Prophets and the Psalms" (ESV). The rows follow his
+  // life, and 1 Peter 1:11 and Luke 24:26 name its two halves: his sufferings and
+  // his glory. So each box is one part of Scripture meeting one part of his life.
+  //
+  // The Old Testament has many more than twelve, so this is a selection: in each
+  // box, one the New Testament itself ties to Jesus. Others are in the hover notes
+  // (Isaiah 7:14 under Bethlehem, Psalm 22:18 under the cry from the cross).
+  //
+  // "Given" is who spoke it and when. Dates are the ESV Study Bible's, as on the
+  // Bible sheet: Abram's call 2091 BC, the exodus 1446 BC, Deuteronomy 1406 BC,
+  // David about 1000 BC, Jonah about 760 BC, Micah about 735 BC, and Isaiah's
+  // later chapters about 700 BC. "Waited" counts to Jesus' birth at 0 AD, the
+  // start of his ministry at 30 AD, or his death and rising at 33 AD, as on the
+  // Bible sheet, so each is approximate.
+  //
+  // The verse at the foot of each box is the Old Testament verse, in ESV wording.
+  // ---------------------------------------------------------------
+
+  const COLS = [
+    { word: "Law", sub: "of Moses", tip: "Genesis to Deuteronomy, the five books Moses wrote." },
+    { word: "Prophets", sub: "Isaiah to Malachi", tip: "The books of the prophets. Here: Micah, Isaiah and Jonah." },
+    { word: "Psalms", sub: "of David", tip: "All four psalms on this sheet are psalms of David (Psalms 40, 69, 22 and 110)." }
+  ];
+
+  // Every box gives these facts, in this order, and the verse at the foot.
+  //   Given      who spoke it, and when
+  //   Fulfilled  what Jesus does, and where the New Testament says so
+  //   Waited     about how many years it waited
+  const FIELDS = ["Given", "Fulfilled", "Waited"];
+  const DAVID = { text: "David, ~1000 BC", tip: "David reigns about 1010 to 970 BC." };
+
+  const rows = [
+    {
+      name: "Birth",
+      range: ["0 AD", "Bethlehem"],
+      boxes: [
+        { name: "Son of Abraham", sub: "a blessing for all nations",
+          facts: [
+            { text: "God to Abram, 2091 BC", tip: "God calls Abram out of Haran in 2091 BC and promises that all the families of the earth will be blessed in him (Genesis 12:1-3). He repeats it to Abraham's offspring (Genesis 22:18)." },
+            { text: "born a son of Abraham", ref: "Matthew 1:1", tip: "Paul says the promise was made to one offspring, Christ, and that through him the blessing reaches the nations (Galatians 3:8, 16)." },
+            { text: "~2,090 years" }
+          ],
+          key: { lines: ["In you all the families of the earth", "shall be blessed."], ref: "Genesis 12:3" } },
+        { name: "Born in Bethlehem", sub: "the town of David",
+          tip: "Isaiah gives another sign of his birth: \"Behold, the virgin shall conceive and bear a son, and shall call his name Immanuel\" (Isaiah 7:14 ESV). Matthew says it is fulfilled in Jesus (Matthew 1:22-23).",
+          facts: [
+            { text: "Micah, ~735 BC", tip: "Micah prophesies to Judah from about 735 BC, in the days of Jotham, Ahaz and Hezekiah (Micah 1:1)." },
+            { text: "born in Bethlehem of Judea", ref: "Matthew 2:1-6", tip: "When Herod asks where the Christ is to be born, the chief priests and scribes answer with Micah 5:2: in Bethlehem of Judea (Matthew 2:4-6)." },
+            { text: "~735 years" }
+          ],
+          key: { lines: ["From you shall come forth for me", "one who is to be ruler in Israel."], ref: "Micah 5:2" } },
+        { name: "Into the world", sub: "to do God's will",
+          facts: [
+            DAVID,
+            { text: "Christ comes into the world", ref: "Hebrews 10:5-7", tip: "Hebrews gives the psalm's words to Christ as he comes into the world: \"Behold, I have come to do your will, O God\" (Hebrews 10:7 ESV)." },
+            { text: "~1,000 years" }
+          ],
+          key: { lines: ["Behold, I have come; in the scroll", "of the book it is written of me."], ref: "Psalm 40:7" } }
+      ]
+    },
+    {
+      name: "Ministry",
+      range: ["30-33 AD", "Galilee and", "Jerusalem"],
+      gap: "Each column is a part of Scripture Jesus names in Luke 24:44: the Law of Moses, the Prophets and the Psalms.",
+      boxes: [
+        { name: "The Prophet", sub: "like Moses",
+          tip: "\"This is indeed the Prophet who is to come into the world!\" say the people after he feeds the five thousand (John 6:14 ESV).",
+          facts: [
+            { text: "Moses, 1406 BC", tip: "Moses gives Deuteronomy on the plains of Moab in 1406 BC, forty years after the exodus." },
+            { text: "the prophet God raised up", ref: "Acts 3:22-26", tip: "Peter names Jesus as this prophet (Acts 3:22-26). At the transfiguration the voice from the cloud says \"listen to him\", the words of Deuteronomy 18:15 (Matthew 17:5 ESV)." },
+            { text: "~1,435 years" }
+          ],
+          key: { lines: ["A prophet like me from among you,", "... it is to him you shall listen."], ref: "Deuteronomy 18:15" } },
+        { name: "The Anointed", sub: "good news to the poor",
+          tip: "Messiah (Hebrew) and Christ (Greek) both mean \"anointed one\".",
+          facts: [
+            { text: "Isaiah, ~700 BC", tip: "Isaiah prophesies from about 740 BC into Hezekiah's reign. This is from the book's later chapters." },
+            { text: "he reads it at Nazareth", ref: "Luke 4:16-21", tip: "Jesus reads Isaiah 61 in the synagogue at Nazareth and says, \"Today this Scripture has been fulfilled in your hearing\" (Luke 4:21 ESV)." },
+            { text: "~730 years" }
+          ],
+          key: { lines: ["The LORD has anointed me to bring", "good news to the poor."], ref: "Isaiah 61:1" } },
+        { name: "Zeal for his house", sub: "a picture in David's life",
+          facts: [
+            DAVID,
+            { text: "he clears the temple", ref: "John 2:13-17", tip: "When Jesus drives the money-changers out of the temple, \"his disciples remembered that it was written, 'Zeal for your house will consume me'\" (John 2:17 ESV). Paul applies the rest of the verse to Christ (Romans 15:3)." },
+            { text: "~1,030 years" }
+          ],
+          key: { lines: ["Zeal for your house has consumed me,", "and the reproaches ... have fallen on me."], ref: "Psalm 69:9" } }
+      ]
+    },
+    {
+      name: "Suffering",
+      range: ["33 AD", "Jerusalem"],
+      boxes: [
+        { name: "The Passover lamb", sub: "a picture at the exodus",
+          facts: [
+            { text: "God to Moses, 1446 BC", tip: "God gives the Passover to Moses and Aaron in Egypt, the night of the exodus in 1446 BC (Exodus 12:1-13)." },
+            { text: "not one bone broken", ref: "John 19:31-36", tip: "The soldiers break the legs of the two men crucified with Jesus, but not his, \"that the Scripture might be fulfilled: 'Not one of his bones will be broken'\" (John 19:36 ESV). Paul calls him \"Christ, our Passover lamb\" (1 Corinthians 5:7 ESV)." },
+            { text: "~1,480 years" }
+          ],
+          key: { lines: ["You shall not break any of its bones."], ref: "Exodus 12:46" } },
+        { name: "Wounded for us", sub: "the suffering servant",
+          facts: [
+            { text: "Isaiah, ~700 BC", tip: "Isaiah 52:13 to 53:12, the fourth of Isaiah's Servant songs." },
+            { text: "he bears our sins", ref: "1 Peter 2:24", tip: "Peter quotes Isaiah 53: \"By his wounds you have been healed\" (1 Peter 2:24 ESV). Philip starts from the same chapter to tell the Ethiopian about Jesus (Acts 8:32-35)." },
+            { text: "~735 years" }
+          ],
+          key: { lines: ["He was pierced for our transgressions;", "he was crushed for our iniquities."], ref: "Isaiah 53:5" } },
+        { name: "My God, my God", sub: "David's lament",
+          subTip: "The same psalm says, \"They divide my garments among them, and for my clothing they cast lots\" (Psalm 22:18 ESV). John says the soldiers do this to fulfill it (John 19:23-24).",
+          facts: [
+            DAVID,
+            { text: "he cries its first line", ref: "Matthew 27:46", tip: "About the ninth hour Jesus cries out, \"Eli, Eli, lema sabachthani?\" that is, \"My God, my God, why have you forsaken me?\" (Matthew 27:46 ESV)." },
+            { text: "~1,030 years" }
+          ],
+          key: { lines: ["My God, my God, why have you", "forsaken me?"], ref: "Psalm 22:1" } }
+      ]
+    },
+    {
+      name: "Glory",
+      range: ["33 AD on", "until he", "returns"],
+      boxes: [
+        { name: "The first promise", sub: "the serpent crushed",
+          facts: [
+            { text: "God to the serpent, in Eden", tip: "God says it to the serpent after the fall, before any date the Bible gives (Genesis 3:14-15)." },
+            { text: "the devil's power broken", ref: "Hebrews 2:14", tip: "Through his death Jesus destroys \"the one who has the power of death, that is, the devil\" (Hebrews 2:14 ESV). Paul says God will soon crush Satan under his people's feet (Romans 16:20)." },
+            { text: "since the fall" }
+          ],
+          key: { lines: ["He shall bruise your head,", "and you shall bruise his heel."], ref: "Genesis 3:15" } },
+        { name: "The sign of Jonah", sub: "the one sign he gives",
+          facts: [
+            { text: "Jonah, ~760 BC", tip: "Jonah prophesies in Israel in the days of Jeroboam II (2 Kings 14:25), about 760 BC." },
+            { text: "raised on the third day", ref: "Matthew 28:1-6", tip: "Jesus names this as the only sign he will give: \"just as Jonah was three days and three nights in the belly of the great fish, so will the Son of Man be three days and three nights in the heart of the earth\" (Matthew 12:40 ESV)." },
+            { text: "~795 years" }
+          ],
+          key: { lines: ["Jonah was in the belly of the fish", "three days and three nights."], ref: "Jonah 1:17" } },
+        { name: "Seated on high", sub: "at God's right hand",
+          tip: "The New Testament quotes or echoes this verse more than any other Old Testament verse. Jesus himself asks how David can call his own son \"Lord\" (Matthew 22:41-45).",
+          facts: [
+            DAVID,
+            { text: "raised and exalted", ref: "Acts 2:32-36", tip: "At Pentecost Peter quotes Psalm 110:1: Jesus, raised from the dead, is exalted at the right hand of God (Acts 2:32-36)." },
+            { text: "~1,030 years", tip: "He reigns now, and the last part is still to come: \"he must reign until he has put all his enemies under his feet\" (1 Corinthians 15:25 ESV)." }
+          ],
+          key: { lines: ["Sit at my right hand, until I make", "your enemies your footstool."], ref: "Psalm 110:1" } }
+      ]
+    }
+  ];
+
+  TwelveBoxes.draw({
+    path: "prophecies",
+    layout: "roster",
+    name: "The prophecies in twelve boxes",
+    title: ["The prophecies ", "in twelve boxes"],
+    meta: ["THE LAW, THE PROPHETS, THE PSALMS", "12 PROPHECIES IN 12 BOXES"],
+    label: "Twelve Old Testament prophecies fulfilled in Jesus, by part of Scripture and part of his life, drawn as a grid of twelve boxes",
+    verse: { text: "Everything written about me in the Law of Moses and the Prophets and the Psalms must be fulfilled.", ref: "Luke 24:44" },
+    cols: COLS,
+    fields: FIELDS,
+    keyLabel: "Verse",
+    // The four levels: the prophecies, then their points, then the facts, then the verse.
+    levels: ["Prophecies", "Points", "Facts", "All"],
+    pitch: 24,
+    // As tall as the timeline sheets, so every sheet has the same shape (twelve.js, renderRoster).
+    height: 1340,
+    rows
+  });
+</script>
+</body>
+</html>

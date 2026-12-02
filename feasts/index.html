@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feasts of Israel and Hebrew Calendar Chart · Twelve Boxes</title>
+<meta name="description" content="The Hebrew year on one printable page: the twelve months in four seasons, with each month's feast or fast, an event the Bible dates to it, and a verse.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="The feasts in twelve boxes">
+<meta property="og:description" content="The Hebrew year on one printable page: the twelve months in four seasons, with each month's feast or fast, an event the Bible dates to it, and a verse.">
+<meta property="og:url" content="https://twelveboxes.com/feasts/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/feasts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/feasts/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "The feasts in twelve boxes", "description": "The Hebrew year on one printable page: the twelve months in four seasons, with each month's feast or fast, an event the Bible dates to it, and a verse.", "url": "https://twelveboxes.com/feasts/", "image": "https://twelveboxes.com/assets/share/feasts.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>The Hebrew year on one page, from Nisan in the spring to Adar at the end of winter. Each month gives its feast or fast, an event the Bible dates to it, and a verse. The feasts include Passover and Unleavened Bread, Weeks (Pentecost), Trumpets, the Day of Atonement, Booths, Dedication and Purim.</p>
+    <ol>
+      <li><b>Spring</b><span>Nisan · Ziv · Sivan</span></li>
+      <li><b>Summer</b><span>Fourth month · Fifth month · Elul</span></li>
+      <li><b>Fall</b><span>Ethanim · Bul · Chislev</span></li>
+      <li><b>Winter</b><span>Tebeth · Shebat · Adar</span></li>
+    </ol>
+    <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // The feasts in twelve boxes: the data. assets/twelve.js draws it as a
+  // roster, one month to a box, so each box's number is its month.
+  //
+  // The year starts in the spring, with the month of the exodus: "This month
+  // shall be for you the beginning of months" (Exodus 12:2). The rows are the
+  // four seasons of three months each. "Feasts" is the ESV's word (Leviticus
+  // 23:2).
+  //
+  // Each month has the name the Bible gives it. The Bible names ten of the
+  // twelve; the fourth and fifth are only numbered, and their later names
+  // (Tammuz and Ab) are not used for months in the Bible. The months follow the
+  // moon, so each one falls across two of our months.
+  //
+  // The church calendar (Advent, Lent and so on) is left out, because it comes
+  // from church history, not the Bible. Where the New Testament shows a feast
+  // fulfilled in Christ, the month's verse says so.
+  //
+  // Wording follows the ESV, and each fact gives its verse.
+  // ---------------------------------------------------------------
+  const COLS = [
+    { word: "First", sub: "month of the season" },
+    { word: "Second", sub: "month of the season" },
+    { word: "Third", sub: "month of the season" }
+  ];
+
+  // Every box gives these facts, in this order, and a verse at the foot.
+  //   Today   the months it falls across in our calendar
+  //   Feast   the feast or fast in that month
+  //   Event   something the Bible says happened in that month
+  const FIELDS = ["Today", "Feast", "Event"];
+  const NO_FEAST = { text: "no feast", none: true };
+  const pilgrim = { t: "pilgrim feast", kind: "tag", tip: "\"Three times a year all your males shall appear before the LORD your God at the place that he will choose: at the Feast of Unleavened Bread, at the Feast of Weeks, and at the Feast of Booths\" (Deuteronomy 16:16 ESV)." };
+
+  const rows = [
+    {
+      name: "Spring",
+      range: ["months 1 to 3", "barley, then", "wheat harvest"],
+      boxes: [
+        { name: "Nisan", sub: "also Abib", subTip: "This month shall be for you the beginning of months (Exodus 12:2). It is called Abib (Exodus 13:4) and Nisan (Esther 3:7).",
+          tags: [{ t: "3 feasts", kind: "trio", tip: "Passover on the 14th, Unleavened Bread from the 15th to the 21st, and Firstfruits, the day after the Sabbath (Leviticus 23:5-14). Christ is raised as the firstfruits (1 Corinthians 15:20)." }, pilgrim],
+          facts: [
+            { text: "March to April" },
+            { text: "Passover, Unleavened Bread", ref: "Leviticus 23:5-6" },
+            { text: "the exodus from Egypt", ref: "Exodus 12:51" }
+          ],
+          key: { lines: ["Christ, our Passover lamb,", "has been sacrificed."], ref: "1 Corinthians 5:7", tip: "Jesus dies at the Passover (John 19:14) and rises on the first day of the week (John 20:1)." } },
+        { name: "Ziv", sub: "later Iyyar", subTip: "1 Kings 6:1. Its later name, Iyyar, is not used in the Bible.",
+          facts: [
+            { text: "April to May" },
+            { text: "a second Passover", ref: "Numbers 9:10-11", tip: "For anyone who was unclean or on a long journey at the first Passover (Numbers 9:10-11)." },
+            { text: "both temples begun", ref: "1 Kings 6:1; Ezra 3:8", tip: "Solomon begins the temple in the month of Ziv (1 Kings 6:1). The returned exiles lay the second temple's foundation in the second month (Ezra 3:8-10)." }
+          ],
+          key: { lines: ["For he is good, for his steadfast love", "endures forever toward Israel."], ref: "Ezra 3:11", tip: "The people's song when the second temple's foundation is laid (Ezra 3:10-11)." } },
+        { name: "Sivan", sub: "no other name", subNone: true, subTip: "Esther 8:9.",
+          tags: [pilgrim],
+          facts: [
+            { text: "May to June" },
+            { text: "Weeks, 50 days on", ref: "Leviticus 23:15-16", tip: "Count fifty days from the day after the Sabbath of Passover week (Leviticus 23:15-16). It is the feast of the firstfruits of the wheat harvest (Exodus 34:22). Pentecost is its Greek name." },
+            { text: "Israel reaches Sinai", ref: "Exodus 19:1" }
+          ],
+          key: { lines: ["When the day of Pentecost arrived,", "they were all together in one place."], ref: "Acts 2:1", tip: "The Holy Spirit comes at Pentecost (Acts 2:1-4)." } }
+      ]
+    },
+    {
+      name: "Summer",
+      range: ["months 4 to 6", "dry season,", "summer fruit"],
+      // Leviticus 23's seven feasts fall 3, 1, 3.
+      gap: "Leviticus 23 sets 7 feasts: 3 in the first month, 1 in the third, and 3 in the seventh.",
+      boxes: [
+        { name: "Fourth month", sub: "later Tammuz", subTip: "The Bible calls it only the fourth month. Its later name, Tammuz, is not used for a month in the Bible.",
+          facts: [
+            { text: "June to July" },
+            { text: "a fast", ref: "Zechariah 8:19", tip: "A fast, mourning the fall of Jerusalem (Zechariah 8:19)." },
+            { text: "Jerusalem's wall broken", ref: "Jeremiah 39:2" }
+          ],
+          key: { lines: ["The fast of the fourth month ... shall be", "... seasons of joy and gladness."], ref: "Zechariah 8:19", tip: "God promises that the fasts for Jerusalem's fall will become feasts (Zechariah 8:19)." } },
+        { name: "Fifth month", sub: "later Ab", subTip: "The Bible calls it only the fifth month. Its later name, Ab, is not used in the Bible.",
+          facts: [
+            { text: "July to August" },
+            { text: "a fast", ref: "Zechariah 7:3", tip: "Should I weep and abstain in the fifth month, as I have done for so many years? (Zechariah 7:3)." },
+            { text: "the temple burned", ref: "2 Kings 25:8-9" }
+          ],
+          key: { lines: ["The steadfast love of the LORD never", "ceases; his mercies never come to an end."], ref: "Lamentations 3:22", tip: "Lamentations mourns Jerusalem's fall (Lamentations 3:22-23)." } },
+        { name: "Elul", sub: "no other name", subNone: true, subTip: "Nehemiah 6:15.",
+          facts: [
+            { text: "August to September" },
+            NO_FEAST,
+            { text: "the wall finished", ref: "Nehemiah 6:15", tip: "So the wall was finished on the twenty-fifth day of the month Elul, in fifty-two days (Nehemiah 6:15)." }
+          ],
+          key: { lines: ["This work had been accomplished", "with the help of our God."], ref: "Nehemiah 6:16" } }
+      ]
+    },
+    {
+      name: "Fall",
+      range: ["months 7 to 9", "ingathering,", "early rain"],
+      boxes: [
+        { name: "Ethanim", sub: "later Tishri", subTip: "1 Kings 8:2. Its later name, Tishri, is not used in the Bible.",
+          tags: [{ t: "3 feasts", kind: "trio", tip: "Trumpets on the 1st, the Day of Atonement on the 10th, and Booths from the 15th (Leviticus 23:23-36)." }, pilgrim],
+          facts: [
+            { text: "September to October" },
+            { text: "Trumpets, Atonement, Booths", ref: "Leviticus 23" },
+            { text: "the temple dedicated", ref: "1 Kings 8:2" }
+          ],
+          key: { lines: ["He entered once for all into the holy", "places ... by means of his own blood."], ref: "Hebrews 9:12", tip: "On the Day of Atonement the high priest enters the Most Holy Place with the blood of animals. Christ enters once for all with his own blood (Hebrews 9:7-12)." } },
+        { name: "Bul", sub: "later Heshvan", subTip: "1 Kings 6:38. Its later name, Heshvan, is not used in the Bible.",
+          facts: [
+            { text: "October to November" },
+            { text: "Jeroboam's own feast", ref: "1 Kings 12:32", tip: "Jeroboam makes up a feast for Israel in the eighth month, like the feast in Judah (1 Kings 12:32-33)." },
+            { text: "the temple finished", ref: "1 Kings 6:38" }
+          ],
+          key: { lines: ["In the month that he had devised", "from his own heart."], ref: "1 Kings 12:33" } },
+        { name: "Chislev", sub: "no other name", subNone: true, subTip: "Nehemiah 1:1; Zechariah 7:1.",
+          facts: [
+            { text: "November to December" },
+            { text: "Dedication", ref: "John 10:22", tip: "The Feast of Dedication remembers the temple made clean again in 164 BC. Jesus is at the temple for it, and \"it was winter\" (John 10:22-23 ESV)." },
+            { text: "Jeremiah's scroll burned", ref: "Jeremiah 36:22-23" }
+          ],
+          key: { lines: ["I and the Father are one."], ref: "John 10:30", tip: "Jesus, at the temple during the Feast of Dedication (John 10:22-30)." } }
+      ]
+    },
+    {
+      name: "Winter",
+      range: ["months 10 to 12", "rainy season"],
+      boxes: [
+        { name: "Tebeth", sub: "no other name", subNone: true, subTip: "Esther 2:16.",
+          facts: [
+            { text: "December to January" },
+            { text: "a fast", ref: "Zechariah 8:19" },
+            { text: "Jerusalem besieged", ref: "2 Kings 25:1" }
+          ],
+          key: { lines: ["The king of Babylon has laid siege", "to Jerusalem this very day."], ref: "Ezekiel 24:2" } },
+        { name: "Shebat", sub: "no other name", subNone: true, subTip: "Zechariah 1:7.",
+          facts: [
+            { text: "January to February" },
+            NO_FEAST,
+            { text: "Moses speaks Deuteronomy", ref: "Deuteronomy 1:3" }
+          ],
+          key: { lines: ["Hear, O Israel: The LORD our God,", "the LORD is one."], ref: "Deuteronomy 6:4" } },
+        { name: "Adar", sub: "no other name", subNone: true, subTip: "Esther 3:7.",
+          facts: [
+            { text: "February to March" },
+            { text: "Purim", ref: "Esther 9:21", tip: "On the 14th and 15th, remembering how the Jews were saved from Haman (Esther 9:20-22)." },
+            { text: "the second temple finished", ref: "Ezra 6:15" }
+          ],
+          key: { lines: ["The month that had been turned for them", "from sorrow into gladness."], ref: "Esther 9:22" } }
+      ]
+    }
+  ];
+
+  TwelveBoxes.draw({
+    path: "feasts",
+    layout: "roster",
+    name: "The feasts in twelve boxes",
+    title: ["The feasts ", "in twelve boxes"],
+    meta: ["THE HEBREW YEAR", "12 MONTHS IN 12 BOXES"],
+    label: "The twelve months of the Hebrew year in four seasons, with their feasts, drawn as a grid of twelve boxes",
+    cols: COLS,
+    fields: FIELDS,
+    keyLabel: "Verse",
+    // The four levels: the months, then their other names and tags, then the facts, then the verse.
+    levels: ["Months", "Names", "Facts", "All"],
+    pitch: 24,
+    // As tall as the timeline sheets, so every sheet has the same shape (twelve.js, renderRoster).
+    height: 1340,
+    rows
+  });
+</script>
+</body>
+</html>

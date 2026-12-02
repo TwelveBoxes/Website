@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book of Revelation Chart, Printable Outline · Twelve Boxes</title>
+<meta name="description" content="A printable chart of the book of Revelation, chapters 1 to 22, on one page in twelve boxes: the seven churches, the seals and trumpets, the dragon and the beasts, Babylon’s fall and the new Jerusalem.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="Revelation in twelve boxes">
+<meta property="og:description" content="A printable chart of the book of Revelation, chapters 1 to 22, on one page in twelve boxes: the seven churches, the seals and trumpets, the dragon and the beasts, Babylon’s fall and the new Jerusalem.">
+<meta property="og:url" content="https://twelveboxes.com/revelation/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/revelation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/revelation/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "Revelation in twelve boxes", "description": "A printable chart of the book of Revelation, chapters 1 to 22, on one page in twelve boxes: the seven churches, the seals and trumpets, the dragon and the beasts, Babylon’s fall and the new Jerusalem.", "url": "https://twelveboxes.com/revelation/", "image": "https://twelveboxes.com/assets/share/revelation.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+<style>
+  /* ---------------------------------------------------------------
+     Revelation. Its look comes from assets/sheet.css. This page adds:
+     sevens, a tinted tag with square corners in the column's color, beside the
+     twelves and the trios; and numbered marks in the lists, whose shape says
+     which series they belong to: a church is an open circle, a seal is an open
+     square, a trumpet is a filled circle, a bowl is a filled square, and an
+     enemy is a diamond.
+     --------------------------------------------------------------- */
+  :root { --print-top: 0.27in; --t1: #f6ecd2; --t2: #f7e0dd; --t3: #e0e8f4; }
+  :root[data-ink="black"] { --t1: #e6e6e6; --t2: #e6e6e6; --t3: #e6e6e6; }
+  :root[data-ink="dark"] .canvas, svg:root[data-ink="dark"] { --t1: #3b3220; --t2: #3f2522; --t3: #1f2b3e; }
+
+  .badge.seven.k1 text { fill: var(--c1d); } .badge.seven.k2 text { fill: var(--c2d); } .badge.seven.k3 text { fill: var(--c3d); }
+  .badge.seven.k1 rect { fill: var(--t1); } .badge.seven.k2 rect { fill: var(--t2); } .badge.seven.k3 rect { fill: var(--t3); }
+
+  .lmark text { font-size: 8px; font-weight: 700; text-anchor: middle; stroke: none; }
+  .lmark.church circle, .lmark.seal rect, .lmark.enemy rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1.25; }
+  .lmark.trumpet circle, .lmark.bowl rect { fill: var(--ink); }
+  .lmark.trumpet text, .lmark.bowl text { fill: var(--paper); }
+
+  svg.blank .badge.seven rect { fill: var(--paper); stroke: var(--ink4); stroke-width: .75; }
+  svg.blank .lmark circle, svg.blank .lmark rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1.25; }
+</style>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>The book of Revelation in order, from chapter 1 to chapter 22, on one page. The columns are Throne in heaven, Tribulation on earth and Triumph of the Lamb, and each row moves through all three.</p>
+    <ol>
+      <li><b>The churches</b><span>The Son of Man · 7 letters · The one who conquers</span></li>
+      <li><b>The scroll</b><span>The throne room · Seals and trumpets · The kingdom comes</span></li>
+      <li><b>The dragon</b><span>War in heaven · Two beasts · The Lamb on Zion</span></li>
+      <li><b>The two cities</b><span>The song of the Lamb · Babylon falls · All things new</span></li>
+    </ol>
+    <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // Revelation in twelve boxes: the data. assets/twelve.js draws the
+  // sheet, and this page draws the lists in each box itself (see
+  // sceneLists below).
+  //
+  // The sheet follows the order of the book. It shows what John sees,
+  // chapter by chapter, and it does not say when any of it happens.
+  // The only numbers under the line are the lengths of time the book itself gives.
+  //
+  // Columns. In each row the book starts in heaven, goes down to the
+  // trouble on earth, and comes back up to a victory:
+  //   Throne        what John sees in heaven
+  //   Tribulation   what happens on earth
+  //   Triumph       how it ends for the Lamb and his people
+  // The fit is loose in places. Chapter 7 and chapter 19:1-10 are scenes
+  // of victory, but they stay in the middle column because the sheet keeps
+  // the order of the book.
+  //
+  // Rows. The chapters split 3, 8, 3, 8:
+  //   1  chapters 1-3    the seven churches
+  //   2  chapters 4-11   the scroll: seven seals, seven trumpets
+  //   3  chapters 12-14  the dragon and the two beasts
+  //   4  chapters 15-22  seven bowls, Babylon, the new Jerusalem
+  //
+  // Every row has the same shelves, top to bottom:
+  //   title      box number, title, a line someone says, and the tags
+  //   timeline   the line, the marks, the scenes, the lengths of time, and the places
+  //   chapters   the chapters in each box
+  //   lists      what each box holds, line by line
+  // ---------------------------------------------------------------
+  const COLS = [
+    { word: "Throne", sub: "in heaven" },
+    { word: "Tribulation", sub: "on earth" },
+    { word: "Triumph", sub: "of the Lamb" }
+  ];
+
+  // Every row has the same shelves. "dates" holds the lengths of time under the line.
+  const Y = { high: 110, low: 124, dates: 144, place: 152, story: 166, writ: 188 };
+
+  // A numbered mark in a list. "kind" is the series it belongs to.
+  const m = (kind, n, text) => ({ kind, n, text });
+  // A note at the right end of a line.
+  const note = text => ({ note: text });
+
+  // In "scenes", each box has lines, and each line is a list of parts.
+  // A part is plain text, a numbered mark, or a note.
+  // "boxBars" holds the chapters in each box. A scene with a number ("n") is one of the seven churches.
+  const rows = [
+    {
+      name: "The churches",
+      range: ["Revelation 1-3", "3 chapters"],
+      titles: ["The Son of Man", "7 letters", "The one who conquers"],
+      dwell: ["\"I am the first and the last\"", "\"Be faithful unto death\"", "\"I stand at the door and knock\""],
+      marks: [{ x: 110, name: "In the Spirit" }],
+      gap: "A door stands open in heaven",
+      people: [
+        { x: 196, name: "a loud voice" },
+        { x: 270, name: "7 lampstands" },
+        { x: 338, name: "7 stars" },
+        { x: 410, name: "Ephesus", n: 1 },
+        { x: 470, name: "Smyrna", n: 2, date: "10 days" },
+        { x: 534, name: "Pergamum", n: 3 },
+        { x: 598, name: "Thyatira", n: 4 },
+        { x: 684, name: "Sardis", n: 5 },
+        { x: 764, name: "Philadelphia", n: 6 },
+        { x: 846, name: "Laodicea", n: 7 }
+      ],
+      dates: [],
+      places: [
+        { x0: 110, x1: 370, label: "Patmos" },
+        // The seven cities fill two boxes, so the name is written in each box.
+        { x0: 370, x1: 630, label: "7 cities in Asia" },
+        { x0: 630, x1: 890, label: "7 cities in Asia" }
+      ],
+      badges: [
+        [{ t: "7 spirits", kind: "seven" }],
+        [{ t: "7 churches", kind: "seven" }],
+        [{ t: "7 promises", kind: "seven" }]
+      ],
+      boxBars: ["1", "2", "3"],
+      shelf: [{ text: "7 churches", line: 0 }],
+      scenes: [
+        [
+          ["The 7 lampstands are the 7 churches"],
+          ["The 7 stars are their 7 angels"],
+          ["He holds the keys of death"]
+        ],
+        [
+          [m("church", 1, "abandoned the love it had at first")],
+          [m("church", 2, "poor, yet rich")],
+          [m("church", 3, "holds fast, yet allows false teaching")],
+          [m("church", 4, "tolerates Jezebel")]
+        ],
+        [
+          [m("church", 5, "called alive, but dead")],
+          [m("church", 6, "little power, yet kept his word")],
+          [m("church", 7, "lukewarm")],
+          ["Each letter ends with a promise"]
+        ]
+      ]
+    },
+    {
+      name: "The scroll",
+      range: ["Revelation 4-11", "8 chapters"],
+      titles: ["The throne room", "Seals and trumpets", "The kingdom comes"],
+      dwell: ["\"Worthy is the Lamb who was slain\"", "\"Who can stand?\"", "\"He shall reign forever and ever\""],
+      marks: [{ x: 110, name: "Open door" }, { x: 630, name: "Little scroll" }],
+      gap: "A great sign appears in heaven",
+      people: [
+        { x: 172, name: "24 elders" },
+        { x: 236, name: "4 creatures" },
+        { x: 294, name: "scroll" },
+        { x: 342, name: "the Lamb" },
+        { x: 412, name: "seals 1-6" },
+        { x: 472, name: "144,000" },
+        { x: 526, name: "seal 7", date: "~½ hour" },
+        { x: 584, name: "trumpets 1-6", date: "5 months" },
+        { x: 706, name: "John eats it" },
+        { x: 778, name: "2 witnesses", date: "1,260 days" },
+        { x: 852, name: "trumpet 7" }
+      ],
+      dates: [],
+      places: [
+        { x0: 110, x1: 370, label: "heaven" },
+        { x0: 370, x1: 630, label: "earth, sea, rivers, sky" },
+        // The angel with the little scroll stands on the sea and on the land, and John eats the scroll
+        // there (Revelation 10:2, 9-10). The holy city begins with chapter 11 (11:1-2).
+        { x0: 630, x1: 740, label: "sea and land" },
+        { x0: 740, x1: 812, label: "the holy city" },
+        { x0: 812, x1: 890, label: "heaven" }
+      ],
+      badges: [
+        [{ t: "24 elders", kind: "twelve" }],
+        [{ t: "7 seals", kind: "seven" }, { t: "7 trumpets", kind: "seven" }],
+        [{ t: "3 woes", kind: "trio" }]
+      ],
+      boxBars: ["4-5", "6-9", "10-11"],
+      shelf: [{ text: "7 seals", line: 0 }, { text: "7 trumpets", line: 3 }],
+      scenes: [
+        [
+          ["Only the Lamb can open the 7 seals"],
+          ["4 living creatures: lion, ox, man, eagle"],
+          ["24 elders on 24 thrones"]
+        ],
+        [
+          [m("seal", 1, "conquest"), m("seal", 2, "war"), m("seal", 3, "famine"), m("seal", 4, "death")],
+          [m("seal", 5, "martyrs"), m("seal", 6, "earthquake"), m("seal", 7, "silence")],
+          ["Between seals 6 and 7: 12 × 12,000 sealed"],
+          [m("trumpet", 1, "earth"), m("trumpet", 2, "sea"), m("trumpet", 3, "rivers"), m("trumpet", 4, "sky")],
+          [m("trumpet", 5, "locusts"), m("trumpet", 6, "horsemen"), note("woes 1 and 2")]
+        ],
+        [
+          ["The little scroll is sweet, then bitter"],
+          ["2 witnesses are killed, then raised"],
+          [],
+          [m("trumpet", 7, "the kingdom of our Lord"), note("woe 3")]
+        ]
+      ]
+    },
+    {
+      name: "The dragon",
+      range: ["Revelation 12-14", "3 chapters"],
+      titles: ["War in heaven", "Two beasts", "The Lamb on Zion"],
+      dwell: ["\"Rejoice, O heavens\"", "\"Who can fight against it?\"", "\"Fear God and give him glory\""],
+      marks: [{ x: 110, name: "A great sign" }, { x: 630, name: "The Lamb" }],
+      gap: "7 angels with 7 last plagues",
+      people: [
+        { x: 168, name: "woman" },
+        { x: 218, name: "dragon" },
+        { x: 266, name: "child" },
+        // Michael fights the dragon in heaven (12:7), so his dot is inside "heaven" on the line under
+        // it. The woman is then in the wilderness for the 1,260 days (12:13-14).
+        { x: 296, name: "Michael" },
+        { x: 438, name: "beast from the sea", date: "42 months" },
+        { x: 548, name: "beast from the earth" },
+        { x: 706, name: "144,000" },
+        { x: 776, name: "3 angels" },
+        { x: 846, name: "harvest" }
+      ],
+      dates: [{ x: 335, text: "1,260 days" }],
+      places: [
+        { x0: 110, x1: 308, label: "heaven" },
+        { x0: 308, x1: 370, label: "wilderness" },
+        { x0: 370, x1: 630, label: "the sea and the earth" },
+        { x0: 630, x1: 742, label: "Mount Zion" },
+        { x0: 742, x1: 890, label: "the earth" }
+      ],
+      badges: [
+        [{ t: "12 stars", kind: "twelve" }],
+        [{ t: "3 enemies", kind: "trio" }],
+        [{ t: "3 angels", kind: "trio" }, { t: "12 × 12,000", kind: "twelve" }]
+      ],
+      boxBars: ["12", "13", "14"],
+      shelf: [{ text: "3 enemies", line: 0 }],
+      scenes: [
+        [
+          [m("enemy", 1, "the dragon: that ancient serpent")],
+          ["The woman wears a crown of 12 stars"],
+          ["They conquer by the blood of the Lamb"]
+        ],
+        [
+          [m("enemy", 2, "beast from the sea: 7 heads, 10 horns")],
+          [m("enemy", 3, "beast from the earth: false prophet")],
+          ["Its number is 666"]
+        ],
+        [
+          ["3 angels: gospel, Babylon falls, warning"],
+          ["2 harvests: the grain, then the grapes"]
+        ]
+      ]
+    },
+    {
+      name: "The two cities",
+      range: ["Revelation 15-22", "8 chapters"],
+      // The last row ends in an arrow, with its words just under the line, set like the big names,
+      // because the name on the line above is already in that box.
+      arrow: true,
+      endName: "Come, Lord Jesus",
+      endAsName: true,
+      endRise: -25,
+      nameRise: 32,
+      titles: ["The song of the Lamb", "Babylon falls", "All things new"],
+      dwell: ["\"Just and true are your ways\"", "\"Fallen, fallen is Babylon\"", "\"Behold, I am making all things new\""],
+      marks: [{ x: 110, name: "Sea of glass" }, { x: 630, name: "White throne" }],
+      people: [
+        { x: 214, name: "song of Moses" },
+        { x: 312, name: "temple opens" },
+        { x: 404, name: "7 bowls" },
+        { x: 456, name: "Babylon", date: "1 hour" },
+        { x: 518, name: "white horse" },
+        { x: 588, name: "Satan bound", date: "1,000 years" },
+        { x: 706, name: "the bride" },
+        { x: 776, name: "river of life" },
+        { x: 848, name: "tree of life" }
+      ],
+      dates: [],
+      places: [
+        { x0: 110, x1: 370, label: "heaven" },
+        { x0: 370, x1: 630, label: "the earth" },
+        { x0: 630, x1: 890, label: "the new Jerusalem" }
+      ],
+      badges: [
+        [{ t: "7 plagues", kind: "seven" }],
+        [{ t: "7 bowls", kind: "seven" }],
+        [{ t: "12 gates", kind: "twelve" }]
+      ],
+      boxBars: ["15", "16-20", "21-22"],
+      shelf: [{ text: "7 bowls", line: 0 }, { text: "3 enemies fall", line: 3 }],
+      scenes: [
+        [
+          ["7 angels with 7 golden bowls"],
+          ["The temple fills with smoke"]
+        ],
+        [
+          [m("bowl", 1, "earth"), m("bowl", 2, "sea"), m("bowl", 3, "rivers"), m("bowl", 4, "sun")],
+          [m("bowl", 5, "darkness"), m("bowl", 6, "Euphrates"), m("bowl", 7, "“It is done”")],
+          ["Babylon falls, then the wedding supper"],
+          [m("enemy", 2, ""), m("enemy", 3, "thrown into the lake of fire")],
+          [m("enemy", 1, "bound 1,000 years, then thrown in")],
+          ["The dead are judged from the books"]
+        ],
+        [
+          ["No more death, tears or night"],
+          ["12 gates, 12 foundations, 12 fruits"],
+          ["The throne of God and of the Lamb"],
+          ["“I am coming soon,” 3 times"]
+        ]
+      ]
+    }
+  ];
+
+  // Each row is as tall as its longest list, so a short row carries no empty space.
+  // The lists start 13 under the shelf's hairline, are 15 apart, and leave 17 under the last line.
+  rows.forEach(r => {
+    r.y = Y;
+    r.rh = Y.writ + 13 + (Math.max(...r.scenes.map(box => box.length)) - 1) * 15 + 17;
+  });
+
+  // ---------------------------------------------------------------
+  // What only this page draws in each row: the lists in each box. A numbered mark is one of a
+  // series. A church and a trumpet are circles. A seal and a bowl are squares. An enemy is a square
+  // turned on its corner.
+  // ---------------------------------------------------------------
+  function sceneLists({ r, base, add, el, T, measure, tileL, tileR, listY }) {
+    const lmark = (g, kind, cx, cy, n) => {
+      const mk = add(g, "g", { class: "lmark " + kind });
+      if (kind === "church" || kind === "trumpet") mk.appendChild(el("circle", { cx, cy, r: 6.3 }));
+      else if (kind === "enemy") mk.appendChild(el("rect", { x: cx - 5.4, y: cy - 5.4, width: 10.8, height: 10.8, transform: `rotate(45 ${cx} ${cy})` }));
+      else mk.appendChild(el("rect", { x: cx - 6.3, y: cy - 6.3, width: 12.6, height: 12.6, rx: 2 }));
+      mk.appendChild(el("text", { x: cx, y: cy + 3 }, String(n)));
+    };
+    r.scenes.forEach((box, k) => {
+      const bx = tileL(k);
+      box.forEach((line, n) => {
+        const y = listY(n);
+        let x = bx + 10;
+        line.forEach(part => {
+          if (part.note) {
+            T(base, "bnote", tileR(k) - 8, y, part.note);
+          } else if (part.kind) {
+            lmark(base, part.kind, x + 6.3, y - 3.4, part.n);
+            if (part.text) T(base, "bname", x + 17, y, part.text);
+            x += part.text ? 17 + measure("bname", part.text) + 8 : 17;
+          } else {
+            T(base, "bname", x, y, part);
+            x += measure("bname", part) + 8;
+          }
+        });
+      });
+    });
+  }
+
+  TwelveBoxes.draw({
+    path: "revelation",
+    name: "Revelation in twelve boxes",
+    title: ["Revelation ", "in twelve boxes"],
+    meta: ["REVELATION 1 TO 22", "22 CHAPTERS IN 12 BOXES"],
+    // Printed under the grid on a poster only.
+    verse: { text: "Behold, I am making all things new.", ref: "Revelation 21:5" },
+    label: "The book of Revelation drawn as a grid of twelve boxes",
+    cols: COLS,
+    rows,
+    // This label sits just under the line, clear of the big dot and of the row's chapters above it.
+    lineLabel: { text: "WHAT JOHN SEES", dy: 21 },
+    storyLabel: "CHAPTERS",
+    squareBadges: ["seven"],
+    rowExtra: sceneLists
+  });
+</script>
+</body>
+</html>

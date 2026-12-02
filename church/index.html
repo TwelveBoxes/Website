@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book of Acts Timeline and Paul’s Journeys, Printable · Twelve Boxes</title>
+<meta name="description" content="A printable timeline of Acts and the early church on one page: 23 books, Acts to Revelation, in twelve boxes, from Pentecost and Paul’s three missionary journeys to the last letters and John’s vision.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="The church in twelve boxes">
+<meta property="og:description" content="A printable timeline of Acts and the early church on one page: 23 books, Acts to Revelation, in twelve boxes, from Pentecost and Paul’s three missionary journeys to the last letters and John’s vision.">
+<meta property="og:url" content="https://twelveboxes.com/church/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/church.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/church/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "The church in twelve boxes", "description": "A printable timeline of Acts and the early church on one page: 23 books, Acts to Revelation, in twelve boxes, from Pentecost and Paul’s three missionary journeys to the last letters and John’s vision.", "url": "https://twelveboxes.com/church/", "image": "https://twelveboxes.com/assets/share/church.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+<style>
+  /* The church sheet. Its look comes from assets/sheet.css. This page adds a seven,
+     a solid grey tag, beside the twelves and the trios. */
+  :root { --print-top: 0.27in; }
+  .badge.seven text { fill: var(--paper); }
+  .badge.seven rect { fill: var(--ink3); }
+  svg.blank .badge.seven rect { fill: var(--paper); stroke: var(--ink4); stroke-width: .75; }
+</style>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>The early church from Pentecost to John’s vision, with Acts and the letters in their places. The four rows follow Acts 1:8, from Jerusalem to Judea and Samaria and on to the end of the earth. The columns are Spirit of God, Suffering of the church and Spread of the gospel.</p>
+    <ol>
+      <li><b>Jerusalem</b><span>The Spirit comes · Arrests · The first martyr</span></li>
+      <li><b>Judea and Samaria</b><span>Samaria · Saul · The Gentiles</span></li>
+      <li><b>The ends of the earth</b><span>Journey 1 · Journey 2 · Journey 3</span></li>
+      <li><b>To the end</b><span>Chains · Last letters · John’s vision</span></li>
+    </ol>
+    <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // The church in twelve boxes: the data. assets/twelve.js draws it.
+  //
+  // This page opens up box 12 of the whole-Bible grid: Acts, the 21
+  // letters, and Revelation. The first three rows follow Acts 1:8:
+  // Jerusalem, Judea and Samaria, the ends of the earth. The fourth row
+  // runs from Paul's arrest to John.
+  //
+  // Every row has the same shelves, top to bottom:
+  //   title      box number, title, the line someone says, and the tags
+  //   timeline   the line, the marks, events, dates, and under them the places
+  //   Acts       the chapters of Acts, and Revelation
+  //   letters    the letters, in the box where each was written
+  //
+  // Dates after Acts ends are estimates.
+  // ---------------------------------------------------------------
+  const COLS = [
+    { word: "Spirit", sub: "of God" },
+    { word: "Suffering", sub: "of the church" },
+    { word: "Spread", sub: "of the gospel" }
+  ];
+
+  // The rows all hold about the same amount, so they have the same shape.
+  const SHAPE = { rh: 292, y: { high: 104, low: 118, dates: 142, place: 151, story: 168, writ: 196 }, listTop: 15, pitch: 16,
+    shelf: [{ text: "letters", line: 0 }] };
+
+  // "boxBars" holds the chapters of Acts in each box. A person's "date" is the year under it.
+  // "lists" holds the letters, in the box where each was written: a round mark is one of Paul's
+  // groups and a square mark is another writer.
+  const rows = [
+    {
+      ...SHAPE,
+      name: "Jerusalem",
+      range: ["33-34 AD", "~1 year"],
+      titles: ["The Spirit comes", "Arrests", "The first martyr"],
+      dwell: ["\"You will be my witnesses\"", "\"We must obey God\"", "\"I see the heavens opened\""],
+      marks: [{ x: 110, name: "Pentecost" }, { x: 630, name: "Stephen" }],
+      gap: "Persecution scatters the church",
+      people: [
+        { x: 196, name: "~3,000 baptized" },
+        { x: 300, name: "lame man" },
+        { x: 415, name: "arrested" },
+        { x: 482, name: "Ananias" },
+        { x: 556, name: "flogged" },
+        { x: 712, name: "his speech" },
+        { x: 790, name: "stoned" },
+        { x: 852, name: "Saul" }
+      ],
+      dates: [{ x: 110, text: "33 AD", anchor: "start" }, { x: 630, text: "~34" }],
+      places: [{ x0: 110, x1: 890, label: "Jerusalem" }],
+      badges: [
+        [{ t: "12 again", kind: "twelve" }],
+        null,
+        [{ t: "7 chosen", kind: "seven" }]
+      ],
+      boxBars: ["1-2", "3-5", "6-7"],
+      lists: [[], [], []]
+    },
+    {
+      ...SHAPE,
+      name: "Judea and|Samaria",
+      range: ["34-47 AD", "~13 years"],
+      titles: ["Samaria", "Saul", "The Gentiles"],
+      dwell: ["\"Here is water\"", "\"Why are you persecuting me?\"", "\"God shows no partiality\""],
+      marks: [{ x: 110, name: "Scattered" }, { x: 630, name: "Cornelius" }],
+      gap: "The Spirit sends Barnabas and Saul",
+      people: [
+        { x: 190, name: "Philip" },
+        { x: 258, name: "Spirit given" },
+        { x: 332, name: "Ethiopian" },
+        { x: 428, name: "Damascus road", date: "~34" },
+        { x: 520, name: "baptized" },
+        { x: 582, name: "basket" },
+        { x: 716, name: "Antioch" },
+        { x: 786, name: "James killed", date: "44" },
+        { x: 856, name: "Peter freed" }
+      ],
+      dates: [],
+      places: [
+        { x0: 110, x1: 290, label: "Samaria" },
+        { x0: 290, x1: 370, label: "Gaza road" },
+        { x0: 370, x1: 630, label: "Damascus" },
+        { x0: 630, x1: 692, label: "Caesarea" },
+        { x0: 692, x1: 752, label: "Antioch" },
+        { x0: 752, x1: 890, label: "Jerusalem" }
+      ],
+      badges: [null, null, [{ t: "3 outpourings", kind: "trio" }]],
+      boxBars: ["8", "9:1-31", "9:32 - 12"],
+      lists: [
+        [],
+        [],
+        [{ note: "the first letter", books: [{ label: "James", mk: "J" }] }]
+      ]
+    },
+    {
+      ...SHAPE,
+      name: "The ends of|the earth",
+      range: ["47-57 AD", "~10 years"],
+      titles: ["Journey 1", "Journey 2", "Journey 3"],
+      dwell: ["\"We are turning to the Gentiles\"", "\"Come over to Macedonia and help us\"", "\"It is more blessed to give\""],
+      // Paul's three journeys: the 1st and 3rd are the big marks, and the 2nd is a numbered dot
+      // where box 5 begins (the last entry in "people", so it is drawn after the other events).
+      marks: [{ x: 110, name: "Sent out", n: 1 }, { x: 630, name: "Ephesus", n: 3 }],
+      gap: "Paul goes up to Jerusalem",
+      people: [
+        { x: 186, name: "Cyprus" },
+        { x: 244, name: "Galatia" },
+        { x: 296, name: "Lystra" },
+        { x: 340, name: "council", date: "49" },
+        { x: 420, name: "Timothy" },
+        { x: 474, name: "Philippi" },
+        { x: 528, name: "Athens" },
+        { x: 582, name: "Corinth" },
+        { x: 714, name: "riot" },
+        { x: 780, name: "Greece" },
+        { x: 850, name: "farewell" },
+        { x: 370, n: 2, name: "" }
+      ],
+      dates: [
+        { x: 110, text: "47-48", anchor: "start" },
+        { x: 378, text: "49-52", anchor: "start" },
+        { x: 630, text: "53-57" }
+      ],
+      places: [
+        { x0: 110, x1: 215, label: "Cyprus" },
+        { x0: 215, x1: 308, label: "Galatia" },
+        { x0: 308, x1: 370, label: "Jerusalem" },
+        { x0: 370, x1: 440, label: "Galatia" },
+        { x0: 440, x1: 510, label: "Macedonia" },
+        { x0: 510, x1: 630, label: "Greece" },
+        { x0: 630, x1: 745, label: "Ephesus" },
+        { x0: 745, x1: 815, label: "Greece" },
+        { x0: 815, x1: 890, label: "Miletus" }
+      ],
+      badges: [null, null, [{ t: "3 journeys", kind: "trio" }, { t: "~12 at Ephesus", kind: "twelve" }]],
+      boxBars: ["13 - 15:35", "15:36 - 18:22", "18:23 - 21:16"],
+      lists: [
+        [{ mark: "1", note: "after journey 1", books: [{ label: "Galatians" }] }],
+        [{ mark: "2", note: "from Corinth", books: [{ label: "1-2 Thessalonians", books: ["1 Thessalonians", "2 Thessalonians"] }] }],
+        [{ mark: "3", note: "on journey 3", books: [{ label: "1-2 Corinthians", books: ["1 Corinthians", "2 Corinthians"] }, { label: "Romans" }] }]
+      ]
+    },
+    {
+      ...SHAPE,
+      name: "To the end",
+      range: ["57-95 AD", "~40 years"],
+      // The end name sits as high as the other names in the row, clear of the events under it.
+      arrow: true,
+      endName: "New creation",
+      endRise: 32,
+      nameRise: 32,
+      titles: ["Chains", "Last letters", "John's vision"],
+      dwell: ["\"I appeal to Caesar\"", "\"I have finished the race\"", "\"I am coming soon\""],
+      marks: [{ x: 110, name: "Arrested" }, { x: 630, name: "John" }],
+      people: [
+        { x: 184, name: "Felix" },
+        { x: 232, name: "Festus" },
+        { x: 284, name: "Agrippa" },
+        { x: 340, name: "shipwreck" },
+        { x: 438, name: "Nero", date: "64" },
+        { x: 500, name: "Peter, Paul die" },
+        { x: 582, name: "temple falls", date: "70" },
+        { x: 700, name: "Ephesus" },
+        { x: 750, name: "Patmos" }
+      ],
+      dates: [
+        { x: 110, text: "57", anchor: "start" },
+        { x: 376, text: "60-62", anchor: "start" },
+        { x: 630, text: "85-95" }
+      ],
+      places: [
+        { x0: 110, x1: 172, label: "Jerusalem" },
+        { x0: 172, x1: 300, label: "Caesarea" },
+        { x0: 300, x1: 370, label: "to Rome" },
+        { x0: 370, x1: 540, label: "Rome" },
+        { x0: 540, x1: 630, label: "Jerusalem" },
+        { x0: 630, x1: 728, label: "Ephesus" },
+        { x0: 728, x1: 890, label: "Patmos" }
+      ],
+      badges: [[{ t: "3 trials", kind: "trio" }], null, [{ t: "7 churches", kind: "seven" }]],
+      // Acts ends in box 10. Box 12 holds Revelation.
+      boxBars: ["21:17 - 28", "", "Revelation"],
+      lists: [
+        [
+          { mark: "4", note: "from Rome", cont: true, books: [{ label: "Ephesians" }, { label: "Philippians" }] },
+          { books: [{ label: "Colossians" }, { label: "Philemon" }] }
+        ],
+        [
+          { mark: "3", books: [{ label: "1 Timothy" }, { label: "Titus" }, { label: "2 Timothy" }] },
+          { books: [
+            { label: "1-2 Peter", mk: "P", books: ["1 Peter", "2 Peter"] },
+            { label: "Hebrews", mk: "H" },
+            { label: "Jude", mk: "Jd" }
+          ] }
+        ],
+        [{ note: "from Ephesus", books: [{ label: "1-3 John", mk: "Jn", books: ["1 John", "2 John", "3 John"] }] }]
+      ]
+    }
+  ];
+
+  // The 23 books of this page, so missingBooks() in the browser console can check them.
+  const BOOKS = ["Acts", "Romans", "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians",
+    "1 Thessalonians", "2 Thessalonians", "1 Timothy", "2 Timothy", "Titus", "Philemon",
+    "Hebrews", "James", "1 Peter", "2 Peter", "1 John", "2 John", "3 John", "Jude", "Revelation"];
+
+  TwelveBoxes.draw({
+    path: "church",
+    name: "The church in twelve boxes",
+    title: ["The church ", "in twelve boxes"],
+    meta: ["ACTS TO REVELATION", "23 BOOKS IN 12 BOXES"],
+    // Printed under the grid on a poster only.
+    verse: { text: "You will be my witnesses in Jerusalem and in all Judea and Samaria, and to the end of the earth.", ref: "Acts 1:8" },
+    label: "The early church drawn as a grid of twelve boxes",
+    cols: COLS,
+    rows,
+    storyLabel: "ACTS",
+    books: BOOKS,
+    // Acts is on the ACTS shelf of every row.
+    placed: ["Acts"]
+  });
+</script>
+</body>
+</html>

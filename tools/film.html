@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Film · Twelve Boxes</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  /* ---------------------------------------------------------------
+     A tool for the person making the sheets, not a page of the site: the Bible sheet played as a
+     short film, to record for YouTube, with music added afterward. Open it from the site's local
+     server (http://localhost:8123/tools/film.html), not from disk, because it reaches into the
+     sheet. Make the window full screen (F) on a 16:9 screen, hide the controls (H), start a screen
+     recorder (OBS, or Clipchamp), and press Space.
+
+     It is meant to feel like a trailer, not a lesson: the line draws through the story, the camera
+     keeps moving, and each stop gets a big name, its year and one short line. Then the whole sheet,
+     its three columns, and the title.
+
+     The sheet is the real page, at ?film (twelve.js), so the film always matches the site. One
+     clock runs everything: a camera (the sheet's view), the line and every movement on the sheet,
+     a spotlight, and the words. So any moment can be shown again exactly (window.film.seek), which
+     a later script can use to save it frame by frame. The stops are the list SHOTS below.
+     --------------------------------------------------------------- */
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; scrollbar-gutter: auto; }
+  /* The film is always 16 wide to 9 high, YouTube's shape, as large as the window allows and
+     centered in it, with black around it on a screen of another shape. Sizes inside it are shares
+     of the film's own width and height (cqw, cqh), so it looks the same at any size. */
+  #stage { position: fixed; inset: 0; margin: auto; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw);
+    container-type: size; overflow: hidden; background: var(--film-night, #1b1a18); }
+  #sheet { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* The opening: the line alone, then the words. */
+  #open { position: absolute; inset: 0; background: var(--film-night, #1b1a18); }
+  #open svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #open .words { position: absolute; left: 0; right: 0; top: 60%; margin: 0; text-align: center; color: #f1ebdf;
+    font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 16; font-size: 4.6cqw; line-height: 1.1; }
+  #open .words i { font-style: italic; }
+
+  /* The words over the picture: at a stop, low and centered ("card"); for the columns and the
+     title, in the middle of the screen ("big"). */
+  .cap { position: absolute; left: 0; right: 0; box-sizing: border-box; text-align: center; color: #f1ebdf; pointer-events: none; opacity: 0; }
+  .cap.card { bottom: 0; padding: 14cqh 8cqw 7cqh; background: linear-gradient(to bottom, transparent, rgb(from var(--film-night) r g b / .9) 55%); }
+  .cap.big { top: 50%; transform: translateY(-50%); padding: 6cqh 8cqw; background: radial-gradient(closest-side, rgb(from var(--film-night) r g b / .75), transparent); }
+  .cap .kicker { margin: 0 0 1.2cqh; font-family: var(--sans); font-weight: 600; font-size: 1.15cqw; letter-spacing: .24em; text-transform: uppercase; }
+  .cap .title { margin: 0; font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 16; font-size: 4.6cqw; line-height: 1.02; }
+  .cap.big .title { font-size: 6.4cqw; }
+  .cap .title i { font-style: italic; }
+  .cap .line { margin: 1.3cqh 0 0; font-family: var(--serif); font-style: italic; font-size: 2cqw; line-height: 1.3; color: #d8d1c4; }
+  .cap .credit { margin: 4cqh 0 0; font-family: var(--sans); font-weight: 600; font-size: .7cqw; letter-spacing: .14em; text-transform: uppercase; color: #7d776e; }
+
+  /* The Short (?short): 9 wide to 16 high, with larger words for a phone. */
+  .short #stage { width: min(100vw, 56.25vh); height: min(100vh, 177.78vw); }
+  .short #open .words { top: 46%; font-size: 10cqw; }
+  .short .cap.card { padding: 6cqh 6cqw 21cqh; background: linear-gradient(to bottom, transparent, rgb(from var(--film-night) r g b / .85) 40%); }
+  .short .cap .kicker { font-size: 2.8cqw; }
+  .short .cap .title { font-size: 11cqw; }
+  .short .cap.big .title { font-size: 12cqw; }
+  .short .cap .line { font-size: 4.6cqw; }
+
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  #note { position: absolute; inset: 0; display: none; place-items: center; padding: 10cqw; color: #fff; font: 18px/1.5 system-ui, sans-serif; text-align: center; }
+
+  /* The controls, which hide while the film plays (H hides them for good, for recording). */
+  #bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 14px; align-items: center; padding: 10px 16px;
+    background: rgb(0 0 0 / .65); color: #fff; font: 13px/1 system-ui, sans-serif; transition: opacity .3s; }
+  #bar button { font: inherit; padding: 6px 14px; border-radius: 999px; border: 1px solid #fff6; background: none; color: inherit; cursor: pointer; }
+  #bar input { flex: 1; }
+  #bar .keys { opacity: .7; }
+  .idle #bar, .nobar #bar { opacity: 0; pointer-events: none; }
+  .idle, .nobar { cursor: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <iframe id="sheet" src="../bible/?film" title="The Bible in twelve boxes"></iframe>
+  <div id="cap" class="cap card"><p class="kicker"></p><h2 class="title"></h2><p class="line"></p><p class="credit"></p></div>
+  <div id="open">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="openLine" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="1400" y2="0">
+        <stop offset="0" class="o1"/><stop offset=".33" class="o1"/><stop offset=".4" class="o2"/>
+        <stop offset=".6" class="o2"/><stop offset=".67" class="o3"/><stop offset="1" class="o3"/></linearGradient></defs>
+      <path id="openPath" d="M200 400 H580 C630 400 650 440 700 440 H900 C950 440 970 400 1020 400 H1376" fill="none"
+        stroke="url(#openLine)" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <circle id="openDot" cx="200" cy="400" r="15" fill="#f1ebdf"/>
+      <path id="openArrow" d="M1400 400 L1374 388 V412 Z"/>
+    </svg>
+    <p class="words">The whole Bible<br><i>on one page</i></p>
+  </div>
+  <div id="fade"></div>
+  <div id="note"></div>
+  <div id="bar">
+    <button id="play" type="button">Play</button>
+    <button id="save" type="button">Save video</button>
+    <span id="time">0:00 / 0:00</span>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Time">
+    <span class="keys">Space play · ← → 5 s · Home start · H hide controls · F full screen · R save video</span>
+  </div>
+</div>
+<script>
+(() => {
+  // ---------------------------------------------------------------
+  // The stops, in order. Each is a word on the sheet: its row (0 to 3), its kind ("mark-name" for
+  // a big name, "person" for an event, "end-name" for the last words) and the word itself. At the
+  // stop the film shows the word large, its year ("year", as the sheet gives it) and one short line
+  // of the story ("line"). The lines tell the story in the film's own words; they quote no one.
+  // ---------------------------------------------------------------
+  const SHOTS = [
+    { row: 0, cls: "mark-name", name: "Creation", line: "In the beginning, God" },
+    { row: 0, cls: "person", name: "Fall", line: "Sin enters the world" },
+    { row: 0, cls: "person", name: "Noah, flood", title: "The flood", line: "Judgment, and a family saved" },
+    { row: 0, cls: "mark-name", name: "Abraham", year: "2091 BC", line: "God calls one man" },
+    { row: 1, cls: "mark-name", name: "Moses", year: "1446 BC", line: "Out of Egypt" },
+    { row: 1, cls: "person", name: "Sinai", year: "1446 BC", line: "God gives his law" },
+    { row: 1, cls: "mark-name", name: "David", year: "1010 BC", line: "A king after God’s own heart" },
+    { row: 2, cls: "mark-name", name: "Split", year: "931 BC", line: "One kingdom becomes two" },
+    { row: 2, cls: "mark-name", name: "Exile", year: "586 BC", line: "Jerusalem falls" },
+    { row: 2, cls: "person", name: "Temple", year: "516 BC", line: "The exiles rebuild" },
+    { row: 3, cls: "mark-name", name: "Jesus", line: "God with us" },
+    { row: 3, cls: "person", name: "Cross", year: "33 AD", line: "Christ dies for sinners" },
+    { row: 3, cls: "person", name: "Resurrection", year: "33 AD", line: "Raised on the third day" },
+    { row: 3, cls: "mark-name", name: "Pentecost", year: "33 AD", line: "The Spirit comes" },
+    { row: 3, cls: "end-name", name: "New creation", line: "All things made new" }
+  ];
+  const ESV = "Scripture quotations are from the ESV® Bible, © 2001 by Crossway. Used by permission.";
+  const OPEN = 4.6;          // how long the opening lasts
+  const SLOW = 3;            // how many times slower than on the site the line draws between stops
+  const BEAT = 3.2;          // how long the film rests at each stop
+  const LOOK = 0.02;         // a part starts this much (in the sheet's own seconds) before the line reaches it
+
+  const $ = id => document.getElementById(id);
+  const frame = $("sheet"), stage = $("stage");
+  // ?short makes the half-minute film for YouTube Shorts, 9 wide to 16 high (shortFilm below),
+  // with the opening's line sized for the tall screen.
+  const SHORT = new URLSearchParams(location.search).has("short");
+  if (SHORT) {
+    document.documentElement.classList.add("short");
+    document.querySelector("#open svg").setAttribute("viewBox", "0 0 900 1600");
+    $("openLine").setAttribute("x1", 110);
+    $("openLine").setAttribute("x2", 790);
+    $("openPath").setAttribute("d", "M110 640 H330 C360 640 372 668 402 668 H498 C528 668 540 640 570 640 H764");
+    $("openDot").setAttribute("cx", 110);
+    $("openDot").setAttribute("cy", 640);
+    $("openArrow").setAttribute("d", "M790 640 L764 628 V652 Z");
+  }
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  const lerp = (a, b, u) => a + (b - a) * u;
+
+  // ---- The tracks ----
+  // Each track is a list of keys, a value at a time. Between two keys the value moves from one to
+  // the other: the camera and the spotlight with easing, the sheet's clocks evenly. "s" is the
+  // sheet's own time for its rows (the line and what follows it), "m" for its masthead.
+  // "move" changes some tracks over a time and moves on; "tween" changes one track from a given
+  // moment without moving on, so the camera can keep drifting while the spotlight comes and goes.
+  const K = { cam: [], s: [], m: [], dim: [] }, holes = [], caps = [];
+  const cur = { cam: null, s: 0, m: 0, dim: 0 };
+  let T = 0;
+  const move = (dur, to) => { for (const p in to) { K[p].push({ t: T, v: cur[p] }, { t: T + dur, v: to[p] }); cur[p] = to[p]; } T += dur; };
+  const tween = (p, at, dur, to) => { K[p].push({ t: at, v: cur[p] }, { t: at + dur, v: to }); cur[p] = to; };
+  const hold = dur => { T += dur; };
+  const mixRect = (a, b, u) => { u = ease(u); return { x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), w: lerp(a.w, b.w, u), h: lerp(a.h, b.h, u) }; };
+  const MIX = { cam: mixRect, s: lerp, m: lerp, dim: (a, b, u) => lerp(a, b, ease(u)) };
+  function value(track, t) {
+    const k = K[track];
+    if (!k.length) return cur[track];
+    if (t <= k[0].t) return k[0].v;
+    for (let n = 0; n < k.length - 1; n++) {
+      const a = k[n], b = k[n + 1];
+      if (t < b.t) return b.t === a.t ? b.v : MIX[track](a.v, b.v, (t - a.t) / (b.t - a.t));
+    }
+    return k[k.length - 1].v;
+  }
+  // The first moment a clock reaches a value (the clocks only go forward).
+  function reach(track, v) {
+    const k = K[track];
+    if (!k.length || k[0].v >= v) return 0;
+    for (let n = 0; n < k.length - 1; n++) {
+      const a = k[n], b = k[n + 1];
+      if (b.v >= v) return a.v >= v || b.t === a.t ? a.t : a.t + (v - a.v) / (b.v - a.v) * (b.t - a.t);
+    }
+    return Infinity;
+  }
+  const latest = (list, t) => { let found = null; list.forEach(e => { if (e.t <= t) found = e; }); return found; };
+
+  // ---- Waiting for the sheet ----
+  frame.addEventListener("load", () => {
+    let doc;
+    try { doc = frame.contentDocument; } catch (e) { doc = null; }
+    if (!doc) {
+      $("note").style.display = "grid";
+      $("note").textContent = "Open this page from the site's server: http://localhost:8123/tools/film.html";
+      return;
+    }
+    const wait = () => {
+      const s = doc.getElementById("sheet");
+      if (s && s.classList.contains("timed") && !doc.documentElement.classList.contains("drawing")) document.fonts.ready.then(() => setup(doc));
+      else setTimeout(wait, 50);
+    };
+    wait();
+  });
+
+  function setup(doc) {
+    const win = frame.contentWindow, root = doc.documentElement;
+    const svg = doc.getElementById("sheet");
+    const [VX, , VW, VH] = svg.getAttribute("viewBox").split(" ").map(Number);
+    const NS = "http://www.w3.org/2000/svg";
+    const css = (el, p) => win.getComputedStyle(el).getPropertyValue(p);
+    const night = css(root, "--night").trim() || "#1b1a18";
+    stage.style.setProperty("--film-night", night);
+    const nameOf = t => [...t.childNodes].filter(n => n.nodeName !== "title").map(n => n.textContent).join("").trim();
+    const sec = (el, p) => parseFloat(el.style.getPropertyValue(p)) || 0;
+    const pad = (b, p) => ({ x: b.x - p, y: b.y - p, w: b.width + 2 * p, h: b.height + 2 * p });
+    const union = (a, b) => { const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y); return { x, y, width: Math.max(a.x + a.width, b.x + b.width) - x, height: Math.max(a.y + a.height, b.y + b.height) - y }; };
+
+    // The rows: their boxes, and when their line starts and ends in the sheet's own time.
+    const rows = [...svg.querySelectorAll(":scope > g.row")].map(g => {
+      const tiles = [...g.querySelectorAll("rect.tile")].map(r => ({ x: +r.getAttribute("x"), y: +r.getAttribute("y"), width: +r.getAttribute("width"), height: +r.getAttribute("height") }));
+      const route = g.querySelector(".route"), link = g.querySelector(".link");
+      return { g, tiles, top: tiles[0].y, end: sec(route, "--d") + sec(route, "--t"),
+        linkEnd: link ? sec(link, "--d") + sec(link, "--t") : null };
+    });
+    const boxIn = (row, x) => { const k = row.tiles.findIndex(b => x <= b.x + b.width + 4); return k < 0 ? row.tiles.length - 1 : k; };
+    const colors = [1, 2, 3].map(k => css(svg.querySelector("rect.tilebar.k" + k), "fill"));
+    document.querySelectorAll("#openLine .o1, #openLine .o2, #openLine .o3").forEach(s => s.setAttribute("stop-color", colors[+s.getAttribute("class").slice(1) - 1]));
+    $("openArrow").setAttribute("fill", colors[2]);
+
+    // The camera's frames, in the sheet's own units, 16 wide to 9 high.
+    const W16 = 16 / 9;
+    const near = (cx, top, w = 540) => { const h = w / W16; return { x: clamp(cx - w / 2, VX - 12, VX + VW + 12 - w), y: top - 34 - (h - 540 / W16) * 0.4, w, h }; };
+    const rowView = i => { const w = VW + 70; return { x: VX - 35, y: rows[i].top - 64, w, h: w / W16 }; };
+    const titleView = { x: VX - 35, y: -34, w: VW + 70, h: (VW + 70) / W16 };
+    const whole = (() => { const h = VH + 70, w = h * W16; return { x: VX + VW / 2 - w / 2, y: -35, w, h }; })();
+
+    // ---- Finding each stop on the sheet ----
+    const shots = SHOTS.map(sh => {
+      const row = rows[sh.row];
+      const text = [...row.g.querySelectorAll("text." + sh.cls)].find(t => nameOf(t) === sh.name);
+      if (!text) { console.warn("film: not on the sheet", sh); return null; }
+      const b = text.getBBox();
+      // Its dot: under an event's name, or before and below a big name.
+      const want = sh.cls === "person" ? [b.x + b.width / 2, b.y + b.height + 10] : [b.x - 13, b.y + b.height + 18];
+      // The last words go with the arrow at the end of the line.
+      let dot = sh.cls === "end-name" ? row.g.querySelector("path.arrow") : null, best = dot ? 0 : Infinity;
+      if (!dot) row.g.querySelectorAll("circle.mark, circle.station, g.ndot").forEach(d => {
+        const db = d.getBBox(), dist = Math.hypot(db.x + db.width / 2 - want[0], db.y + db.height / 2 - want[1]);
+        if (dist < best) { best = dist; dot = d; }
+      });
+      const db = dot ? dot.getBBox() : b, all = union(b, db), cx = all.x + all.width / 2;
+      return {
+        row: sh.row, at: dot ? sec(dot, "--a") : sec(text, "--a"), hole: pad(all, 10),
+        view: near(cx, row.top), closer: near(cx, row.top, 500), color: colors[boxIn(row, db.x + db.width / 2)],
+        kicker: sh.year || "", title: sh.title || sh.name, line: sh.line || ""
+      };
+    }).filter(Boolean);
+    const END = Math.max(...doc.getAnimations().map(a => { const tm = a.effect.getTiming(); return (tm.delay + tm.duration) / 1000; }));
+    // At each stop, everything in its spotlight (the dot, its name, a role over the name) starts
+    // when the line reaches the dot, so all of it is in place while the stop's words show, and
+    // the line can rest right on the dot.
+    const focus = new Map();
+    shots.forEach(sh => svg.querySelectorAll(":scope > g.row")[sh.row].querySelectorAll("[style*='--a']").forEach(e => {
+      const b = e.getBBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2, h = sh.hole;
+      if (cx > h.x && cx < h.x + h.w && cy > h.y && cy < h.y + h.h && !focus.has(e)) focus.set(e, sh.at);
+    }));
+
+    const words = [...svg.querySelectorAll("g.mast text.col-word")].map(nameOf), subs = [...svg.querySelectorAll("g.mast text.col-sub")].map(nameOf);
+    // One column lit at a time, with its word ("where" is the caption's place on the screen).
+    const columns = where => [0, 1, 2].forEach(k => {
+      holes.push({ t: T, rects: rows.map(r => pad(r.tiles[k], 5)) });
+      caps.push({ t0: T, t1: T + 2.3, layout: where(k), color: colors[k], title: words[k], line: subs[k] });
+      tween("dim", T, 0.3, 0.62);
+      tween("dim", T + 2.0, 0.3, 0);
+      hold(2.3);
+    });
+
+    // ---- The film (16:9) ----
+    function storyFilm() {
+      cur.cam = titleView;
+      // The masthead and the column heads rise as the opening fades, and the camera is already
+      // gliding down into the first box as they finish, so the film never stands still.
+      hold(OPEN - 1.1);
+      tween("m", T, 1.6, 1.4);
+      hold(0.5);
+      // The story: the line draws from stop to stop. At each one it rests on the dot while the
+      // camera pushes in a little, a spotlight finds the dot, and the stop's words show.
+      let lastRow = -1;
+      shots.forEach(sh => {
+        if (lastRow >= 0 && sh.row !== lastRow) {
+          // The end of a row: the camera pulls back to see the row whole while its line runs out
+          // and turns down to the next row.
+          const r = rows[lastRow], to = r.linkEnd != null ? r.linkEnd : r.end + 0.3;
+          move(clamp((to - cur.s) * 2, 1.4, 2.2), { s: Math.max(cur.s, to), cam: rowView(lastRow) });
+          hold(0.3);
+        }
+        const first = lastRow < 0;
+        lastRow = sh.row;
+        const to = Math.max(cur.s, sh.at + 0.005);
+        move(first ? 2.6 : clamp((to - cur.s) * SLOW, 1, 2.4), { s: to, cam: sh.view });
+        holes.push({ t: T, rects: [sh.hole] });
+        caps.push({ t0: T - 0.2, t1: T + BEAT, layout: "card", kicker: sh.kicker, color: sh.color, title: sh.title, line: sh.line });
+        tween("cam", T, BEAT, sh.closer);
+        tween("dim", T, 0.35, 0.5);
+        tween("dim", T + BEAT - 0.35, 0.35, 0);
+        hold(BEAT);
+      });
+      // The whole sheet, finished, then its three columns one at a time, then the title.
+      move(2.8, { s: END + 0.5, cam: whole });
+      hold(0.9);
+      columns(() => "big");
+      holes.push({ t: T, rects: [] });
+      tween("dim", T, 0.6, 0.8);
+      caps.push({ t0: T + 0.2, t1: T + 5.2, layout: "big", kicker: "Free to print", color: colors[0], title: "The Bible", it: " in twelve boxes",
+        line: "twelveboxes.com", credit: ESV });
+      hold(5.2);
+    }
+
+    // ---- The Short (9:16, ?short) ----
+    // About half a minute for YouTube Shorts: the whole sheet draws itself, with each big name
+    // flashing up as the line reaches it, then two close looks, the three columns, and the title.
+    // It quotes no verses, so it needs no credit for the Bible text.
+    function shortFilm() {
+      // A frame around a part of the sheet: "scale" times as wide as it, with the part starting
+      // "top" of the way down. The words go in a band under it, above the bottom fifth of the
+      // screen, where YouTube shows its own buttons and the video's title.
+      const fit = (b, scale, top) => { const w = b.width * scale, h = w * 16 / 9; return { x: b.x - (w - b.width) / 2, y: b.y - h * top, w, h }; };
+      const full = fit({ x: VX, y: 0, width: VW, height: VH }, 1.26, 0.06);
+      cur.cam = full;
+      hold(OPEN - 1.1);
+      tween("m", T, 1.4, 1.4);
+      hold(0.4);
+      // The build, a little slower than on the site. The big names are timed from the line.
+      const BUILD = (END + 0.3) * 1.35, t0 = T;
+      move(BUILD, { s: END + 0.3 });
+      const big = [...svg.querySelectorAll(":scope > g.row text.mark-name, :scope > g.row text.end-name")]
+        .map(t => {
+          const row = rows.findIndex(r => r.g.contains(t)), b = t.getBBox(), sh = SHOTS.find(s => s.name === nameOf(t));
+          return { name: nameOf(t), year: sh && sh.year || "", at: t0 + sec(t, "--a") / (END + 0.3) * BUILD, color: colors[boxIn(rows[row], b.x + 13)] };
+        })
+        .sort((a, b) => a.at - b.at);
+      // Each name stays up long enough to read, even where two come close together (Pentecost and
+      // the new creation), so a name may come a moment after the line reaches it.
+      big.forEach((m, n) => { if (n) m.at = Math.max(m.at, big[n - 1].at + 0.9); });
+      const after = Math.max(T + 0.6, big[big.length - 1].at + 1.1);
+      big.forEach((m, n) => caps.push({ t0: m.at, t1: n < big.length - 1 ? big[n + 1].at : after, layout: "card", kicker: m.year, color: m.color, title: m.name }));
+      hold(after - T);
+      // Two close looks: the books and prophets of box 7, then down to box 10.
+      move(1.6, { cam: fit(rows[2].tiles[0], 1.35, 0.1) });
+      caps.push({ t0: T - 0.3, t1: T + 2.4, layout: "card", color: colors[0], title: "Every book", line: "in its place, on one line" });
+      hold(2.4);
+      move(1.5, { cam: fit(rows[3].tiles[0], 1.35, 0.1) });
+      caps.push({ t0: T - 0.3, t1: T + 2.4, layout: "card", color: colors[0], title: "People, places, dates", line: "in the order they happened" });
+      hold(2.4);
+      move(1.6, { cam: full });
+      columns(() => "card");
+      holes.push({ t: T, rects: [] });
+      tween("dim", T, 0.5, 0.8);
+      caps.push({ t0: T + 0.2, t1: T + 4.2, layout: "big", kicker: "Free to print", color: colors[0], title: "The Bible", it: " in twelve boxes", line: "twelveboxes.com" });
+      hold(4.2);
+    }
+
+    if (SHORT) shortFilm(); else storyFilm();
+    const D = T + 0.9;
+
+    // ---- The spotlight: a dark veil over the sheet, with soft holes ----
+    const el = (parent, tag, attrs) => { const e = doc.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); return parent.appendChild(e); };
+    const defs = svg.querySelector("defs") || svg.insertBefore(doc.createElementNS(NS, "defs"), svg.firstChild);
+    const BIG = { x: -3000, y: -3000, width: 9000, height: 9000 };
+    el(el(defs, "filter", { id: "film-soft", x: "-50%", y: "-50%", width: "200%", height: "200%" }), "feGaussianBlur", { stdDeviation: 5 });
+    const mask = el(defs, "mask", { id: "film-spot", maskUnits: "userSpaceOnUse", ...BIG });
+    el(mask, "rect", { ...BIG, fill: "#fff" });
+    const holeG = el(mask, "g", { filter: "url(#film-soft)" });
+    const holeRects = Array.from({ length: 16 }, () => el(holeG, "rect", { rx: 9, fill: "#000", width: 0, height: 0 }));
+    const veil = el(svg, "rect", { ...BIG, fill: night, opacity: 0, mask: "url(#film-spot)", "pointer-events": "none" });
+
+    // ---- Every movement on the sheet, under the film's clock ----
+    // A part of the line follows its clock exactly, so the line draws as fast as the clock runs.
+    // Any other part starts when its clock reaches it, then plays at its own speed, so a dot still
+    // pops briskly while the line creeps.
+    const LINE = ".route, .branch, .link, .taper, .chev";
+    const anims = doc.getAnimations().map(a => {
+      a.pause();
+      const target = a.effect.target, delay = a.effect.getTiming().delay / 1000, mast = !!target.closest("g.mast");
+      const line = target.matches(LINE), host = target.closest("[style*='--a']");
+      const end = delay + (a.effect.getTiming().duration || 0) / 1000;
+      const from = host && focus.has(host) ? Math.min(focus.get(host), delay) : delay - LOOK;
+      return { a, delay, end, mast, line, start: line ? 0 : reach(mast ? "m" : "s", from), last: null };
+    });
+    // A part is only set again when it shows something new: not while it waits to start, and not
+    // once it has finished.
+    const setTime = (x, c) => {
+      const before = c <= x.delay, after = c >= x.end, was = x.last;
+      if (was != null && ((before && was <= x.delay) || (after && was >= x.end) || Math.abs(c - was) < 0.0005)) return;
+      x.a.currentTime = 1000 * c;
+      x.last = c;
+    };
+
+    const cap = $("cap");
+    let shownCap = null;
+    function showCap(c) {
+      if (c === shownCap) return;
+      shownCap = c;
+      if (!c) return;
+      cap.className = "cap " + c.layout;
+      const kicker = cap.querySelector(".kicker");
+      kicker.textContent = c.kicker || "";
+      kicker.style.color = c.color;
+      kicker.style.display = c.kicker ? "" : "none";
+      const title = cap.querySelector(".title");
+      title.textContent = c.title;
+      if (c.it) { const i = document.createElement("i"); i.textContent = c.it; title.appendChild(i); }
+      cap.querySelector(".line").textContent = c.line || "";
+      cap.querySelector(".credit").textContent = c.credit || "";
+      cap.querySelector(".credit").style.display = c.credit ? "" : "none";
+    }
+
+    function render(t) {
+      const S = value("s", t), M = value("m", t);
+      anims.forEach(x => setTime(x, x.line || t < x.start ? (x.mast ? M : S) : x.delay + (t - x.start)));
+      const c = value("cam", t);
+      svg.setAttribute("viewBox", `${c.x.toFixed(2)} ${c.y.toFixed(2)} ${c.w.toFixed(2)} ${c.h.toFixed(2)}`);
+      // The veil is left out entirely while it is clear, since its soft holes are slow to draw.
+      const dim = value("dim", t);
+      veil.setAttribute("opacity", dim.toFixed(3));
+      veil.style.display = dim > 0.002 ? "" : "none";
+      const h = latest(holes, t);
+      holeRects.forEach((r, n) => {
+        const b = h && h.rects[n];
+        r.setAttribute("x", b ? b.x : 0); r.setAttribute("y", b ? b.y : 0);
+        r.setAttribute("width", b ? b.w : 0); r.setAttribute("height", b ? b.h : 0);
+      });
+      // The words fade in and out, rising a little as they come.
+      const on = caps.find(k => t >= k.t0 && t < k.t1);
+      showCap(on);
+      const u = on ? Math.min(clamp((t - on.t0) / 0.4, 0, 1), clamp((on.t1 - t) / 0.4, 0, 1)) : 0;
+      cap.style.opacity = u.toFixed(3);
+      const rise = `translateY(${((1 - ease(u)) * 1.2).toFixed(3)}cqh)`;
+      cap.style.transform = on && on.layout.startsWith("big") ? `translateY(-50%) ${rise}` : rise;
+      // The opening: the dot, the line drawing across, the arrow, the words, then the sheet behind.
+      $("openPath").setAttribute("stroke-dashoffset", (1 - ease(clamp((t - 0.5) / 1.9, 0, 1))).toFixed(4));
+      $("openDot").setAttribute("r", (15 * ease(clamp((t - 0.2) / 0.4, 0, 1))).toFixed(2));
+      $("openArrow").style.opacity = clamp((t - 2.3) / 0.3, 0, 1);
+      const words = document.querySelector("#open .words"), w = clamp((t - 2.2) / 0.8, 0, 1);
+      words.style.opacity = w;
+      words.style.transform = `translateY(${((1 - ease(w)) * 2).toFixed(3)}cqh)`;
+      $("open").style.opacity = (1 - ease(clamp((t - (OPEN - 0.9)) / 0.9, 0, 1))).toFixed(3);
+      $("fade").style.opacity = clamp((t - (D - 1)) / 0.9, 0, 1).toFixed(3);
+    }
+
+    // ---- Playing ----
+    const params = new URLSearchParams(location.search);
+    let t = clamp(parseFloat(params.get("t")) || 0, 0, D), playing = false, last = 0;
+    const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+    const ui = () => {
+      $("play").textContent = playing ? "Pause" : "Play";
+      $("time").textContent = `${fmt(t)} / ${fmt(D)}`;
+      $("seek").value = String(Math.round(t / D * 1000));
+    };
+    const play = () => { if (t >= D) t = 0; playing = true; last = performance.now(); ui(); };
+    const pause = () => { playing = false; ui(); };
+    const seek = x => { t = clamp(x, 0, D); render(t); ui(); };
+    function tick(now) {
+      if (playing) {
+        // A step is never longer than a tenth of a second, so a pause in the browser (another
+        // window in front, say) slows the film for a moment instead of making it jump.
+        t += Math.min(0.1, (now - last) / 1000);
+        if (t >= D) { t = D; playing = false; if (onEnd) onEnd(); }
+        render(t);
+        ui();
+      }
+      last = now;
+      requestAnimationFrame(tick);
+    }
+    // ---- Saving the film as a video file ----
+    // Chrome or Edge can record this tab itself. Save video asks to share "this tab", plays the
+    // film from the start, and saves it when it ends: an MP4 where the browser can make one, and a
+    // WebM otherwise. YouTube takes either. The picture is the film's 16:9 frame at the size it is
+    // on screen, so make the window full screen first, on a 1920 × 1080 screen for a 1080p video.
+    // It records in real time, so leave the computer alone while it plays.
+    let onEnd = null, saving = false;
+    async function saveVideo() {
+      if (saving) return;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia || !window.MediaRecorder) {
+        alert("This browser cannot record the page. Use Chrome or Edge, or a screen recorder.");
+        return;
+      }
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 60 }, audio: false, preferCurrentTab: true, selfBrowserSurface: "include" });
+      } catch (e) { return; }
+      saving = true;
+      const [track] = stream.getVideoTracks();
+      // Only the film's frame, not the black around it on a screen of another shape.
+      try { if (window.CropTarget && track.cropTo) await track.cropTo(await CropTarget.fromElement(stage)); } catch (e) { /* the whole tab, then */ }
+      const type = ["video/mp4;codecs=avc1.640028", "video/mp4", "video/webm;codecs=vp9", "video/webm"].find(m => MediaRecorder.isTypeSupported(m));
+      const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 16e6 });
+      const chunks = [];
+      rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+      rec.onstop = () => {
+        track.stop();
+        saving = false;
+        onEnd = null;
+        document.body.classList.remove("nobar");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob(chunks, { type: type.split(";")[0] }));
+        a.download = "twelve-boxes-bible" + (SHORT ? "-short." : ".") + (type.startsWith("video/mp4") ? "mp4" : "webm");
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      };
+      // Pressing "Stop sharing" ends the recording and saves what there is.
+      track.addEventListener("ended", () => { if (rec.state !== "inactive") rec.stop(); });
+      document.body.classList.add("nobar");
+      pause();
+      seek(0);
+      // A moment on the first frame before the film starts, and after it ends.
+      await new Promise(r => setTimeout(r, 700));
+      rec.start(1000);
+      await new Promise(r => setTimeout(r, 400));
+      onEnd = () => { onEnd = null; setTimeout(() => { if (rec.state !== "inactive") rec.stop(); }, 900); };
+      play();
+    }
+    $("save").addEventListener("click", saveVideo);
+    $("play").addEventListener("click", () => playing ? pause() : play());
+    $("seek").addEventListener("input", e => seek(+e.target.value / 1000 * D));
+    document.addEventListener("keydown", e => {
+      if (e.key === " ") { e.preventDefault(); playing ? pause() : play(); }
+      else if (e.key === "ArrowRight") seek(t + 5);
+      else if (e.key === "ArrowLeft") seek(t - 5);
+      else if (e.key === "Home") seek(0);
+      else if (e.key === "h" || e.key === "H") document.body.classList.toggle("nobar");
+      else if (e.key === "r" || e.key === "R") saveVideo();
+      else if (e.key === "f" || e.key === "F") { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
+    });
+    // The controls hide while the film plays and the mouse is still.
+    let idle = 0;
+    document.addEventListener("mousemove", () => { document.body.classList.remove("idle"); clearTimeout(idle); idle = setTimeout(() => { if (playing) document.body.classList.add("idle"); }, 1800); });
+    // For a script that saves the film frame by frame.
+    window.film = { duration: D, seek, play, pause };
+    seek(t);
+    requestAnimationFrame(tick);
+    if (params.has("autoplay")) play();
+  }
+})();
+</script>
+</body>
+</html>

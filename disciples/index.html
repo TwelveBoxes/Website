@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 Disciples of Jesus Chart, Printable · Twelve Boxes</title>
+<meta name="description" content="The twelve disciples in their three groups of four on one printable page: each one's family, home, calling, a key moment and his words.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="The disciples in twelve boxes">
+<meta property="og:description" content="The twelve disciples in their three groups of four on one printable page: each one's family, home, calling, a key moment and his words.">
+<meta property="og:url" content="https://twelveboxes.com/disciples/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/disciples.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/disciples/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "The disciples in twelve boxes", "description": "The twelve disciples in their three groups of four on one printable page: each one's family, home, calling, a key moment and his words.", "url": "https://twelveboxes.com/disciples/", "image": "https://twelveboxes.com/assets/share/disciples.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>The twelve disciples in the order the Gospels list them, in three groups of four. Each column is one group: Peter always leads the first four, Philip the second, and James son of Alphaeus the third. Each box gives the disciple’s other names, family, home, calling, a key moment and his words.</p>
+    <ol>
+      <li><b>First four</b><span>Peter · Andrew · James son of Zebedee · John</span></li>
+      <li><b>Second four</b><span>Philip · Bartholomew · Thomas · Matthew</span></li>
+      <li><b>Third four</b><span>James son of Alphaeus · Thaddaeus · Simon the Zealot · Judas Iscariot</span></li>
+    </ol>
+    <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // The disciples in twelve boxes: the data. assets/twelve.js draws it as a
+  // roster, one disciple to a box.
+  //
+  // The grid is the Bible's own. Every list of the twelve (Matthew 10:2-4,
+  // Mark 3:16-19, Luke 6:14-16, Acts 1:13) falls into three groups of four,
+  // and each group always starts with the same name: Peter, Philip, and James
+  // the son of Alphaeus. Those three groups are the three columns. Within a
+  // group the order changes from list to list, so the rows follow Matthew 10,
+  // the first list. Judas Iscariot is last in every gospel list, and Matthias
+  // takes his place (Acts 1:26).
+  //
+  // Where the Bible names a man in two ways, the box gives both. Bartholomew
+  // is taken to be Nathanael, as most do. Wording follows the ESV, and each fact
+  // gives its verse. Church tradition, such as how each apostle died, is left out.
+  // ---------------------------------------------------------------
+  const COLS = [
+    { word: "Peter", sub: "leads the first four" },
+    { word: "Philip", sub: "leads the second four" },
+    { word: "James", sub: "son of Alphaeus, the third" }
+  ];
+
+  // Every box gives these facts, in this order, and his words at the foot.
+  //   Family  his family, as the Bible names it
+  //   Home    his town or his work
+  //   Called  how or where Jesus calls him
+  //   Moment  one thing he does that the Bible tells
+  //   Words   words he says, or words said to him
+  const FIELDS = ["Family", "Home", "Called", "Moment"];
+  const NOT_TOLD = { text: "not told", none: true };
+  const CHOSEN = { text: "chosen with the twelve", ref: "Luke 6:13", tip: "Jesus prays all night on the mountain, then chooses the twelve and names them apostles (Luke 6:12-13)." };
+  const inner = { t: "inner three", kind: "trio", tip: "Peter, James and John are with Jesus when he raises Jairus's daughter, on the mountain, and in Gethsemane (Mark 5:37; 9:2; 14:33)." };
+
+  const rows = [
+    {
+      // The first name in each group is the same in every list.
+      name: "Named|first",
+      range: ["in every list", "Matthew 10; Mark 3;", "Luke 6; Acts 1"],
+      boxes: [
+        { name: "Peter", sub: "also Simon and Cephas", subTip: "Jesus tells Simon, \"You shall be called Cephas\" (John 1:42 ESV). Cephas, like Peter, means rock.", tags: [inner],
+          facts: [
+            { text: "Andrew's brother", ref: "Matthew 10:2" },
+            { text: "Bethsaida; a fisherman", ref: "John 1:44", tip: "Peter and Andrew are from Bethsaida (John 1:44) and are casting a net into the sea when Jesus calls them (Matthew 4:18)." },
+            { text: "from his nets", ref: "Matthew 4:18-20" },
+            { text: "preaches at Pentecost", ref: "Acts 2:14" }
+          ],
+          key: { lines: ["You are the Christ,", "the Son of the living God."], ref: "Matthew 16:16" } },
+        { name: "Philip", sub: "no other name given", subNone: true,
+          facts: [
+            NOT_TOLD,
+            { text: "Bethsaida", ref: "John 1:44" },
+            { text: "\"Follow me\"", ref: "John 1:43" },
+            { text: "\"Show us the Father\"", ref: "John 14:8" }
+          ],
+          key: { lines: ["Come and see."], ref: "John 1:46", tip: "Philip to Nathanael, who doubts that anything good comes out of Nazareth (John 1:46)." } },
+        { name: "James", sub: "son of Alphaeus",
+          facts: [
+            NOT_TOLD,
+            NOT_TOLD,
+            CHOSEN,
+            { text: "praying in the upper room", ref: "Acts 1:13-14" }
+          ],
+          key: { lines: ["And he appointed twelve ... so that", "they might be with him."], ref: "Mark 3:14", tip: "Said of all the twelve (Mark 3:14)." } }
+      ]
+    },
+    {
+      name: "Named|second",
+      range: ["in Matthew 10"],
+      boxes: [
+        { name: "Andrew", sub: "no other name given", subNone: true,
+          facts: [
+            { text: "Peter's brother", ref: "John 1:40" },
+            { text: "Bethsaida; a fisherman", ref: "John 1:44" },
+            { text: "from John the Baptist", ref: "John 1:35-40", tip: "Andrew is a disciple of John the Baptist, and follows Jesus when John points him out (John 1:35-40)." },
+            { text: "finds the boy with loaves", ref: "John 6:8-9" }
+          ],
+          key: { lines: ["We have found the Messiah."], ref: "John 1:41", tip: "Andrew to his brother Simon Peter (John 1:41)." } },
+        { name: "Bartholomew", sub: "also Nathanael", subTip: "The lists pair Bartholomew with Philip, and John pairs Nathanael with Philip. Most take them to be one man (John 1:45).",
+          facts: [
+            NOT_TOLD,
+            { text: "Cana in Galilee", ref: "John 21:2" },
+            { text: "Philip brings him", ref: "John 1:45" },
+            { text: "seen under the fig tree", ref: "John 1:48" }
+          ],
+          key: { lines: ["Rabbi, you are the Son of God!"], ref: "John 1:49" } },
+        { name: "Thaddaeus", sub: "also Judas, not Iscariot", subTip: "Luke 6:16 and Acts 1:13 name him Judas the son of James. John calls him Judas (not Iscariot) (John 14:22).",
+          facts: [
+            { text: "son of James", ref: "Luke 6:16" },
+            NOT_TOLD,
+            CHOSEN,
+            { text: "asks at the Last Supper", ref: "John 14:22" }
+          ],
+          key: { lines: ["Lord, how is it that you will manifest", "yourself to us, and not to the world?"], ref: "John 14:22" } }
+      ]
+    },
+    {
+      name: "Named|third",
+      range: ["in Matthew 10"],
+      boxes: [
+        { name: "James", sub: "son of Zebedee", subTip: "Jesus names James and John Boanerges, Sons of Thunder (Mark 3:17).", tags: [inner],
+          facts: [
+            { text: "John's brother", ref: "Matthew 4:21" },
+            { text: "a fisherman, with Zebedee", ref: "Mark 1:19-20" },
+            { text: "from mending nets", ref: "Matthew 4:21-22" },
+            { text: "first apostle killed", ref: "Acts 12:2", tip: "Herod kills James the brother of John with the sword (Acts 12:2)." }
+          ],
+          key: { lines: ["Lord, do you want us to tell fire", "to come down from heaven?"], ref: "Luke 9:54", tip: "James and John, when a Samaritan village will not receive Jesus (Luke 9:52-54)." } },
+        { name: "Thomas", sub: "also Didymus", subTip: "Didymus means the Twin (John 11:16).",
+          facts: [
+            { text: "a twin", ref: "John 11:16" },
+            NOT_TOLD,
+            CHOSEN,
+            { text: "doubts, then believes", ref: "John 20:24-28" }
+          ],
+          key: { lines: ["My Lord and my God!"], ref: "John 20:28" } },
+        { name: "Simon", sub: "the Zealot", subTip: "Luke 6:15 and Matthew 10:4 both call him the Zealot. Matthew's Greek word, Cananaean, comes from the Aramaic for zealot.",
+          facts: [
+            NOT_TOLD,
+            NOT_TOLD,
+            CHOSEN,
+            { text: "praying in the upper room", ref: "Acts 1:13-14" }
+          ],
+          key: { lines: ["All these with one accord were", "devoting themselves to prayer."], ref: "Acts 1:14" } }
+      ]
+    },
+    {
+      name: "Named|fourth",
+      range: ["in Matthew 10"],
+      boxes: [
+        { name: "John", sub: "son of Zebedee", subTip: "Jesus names James and John Boanerges, Sons of Thunder (Mark 3:17).", tags: [inner],
+          facts: [
+            { text: "James's brother", ref: "Matthew 4:21" },
+            { text: "a fisherman, with Zebedee", ref: "Mark 1:19-20" },
+            { text: "from mending nets", ref: "Matthew 4:21-22" },
+            { text: "given Jesus' mother", ref: "John 19:26-27" }
+          ],
+          key: { lines: ["the disciple whom Jesus loved"], ref: "John 21:20", tip: "John's Gospel calls the disciple who wrote it the one whom Jesus loved (John 21:20, 24). Most take him to be John." } },
+        { name: "Matthew", sub: "also Levi", subTip: "Mark 2:14 and Luke 5:27 call him Levi.",
+          facts: [
+            { text: "son of Alphaeus", ref: "Mark 2:14" },
+            { text: "a tax collector", ref: "Matthew 10:3" },
+            { text: "at his tax booth", ref: "Matthew 9:9" },
+            { text: "a feast for sinners", ref: "Luke 5:29" }
+          ],
+          key: { lines: ["I came not to call the righteous,", "but sinners."], ref: "Matthew 9:13", tip: "Jesus, at the meal in Matthew's house (Matthew 9:10-13)." } },
+        { name: "Judas Iscariot", sub: "who betrayed him", subTip: "Matthew 10:4.",
+          tags: [{ t: "replaced by Matthias", kind: "tag", tip: "The apostles cast lots, and Matthias is numbered with the eleven (Acts 1:26)." }],
+          facts: [
+            { text: "son of Simon Iscariot", ref: "John 6:71" },
+            NOT_TOLD,
+            CHOSEN,
+            { text: "betrays Jesus with a kiss", ref: "Luke 22:47-48" }
+          ],
+          key: { lines: ["What will you give me if I deliver", "him over to you?"], ref: "Matthew 26:15" } }
+      ]
+    }
+  ];
+
+  TwelveBoxes.draw({
+    path: "disciples",
+    layout: "roster",
+    name: "The disciples in twelve boxes",
+    title: ["The disciples ", "in twelve boxes"],
+    meta: ["THREE GROUPS OF FOUR", "12 DISCIPLES IN 12 BOXES"],
+    label: "The twelve disciples in their three groups of four, drawn as a grid of twelve boxes",
+    cols: COLS,
+    fields: FIELDS,
+    // A key verse for each disciple. It is his own words where the Bible records some, and
+    // otherwise a verse about him.
+    keyLabel: "Verse",
+    // The four levels: the names, then their other names, then the facts, then the verse.
+    levels: ["Names", "Other names", "Facts", "All"],
+    pitch: 25,
+    // As tall as the timeline sheets, so every sheet has the same shape (twelve.js, renderRoster).
+    height: 1340,
+    rows
+  });
+</script>
+</body>
+</html>

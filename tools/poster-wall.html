@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Poster wall · Twelve Boxes</title>
+<style>
+  /* ---------------------------------------------------------------
+     A preview for the person making the sheets, not a page of the site: every sheet as a
+     24 × 36 poster, side by side, as they would hang on a wall, in Dark and in Color. Each
+     poster is the sheet's own page at ?poster (twelve.js), so it shows exactly what prints.
+     Open it from the site's local server (http://localhost:8123/tools/poster-wall.html) or
+     from disk.
+     --------------------------------------------------------------- */
+  body { margin: 0; padding: 28px 28px 48px; background: #8d877d; font: 13px/1.4 "Segoe UI", system-ui, sans-serif; color: #fff; }
+  h1 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+  p { margin: 0 0 18px; opacity: .85; }
+  h2 { margin: 26px 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+  .wall { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start; }
+  /* Gold, red and blue stay the same on every sheet; only the paper changes. */
+  figure { margin: 0; }
+  iframe { display: block; width: 240px; height: 360px; border: 0; background: #fff;
+    box-shadow: 0 2px 4px rgb(0 0 0 / .25), 0 14px 30px rgb(0 0 0 / .3); }
+  figcaption { margin-top: 8px; font-size: 12px; opacity: .9; }
+</style>
+</head>
+<body>
+<h1>Poster wall</h1>
+<p>Every sheet as a 24 × 36 poster, each on its own paper, in the home page's three groups. Reload after a change to a sheet.</p>
+<div id="walls"></div>
+<script>
+  const GROUPS = [
+    ["The story, in order", ["bible", "history", "gospels", "church", "revelation"]],
+    ["People and places", ["tribes", "disciples", "nations", "gates"]],
+    ["Worship and teaching", ["feasts", "temple", "breastpiece", "parables", "prophecies"]]
+  ];
+  const walls = document.getElementById("walls");
+  GROUPS.forEach(([title, sheets]) => ["dark", "color"].forEach(ink => {
+    const h = document.createElement("h2");
+    h.textContent = `${title} · ${ink === "dark" ? "Dark" : "Color"}`;
+    const wall = document.createElement("div");
+    wall.className = "wall";
+    wall.dataset.ink = ink;
+    wall.dataset.sheets = sheets.join(" ");
+    walls.append(h, wall);
+  }));
+  const local = location.protocol === "file:";
+  document.querySelectorAll(".wall").forEach(wall => wall.dataset.sheets.split(" ").forEach(name => {
+    const fig = document.createElement("figure");
+    const frame = document.createElement("iframe");
+    frame.loading = "lazy";
+    frame.title = `${name} poster, ${wall.dataset.ink}`;
+    frame.src = `../${name}/${local ? "index.html" : ""}?poster&ink=${wall.dataset.ink}`;
+    const cap = document.createElement("figcaption");
+    cap.textContent = name[0].toUpperCase() + name.slice(1);
+    fig.append(frame, cap);
+    wall.append(fig);
+  }));
+</script>
+</body>
+</html>

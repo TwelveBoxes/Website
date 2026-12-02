@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabernacle and Temple Chart, Printable · Twelve Boxes</title>
+<meta name="description" content="God's dwelling with his people on one printable page: the tabernacle, the temple, Jesus, and the new Jerusalem, each through the court, the Holy Place and the Most Holy Place.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="The temple in twelve boxes">
+<meta property="og:description" content="God's dwelling with his people on one printable page: the tabernacle, the temple, Jesus, and the new Jerusalem, each through the court, the Holy Place and the Most Holy Place.">
+<meta property="og:url" content="https://twelveboxes.com/temple/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/temple.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/temple/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "The temple in twelve boxes", "description": "God's dwelling with his people on one printable page: the tabernacle, the temple, Jesus, and the new Jerusalem, each through the court, the Holy Place and the Most Holy Place.", "url": "https://twelveboxes.com/temple/", "image": "https://twelveboxes.com/assets/share/temple.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>God’s dwelling with his people in four forms: the tabernacle, Solomon’s temple, Jesus, and the new Jerusalem. Each is shown through the same three parts: the court, the Holy Place and the Most Holy Place.</p>
+    <ol>
+      <li><b>Tabernacle</b><span>Bronze altar · Lampstand · The ark</span></li>
+      <li><b>Temple</b><span>Bronze altar · Lampstands · The ark</span></li>
+      <li><b>Jesus</b><span>The cross · The light and the bread of life · The curtain torn in two</span></li>
+      <li><b>New Jerusalem</b><span>The gates never shut · Its lamp is the Lamb · The throne</span></li>
+    </ol>
+    <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // The temple in twelve boxes: the data. assets/twelve.js draws it as a
+  // roster, one part of God's dwelling to a box.
+  //
+  // The rows are the four places where God dwells with his people, in order:
+  // the tabernacle, the temple, Jesus (who calls his body the temple, John
+  // 2:19-21), and the new Jerusalem, which has no temple, "for its temple is the
+  // Lord God the Almighty and the Lamb" (Revelation 21:22).
+  //
+  // The columns are the three parts of the tabernacle and the temple, from the
+  // way in to the middle: the court with the altar, the Holy Place with the
+  // lampstand and the bread, and the Most Holy Place with the ark. In the last
+  // two rows each column shows what the New Testament says fulfills that part.
+  //
+  // Wording follows the ESV, and each fact gives its verse.
+  // ---------------------------------------------------------------
+  const COLS = [
+    { word: "Court", sub: "the altar" },
+    { word: "Holy Place", sub: "light and bread" },
+    { word: "Most Holy", sub: "God's presence" }
+  ];
+
+  // Every box gives these facts, in this order, and a verse at the foot.
+  //   Here    what is there
+  //   Enters  who may go in
+  const FIELDS = ["Here", "Enters"];
+
+  const rows = [
+    {
+      name: "Tabernacle",
+      range: ["~1446 BC", "Exodus 25-40", "a tent that", "moves with Israel"],
+      boxes: [
+        { name: "Bronze altar", sub: "and the bronze basin", subTip: "The basin stands between the tent and the altar, for the priests to wash (Exodus 30:18-21).",
+          facts: [
+            { text: "the altar and the basin", ref: "Exodus 40:29-30" },
+            { text: "Israelites with offerings", ref: "Leviticus 1:2-3" }
+          ],
+          key: { lines: ["It is the blood that makes atonement", "by the life."], ref: "Leviticus 17:11" } },
+        { name: "Lampstand", sub: "the table and the golden altar", subTip: "The lampstand, the table for the bread of the Presence, and the golden altar for incense (Exodus 40:22-27).",
+          facts: [
+            { text: "lampstand, bread, incense", ref: "Exodus 40:22-27" },
+            { text: "the priests, every day", ref: "Hebrews 9:6" }
+          ],
+          key: { lines: ["You shall set the bread of the Presence", "on the table before me regularly."], ref: "Exodus 25:30" } },
+        { name: "The ark", sub: "the mercy seat and two cherubim", subTip: "A veil separates the Holy Place from the Most Holy (Exodus 26:33).",
+          facts: [
+            { text: "the ark of the testimony", ref: "Exodus 40:20-21" },
+            { text: "the high priest, once a year", ref: "Leviticus 16:2, 34" }
+          ],
+          key: { lines: ["There I will meet with you, and from", "above the mercy seat ... I will speak."], ref: "Exodus 25:22" } }
+      ]
+    },
+    {
+      name: "Temple",
+      range: ["966-959 BC", "1 Kings 6-8", "rebuilt 516 BC"],
+      boxes: [
+        { name: "Bronze altar", sub: "the Sea and 10 basins", subTip: "The Sea is a great bronze basin for the priests to wash in, and the ten basins are for washing the offerings (2 Chronicles 4:1-6).",
+          facts: [
+            { text: "the altar, the Sea, 10 basins", ref: "2 Chronicles 4:1-6" },
+            { text: "worshipers with offerings", ref: "1 Kings 8:62" }
+          ],
+          key: { lines: ["Solomon offered as peace offerings to the", "LORD 22,000 oxen and 120,000 sheep."], ref: "1 Kings 8:63", tip: "At the dedication of the temple (1 Kings 8:62-63)." } },
+        { name: "Lampstands", sub: "ten, with ten tables", subTip: "Ten golden lampstands and ten tables, five on each side, and the golden altar (2 Chronicles 4:7-8, 19).",
+          facts: [
+            { text: "lampstands and tables", ref: "2 Chronicles 4:7-8", tip: "Ten lampstands and ten tables (2 Chronicles 4:7-8), and the golden altar for incense (2 Chronicles 4:19)." },
+            { text: "the priests only", ref: "2 Chronicles 26:18" }
+          ],
+          key: { lines: ["It is not for you, Uzziah, to burn", "incense to the LORD, but for the priests."], ref: "2 Chronicles 26:18", tip: "The priests stop King Uzziah, who goes into the temple to burn incense (2 Chronicles 26:16-18)." } },
+        { name: "The ark", sub: "under two great cherubim", subTip: "Two cherubim of olivewood, each ten cubits high, spread their wings over the ark (1 Kings 6:23-28; 8:6-7). The room is twenty cubits each way (1 Kings 6:20).",
+          facts: [
+            { text: "the ark and two cherubim", ref: "1 Kings 8:6" },
+            { text: "the high priest, once a year", ref: "Hebrews 9:7" }
+          ],
+          key: { lines: ["Heaven and the highest heaven cannot", "contain you; how much less this house."], ref: "1 Kings 8:27", tip: "Solomon's prayer at the dedication. The cloud of the LORD's glory has just filled the house (1 Kings 8:10-11, 27)." } }
+      ]
+    },
+    {
+      name: "Jesus",
+      range: ["0-33 AD", "John 2:19-21", "the true temple"],
+      // His people are a temple too, because his Spirit lives in them.
+      gap: "His people are God's temple too, because God's Spirit dwells in them (1 Corinthians 3:16; Ephesians 2:19-22).",
+      boxes: [
+        { name: "The cross", sub: "one sacrifice for all time", subTip: "Christ had offered for all time a single sacrifice for sins (Hebrews 10:12).",
+          facts: [
+            { text: "his body, offered once", ref: "Hebrews 10:10" },
+            { text: "those who draw near to God through him", ref: "Hebrews 7:25" }
+          ],
+          key: { lines: ["Behold, the Lamb of God, who takes", "away the sin of the world!"], ref: "John 1:29" } },
+        { name: "The light", sub: "and the bread of life", subTip: "I am the bread of life (John 6:35). I am the light of the world (John 8:12).",
+          facts: [
+            { text: "the light and the bread", ref: "John 8:12; 6:35" },
+            { text: "his people, a royal priesthood", ref: "1 Peter 2:9" }
+          ],
+          key: { lines: ["I am the light of the world. Whoever", "follows me will not walk in darkness."], ref: "John 8:12" } },
+        { name: "The curtain", sub: "torn in two, top to bottom", subTip: "The curtain of the temple was torn in two, from top to bottom, when Jesus died (Matthew 27:50-51).",
+          facts: [
+            { text: "the way in, opened", ref: "Matthew 27:51" },
+            { text: "all who trust his blood", ref: "Hebrews 10:19-22" }
+          ],
+          key: { lines: ["We have confidence to enter the holy", "places by the blood of Jesus."], ref: "Hebrews 10:19" } }
+      ]
+    },
+    {
+      name: "New|Jerusalem",
+      range: ["Revelation 21-22", "no temple in it"],
+      boxes: [
+        { name: "The gates", sub: "never shut", subTip: "Twelve gates, each made of a single pearl (Revelation 21:12, 21).",
+          facts: [
+            { text: "12 gates of pearl", ref: "Revelation 21:21" },
+            { text: "those in the Lamb's book", ref: "Revelation 21:27", tip: "Only those who are written in the Lamb's book of life (Revelation 21:27)." }
+          ],
+          key: { lines: ["Its gates will never be shut by day,", "and there will be no night there."], ref: "Revelation 21:25" } },
+        { name: "Its lamp", sub: "is the Lamb", subTip: "The city has no need of sun or moon to shine on it, for the glory of God gives it light, and its lamp is the Lamb (Revelation 21:23).",
+          facts: [
+            { text: "no need of sun or moon", ref: "Revelation 21:23" },
+            { text: "the nations walk by its light", ref: "Revelation 21:24" }
+          ],
+          key: { lines: ["They will need no light of lamp or sun,", "for the Lord God will be their light."], ref: "Revelation 22:5" } },
+        { name: "The throne", sub: "the whole city a cube", subTip: "Its length and width and height are equal (Revelation 21:16), like the Most Holy Place, which is twenty cubits each way (1 Kings 6:20).",
+          facts: [
+            { text: "God's throne and the Lamb's", ref: "Revelation 22:3" },
+            { text: "his servants see his face", ref: "Revelation 22:3-4" }
+          ],
+          key: { lines: ["Behold, the dwelling place of God", "is with man. He will dwell with them."], ref: "Revelation 21:3" } }
+      ]
+    }
+  ];
+
+  TwelveBoxes.draw({
+    path: "temple",
+    layout: "roster",
+    name: "The temple in twelve boxes",
+    title: ["The temple ", "in twelve boxes"],
+    meta: ["WHERE GOD DWELLS WITH HIS PEOPLE", "4 DWELLINGS, 3 PARTS EACH"],
+    label: "The tabernacle, the temple, Jesus and the new Jerusalem, each through its court, Holy Place and Most Holy Place, drawn as a grid of twelve boxes",
+    cols: COLS,
+    fields: FIELDS,
+    keyLabel: "Verse",
+    // The four levels: the names, then a note on each, then the facts, then the verse.
+    levels: ["Names", "Notes", "Facts", "All"],
+    pitch: 24,
+    // As tall as the timeline sheets, so every sheet has the same shape (twelve.js, renderRoster).
+    height: 1340,
+    rows
+  });
+</script>
+</body>
+</html>

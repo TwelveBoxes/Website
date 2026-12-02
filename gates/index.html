@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 Gates of the City in Ezekiel 48, Printable Chart · Twelve Boxes</title>
+<meta name="description" content="The twelve gates of the city in Ezekiel 48, three on each side, on one printable page: each son of Israel's mother, camp, land and place among the sealed, with Jacob's words over him.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="The gates in twelve boxes">
+<meta property="og:description" content="The twelve gates of the city in Ezekiel 48, three on each side, on one printable page: each son of Israel's mother, camp, land and place among the sealed, with Jacob's words over him.">
+<meta property="og:url" content="https://twelveboxes.com/gates/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/gates.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/gates/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "The gates of the city in twelve boxes", "description": "The twelve gates of the city in Ezekiel 48, three on each side, on one printable page: each son of Israel's mother, camp, land and place among the sealed, with Jacob's words over him.", "url": "https://twelveboxes.com/gates/", "image": "https://twelveboxes.com/assets/share/gates.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>The twelve gates of the city at the end of Ezekiel, three on each side, each named for a son of Israel (Ezekiel 48:30-35). Each box gives the son’s mother, his place in the camp and in the land, his place among the sealed, and Jacob’s words over him.</p>
+    <ol>
+      <li><b>North</b><span>Reuben · Judah · Levi</span></li>
+      <li><b>East</b><span>Joseph · Benjamin · Dan</span></li>
+      <li><b>South</b><span>Simeon · Issachar · Zebulun</span></li>
+      <li><b>West</b><span>Gad · Asher · Naphtali</span></li>
+    </ol>
+    <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // The gates in twelve boxes: the data. assets/twelve.js draws it as a
+  // roster, one gate to a box.
+  //
+  // The grid is the Bible's own. Ezekiel's city has three gates on each of its
+  // four sides, each named for a son of Israel (Ezekiel 48:30-34), and the
+  // sheet keeps Ezekiel's order: north, east, south, west, and the gates in the
+  // order he names them. Revelation's new Jerusalem also has twelve gates,
+  // three on each side, with the names of the twelve tribes (Revelation
+  // 21:12-13), but it does not say which name is on which gate.
+  //
+  // The gates are the twelve sons, so Levi and Joseph each have a gate, as in
+  // Jacob's blessing (Genesis 49), and Ephraim and Manasseh do not. The sides
+  // follow the mothers: Leah's six sons are on the north and the south,
+  // Rachel's two and Dan are on the east, and the other three servants' sons
+  // are on the west.
+  //
+  // Each box compares the son with three other lists of the twelve: the camp
+  // around the tabernacle (Numbers 2), the land in Ezekiel's vision (Ezekiel
+  // 48:1-29, counted from the north), and the sealed (Revelation 7:4-8).
+  // Wording follows the ESV, and each fact gives its verse.
+  // ---------------------------------------------------------------
+  const COLS = [
+    { word: "First", sub: "gate on the side" },
+    { word: "Second", sub: "gate on the side" },
+    { word: "Third", sub: "gate on the side" }
+  ];
+
+  // Every box gives these facts, in this order, and Jacob's words over the son at the foot.
+  //   Mother   his mother, and where the son comes in Jacob's twelve
+  //   Camp     where his tribe camps around the tabernacle (Numbers 2)
+  //   Land     his tribe's land in Ezekiel's vision, counted from the north (Ezekiel 48)
+  //   Sealed   his tribe's place in the list of the sealed (Revelation 7:5-8)
+  const FIELDS = ["Mother", "Camp", "Land", "Sealed"];
+
+  const rows = [
+    {
+      name: "North",
+      range: ["Ezekiel 48:31", "Leah's sons"],
+      boxes: [
+        { name: "Reuben", sub: "means \"see, a son\"", subTip: "Genesis 29:32.",
+          facts: [
+            { text: "Leah, 1st son", ref: "Genesis 29:32" },
+            { text: "south, and leads it", ref: "Numbers 2:10" },
+            { text: "6th from the north", ref: "Ezekiel 48:6" },
+            { text: "2nd", ref: "Revelation 7:5" }
+          ],
+          key: { lines: ["Unstable as water, you shall not", "have preeminence."], ref: "Genesis 49:4" } },
+        { name: "Judah", sub: "sounds like \"praise\"", subTip: "\"This time I will praise the LORD\" (Genesis 29:35 ESV).",
+          facts: [
+            { text: "Leah, 4th son", ref: "Genesis 29:35" },
+            { text: "east, and leads it", ref: "Numbers 2:3" },
+            { text: "7th from the north", ref: "Ezekiel 48:7" },
+            { text: "1st", ref: "Revelation 7:5" }
+          ],
+          key: { lines: ["The scepter shall not depart from Judah."], ref: "Genesis 49:10" } },
+        { name: "Levi", sub: "sounds like \"attached\"", subTip: "\"Now this time my husband will be attached to me\" (Genesis 29:34 ESV).",
+          facts: [
+            { text: "Leah, 3rd son", ref: "Genesis 29:34" },
+            { text: "around the tabernacle", ref: "Numbers 1:53" },
+            { text: "beside the priests' land", ref: "Ezekiel 48:13", tip: "The Levites have no tribal land. In Ezekiel's vision their portion lies beside the priests' portion, in the middle of the land (Ezekiel 48:13)." },
+            { text: "8th", ref: "Revelation 7:7" }
+          ],
+          key: { lines: ["Simeon and Levi are brothers; weapons", "of violence are their swords."], ref: "Genesis 49:5" } }
+      ]
+    },
+    {
+      name: "East",
+      range: ["Ezekiel 48:32", "Rachel's sons,", "and Dan"],
+      // Revelation's city has the same twelve gates.
+      gap: "The new Jerusalem also has twelve gates, three on each side, with the names of the twelve tribes on them (Revelation 21:12-13).",
+      boxes: [
+        { name: "Joseph", sub: "means \"may he add\"", subTip: "\"May the LORD add to me another son!\" (Genesis 30:24 ESV).",
+          tags: [{ t: "2 tribes", kind: "tag", tip: "Jacob takes Joseph's sons, Ephraim and Manasseh, as his own, so Joseph's line is two tribes (Genesis 48:5)." }],
+          facts: [
+            { text: "Rachel, 11th son", ref: "Genesis 30:24" },
+            { text: "west, as his two sons", ref: "Numbers 2:18-21" },
+            { text: "4th and 5th, his two sons", ref: "Ezekiel 48:4-5", tip: "Joseph shall have two portions (Ezekiel 47:13): Manasseh 4th and Ephraim 5th from the north (Ezekiel 48:4-5)." },
+            { text: "11th", ref: "Revelation 7:8", tip: "Joseph and his son Manasseh (6th, Revelation 7:6) are both named. Ephraim is not." }
+          ],
+          key: { lines: ["Joseph is a fruitful bough,", "a fruitful bough by a spring."], ref: "Genesis 49:22" } },
+        { name: "Benjamin", sub: "means \"son of the right hand\"", subTip: "Rachel names him Ben-oni, son of my sorrow, and Jacob calls him Benjamin (Genesis 35:18).",
+          facts: [
+            { text: "Rachel, 12th son", ref: "Genesis 35:18" },
+            { text: "west", ref: "Numbers 2:22" },
+            { text: "8th from the north", ref: "Ezekiel 48:23" },
+            { text: "12th", ref: "Revelation 7:8" }
+          ],
+          key: { lines: ["Benjamin is a ravenous wolf."], ref: "Genesis 49:27" } },
+        { name: "Dan", sub: "sounds like \"judged\"", subTip: "\"God has judged me\" (Genesis 30:6 ESV).",
+          facts: [
+            { text: "Bilhah, 5th son", ref: "Genesis 30:6", tip: "Bilhah is Rachel's servant (Genesis 30:3-6)." },
+            { text: "north, and leads it", ref: "Numbers 2:25" },
+            { text: "1st from the north", ref: "Ezekiel 48:1" },
+            { text: "not named", none: true, ref: "Revelation 7:5-8", tip: "Dan is not in the list of the sealed. Joseph and Manasseh are both named, which makes twelve." }
+          ],
+          key: { lines: ["Dan shall judge his people as one", "of the tribes of Israel."], ref: "Genesis 49:16" } }
+      ]
+    },
+    {
+      name: "South",
+      range: ["Ezekiel 48:33", "Leah's sons"],
+      boxes: [
+        { name: "Simeon", sub: "sounds like \"heard\"", subTip: "\"The LORD has heard that I am hated\" (Genesis 29:33 ESV).",
+          facts: [
+            { text: "Leah, 2nd son", ref: "Genesis 29:33" },
+            { text: "south", ref: "Numbers 2:12" },
+            { text: "9th from the north", ref: "Ezekiel 48:24" },
+            { text: "7th", ref: "Revelation 7:7" }
+          ],
+          key: { lines: ["I will divide them in Jacob", "and scatter them in Israel."], ref: "Genesis 49:7", tip: "Jacob says this of Simeon and Levi together (Genesis 49:5-7)." } },
+        { name: "Issachar", sub: "sounds like \"wages\"", subTip: "\"God has given me my wages\" (Genesis 30:18 ESV).",
+          facts: [
+            { text: "Leah, 9th son", ref: "Genesis 30:18" },
+            { text: "east", ref: "Numbers 2:5" },
+            { text: "10th from the north", ref: "Ezekiel 48:25" },
+            { text: "9th", ref: "Revelation 7:7" }
+          ],
+          key: { lines: ["Issachar is a strong donkey,", "crouching between the sheepfolds."], ref: "Genesis 49:14" } },
+        { name: "Zebulun", sub: "sounds like \"honor\"", subTip: "\"Now my husband will honor me\" (Genesis 30:20 ESV).",
+          facts: [
+            { text: "Leah, 10th son", ref: "Genesis 30:20" },
+            { text: "east", ref: "Numbers 2:7" },
+            { text: "11th from the north", ref: "Ezekiel 48:26" },
+            { text: "10th", ref: "Revelation 7:8" }
+          ],
+          key: { lines: ["Zebulun shall dwell at the shore of the sea;", "he shall become a haven for ships."], ref: "Genesis 49:13" } }
+      ]
+    },
+    {
+      name: "West",
+      range: ["Ezekiel 48:34", "the servants'", "sons"],
+      boxes: [
+        { name: "Gad", sub: "sounds like \"good fortune\"", subTip: "\"Good fortune has come!\" (Genesis 30:11 ESV).",
+          facts: [
+            { text: "Zilpah, 7th son", ref: "Genesis 30:11", tip: "Zilpah is Leah's servant (Genesis 30:9-11)." },
+            { text: "south", ref: "Numbers 2:14" },
+            { text: "12th from the north", ref: "Ezekiel 48:27" },
+            { text: "3rd", ref: "Revelation 7:5" }
+          ],
+          key: { lines: ["Raiders shall raid Gad, but he shall", "raid at their heels."], ref: "Genesis 49:19" } },
+        { name: "Asher", sub: "sounds like \"happy\"", subTip: "\"Happy am I!\" (Genesis 30:13 ESV).",
+          facts: [
+            { text: "Zilpah, 8th son", ref: "Genesis 30:13" },
+            { text: "north", ref: "Numbers 2:27" },
+            { text: "2nd from the north", ref: "Ezekiel 48:2" },
+            { text: "4th", ref: "Revelation 7:6" }
+          ],
+          key: { lines: ["Asher's food shall be rich, and he", "shall yield royal delicacies."], ref: "Genesis 49:20" } },
+        { name: "Naphtali", sub: "sounds like \"wrestling\"", subTip: "\"With mighty wrestlings I have wrestled with my sister\" (Genesis 30:8 ESV).",
+          facts: [
+            { text: "Bilhah, 6th son", ref: "Genesis 30:8", tip: "Bilhah is Rachel's servant (Genesis 30:7-8)." },
+            { text: "north", ref: "Numbers 2:29" },
+            { text: "3rd from the north", ref: "Ezekiel 48:3" },
+            { text: "5th", ref: "Revelation 7:6" }
+          ],
+          key: { lines: ["Naphtali is a doe let loose", "that bears beautiful fawns."], ref: "Genesis 49:21" } }
+      ]
+    }
+  ];
+
+  TwelveBoxes.draw({
+    path: "gates",
+    layout: "roster",
+    name: "The gates of the city in twelve boxes",
+    title: ["The gates ", "in twelve boxes"],
+    meta: ["THE CITY OF EZEKIEL 48", "12 GATES IN 12 BOXES"],
+    label: "The twelve gates of the city in Ezekiel 48, three on each side, drawn as a grid of twelve boxes",
+    cols: COLS,
+    fields: FIELDS,
+    keyLabel: "Jacob",
+    // The four levels: the names, then what each name means, then the facts, then Jacob's words.
+    levels: ["Names", "Meanings", "Facts", "All"],
+    pitch: 23,
+    // As tall as the timeline sheets, so every sheet has the same shape (twelve.js, renderRoster).
+    height: 1340,
+    rows
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life of Jesus Timeline, Printable Gospels Chart · Twelve Boxes</title>
+<meta name="description" content="A printable timeline of the life of Jesus from the four Gospels, on one page in twelve boxes, with where each event, miracle and parable is found in Matthew, Mark, Luke and John.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="The Gospels in twelve boxes">
+<meta property="og:description" content="A printable timeline of the life of Jesus from the four Gospels, on one page in twelve boxes, with where each event, miracle and parable is found in Matthew, Mark, Luke and John.">
+<meta property="og:url" content="https://twelveboxes.com/gospels/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/gospels.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/gospels/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "The Gospels in twelve boxes", "description": "A printable timeline of the life of Jesus from the four Gospels, on one page in twelve boxes, with where each event, miracle and parable is found in Matthew, Mark, Luke and John.", "url": "https://twelveboxes.com/gospels/", "image": "https://twelveboxes.com/assets/share/gospels.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+<style>
+  /* ---------------------------------------------------------------
+     The Gospels in twelve boxes. The sheet's look comes from assets/sheet.css.
+     This page adds the four Gospel lines and the last shelf of the drawing,
+     and the tables after it that give the passage for each thing in each Gospel.
+     --------------------------------------------------------------- */
+  :root { --print-top: 0.27in; }
+
+  /* The four Gospels, one line each, with the chapters in each box */
+  .book text { font-size: 9px; font-variant-numeric: tabular-nums; }
+
+  /* The last shelf has one line for each kind of thing, named in the margin:
+     miracles, signs, parables, sermons, and I am sayings.
+     Miracles and parables are written in words, with the count for the box at the right.
+     Signs, sermons and sayings are in order, so each one starts with 1st, 2nd, 3rd in bold. */
+  .sname { font-size: 10px; fill: var(--ink2); text-anchor: start; }
+  .stotal { font-size: 10px; font-weight: 700; text-anchor: end; font-variant-numeric: tabular-nums; }
+  .ord, .ordm { font-size: 10px; font-weight: 700; fill: var(--ink); }
+
+  /* ---------------------------------------------------------------
+     The tables. They are further sheets under the drawing, and they say where each
+     thing is found in each Gospel. Each box starts under a rule, with its number
+     in the column's color. The tables give the answers, so they are left out when
+     only the blank sheet is shown.
+     --------------------------------------------------------------- */
+  section { background: var(--paper); border-radius: 2px;
+    box-shadow: 0 1px 1px rgb(0 0 0 / .08), 0 4px 10px rgb(0 0 0 / .06), 0 24px 60px rgb(0 0 0 / .14); }
+  :root[data-view="blank"] section { display: none; }
+  section { margin-top: 32px; padding: 44px 48px 48px; color: var(--ink); }
+  h2 { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 16; font-size: 34px; line-height: 1.1; letter-spacing: -.01em;
+    margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1.4px solid var(--ink); }
+  h3 { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 16; font-size: 24px; line-height: 1.15; margin: 34px 0 12px; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; vertical-align: baseline; padding: 5px 14px 5px 0; border-bottom: .75px solid var(--hair); }
+  thead th { font-size: 9px; font-weight: 700; letter-spacing: .18em; font-stretch: 85%; text-transform: uppercase; color: var(--ink3);
+    border-bottom: 1.4px solid var(--ink); padding-bottom: 7px; }
+  tbody th { font-weight: 400; white-space: nowrap; border-bottom: 0; }
+  tbody th .tnum { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 16; font-size: 20px; line-height: 1; margin-right: 8px; }
+  tbody th .ttitle { font-size: 9.5px; font-weight: 700; letter-spacing: .07em; font-stretch: 88%; text-transform: uppercase; }
+  tbody th.k1 .tnum { color: var(--c1d); } tbody th.k2 .tnum { color: var(--c2d); } tbody th.k3 .tnum { color: var(--c3d); }
+  tbody td { color: var(--ink2); }
+  tbody td.what { color: var(--ink); min-width: 13em; }
+  tbody td.ref { white-space: nowrap; }
+  tbody tr.first > * { border-top: .75px solid var(--ink4); }
+  tbody tr:first-child > * { border-top: 0; }
+  tbody tr:last-child > * { border-bottom: 0; }
+
+  /* Printing: each table starts its own page and brings its own margins, because the page has none. */
+  @media print {
+    section { box-shadow: none; border-radius: 0; }
+    section { break-before: page; margin: 0; padding: 0.4in 0.5in 0; }
+    h2 { font-size: 18pt; margin-bottom: 7pt; padding-bottom: 4pt; }
+    h3 { font-size: 13pt; margin: 10pt 0 4pt; }
+    .tablewrap { overflow: visible; }
+    /* The type is small so that each table fits on one page. */
+    table { font-size: 8.5pt; line-height: 1.25; }
+    th, td { padding: 1.5px 8px 1.5px 0; }
+    thead th { font-size: 6.5pt; padding-bottom: 3px; }
+    tbody th .tnum { font-size: 10.5pt; margin-right: 5px; }
+    tbody th .ttitle { font-size: 6.5pt; }
+    tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>Where each event is found</h2>
+    <div class="tablewrap"><table id="eventTable"></table></div>
+  </section>
+
+  <section>
+    <h2 id="mirHead">The miracles</h2>
+    <div class="tablewrap"><table id="mirTable"></table></div>
+    <h3>Matthew’s 5 sermons and John’s 7 “I am” sayings</h3>
+    <div class="tablewrap"><table id="sayTable"></table></div>
+  </section>
+
+  <section>
+    <h2 id="parHead">The parables</h2>
+    <div class="tablewrap"><table id="parTable"></table></div>
+  </section>
+
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>The life of Jesus from his birth to his ascension, on one page. The columns are Revealed to the world, Rejected by his own, and Recognized as the Son of God. Each box shows the events in order with their places, and which Gospels tell them. It also places the miracles, John’s seven signs, the parables, Matthew’s five sermons and John’s seven “I am” sayings. The tables on this page give the passage for each one in each Gospel.</p>
+    <ol>
+      <li><b>Coming</b><span>Birth · Hidden years · Beginning</span></li>
+      <li><b>Galilee</b><span>Good news in Galilee · Opposition · Who he is</span></li>
+      <li><b>The road</b><span>Toward Jerusalem · Conflict · Life from death</span></li>
+      <li><b>The last week</b><span>The king comes · The cross · Alive</span></li>
+    </ol>
+    <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // The Gospels in twelve boxes: the data. assets/twelve.js draws the
+  // sheet. This page opens up boxes 10 and 11 of the whole-Bible grid,
+  // plus the 40 days before the ascension.
+  //
+  // Shelves in every row, top to bottom: title, timeline (with places
+  // under it), the four Gospels, then five lines, one for each kind of
+  // thing: miracles, John's signs, parables, Matthew's sermons, and
+  // John's I am sayings. This page draws the four Gospels and the five
+  // lines itself (see rowExtra below).
+  //
+  // The chapter ranges are a harmony, so some of them are judgment calls.
+  // ---------------------------------------------------------------
+  const { typo } = TwelveBoxes;
+
+  const COLS = [
+    { word: "Revealed", sub: "to the world" },
+    { word: "Rejected", sub: "by his own" },
+    { word: "Recognized", sub: "as the Son of God" }
+  ];
+  const GOSPELS = ["Matthew", "Mark", "Luke", "John"];
+
+  // Every row has the same shape: the same height, shelves and line spacing.
+  // "dates" holds the days under the events. The four Gospel lines are 13.5 apart.
+  const LANE = 13.5;
+  const SHAPE = { rh: 292, y: { high: 102, low: 116, dates: 138, place: 145, story: 161, writ: 219 }, listTop: 11, pitch: 12.5 };
+
+  // ---------------------------------------------------------------
+  // Miracles. This follows a common list of 35. The box for a few of
+  // them is a judgment call, because the Gospels order them differently.
+  // Each line is: box, kind, name, the passage in Matthew, Mark, Luke
+  // and John, and the miracle's number among John's seven signs.
+  // An empty passage means that Gospel does not tell it.
+  // ---------------------------------------------------------------
+  // Each kind has a key, the short words used in the drawing for one and for more than one,
+  // and the words used in the table.
+  const KINDS = [
+    ["healed", "healed", "healed", "healed"],
+    ["demon", "demon", "demons", "demon cast out"],
+    ["nature", "nature", "nature", "over nature"],
+    ["raised", "raised", "raised", "raised from the dead"]
+  ];
+  const MIRACLES = [
+    [3, "nature", "Water to wine", "", "", "", "2:1-11", 1],
+    [4, "healed", "Official's son", "", "", "", "4:46-54", 2],
+    [4, "healed", "Peter's mother-in-law", "8:14-15", "1:29-31", "4:38-39", ""],
+    [4, "healed", "A leper", "8:1-4", "1:40-45", "5:12-16", ""],
+    [4, "healed", "A paralyzed man", "9:1-8", "2:1-12", "5:17-26", ""],
+    [4, "healed", "A withered hand", "12:9-14", "3:1-6", "6:6-11", ""],
+    [4, "healed", "The centurion's servant", "8:5-13", "", "7:1-10", ""],
+    [4, "demon", "A man in the synagogue", "", "1:21-28", "4:31-37", ""],
+    [4, "nature", "A great catch of fish", "", "", "5:1-11", ""],
+    [5, "healed", "A lame man at Bethesda", "", "", "", "5:1-15", 3],
+    [5, "healed", "A woman with bleeding", "9:20-22", "5:25-34", "8:43-48", ""],
+    [5, "healed", "Two blind men", "9:27-31", "", "", ""],
+    [5, "healed", "A deaf man", "", "7:31-37", "", ""],
+    [5, "healed", "A blind man at Bethsaida", "", "8:22-26", "", ""],
+    [5, "demon", "A blind and mute man", "12:22-23", "", "11:14", ""],
+    [5, "demon", "The man among the tombs", "8:28-34", "5:1-20", "8:26-39", ""],
+    [5, "demon", "A mute man", "9:32-34", "", "", ""],
+    [5, "demon", "A Gentile woman's daughter", "15:21-28", "7:24-30", "", ""],
+    [5, "nature", "The storm stilled", "8:23-27", "4:35-41", "8:22-25", ""],
+    [5, "nature", "~5,000 fed", "14:13-21", "6:30-44", "9:10-17", "6:1-14", 4],
+    [5, "nature", "Walking on the water", "14:22-33", "6:45-52", "", "6:16-21", 5],
+    [5, "nature", "4,000 fed", "15:32-39", "8:1-10", "", ""],
+    [5, "raised", "The widow's son at Nain", "", "", "7:11-17", ""],
+    [5, "raised", "Jairus's daughter", "9:18-26", "5:21-43", "8:40-56", ""],
+    [6, "demon", "A boy with a spirit", "17:14-21", "9:14-29", "9:37-43", ""],
+    [6, "nature", "A coin in a fish's mouth", "17:24-27", "", "", ""],
+    [8, "healed", "A man born blind", "", "", "", "9:1-41", 6],
+    [8, "healed", "A woman bent over", "", "", "13:10-17", ""],
+    [8, "healed", "A man with dropsy", "", "", "14:1-6", ""],
+    [9, "healed", "Ten lepers", "", "", "17:11-19", ""],
+    [9, "healed", "Blind Bartimaeus", "20:29-34", "10:46-52", "18:35-43", ""],
+    [9, "raised", "Lazarus", "", "", "", "11:1-44", 7],
+    [10, "nature", "The fig tree withers", "21:18-22", "11:12-14, 20-25", "", ""],
+    [11, "healed", "The servant's ear", "", "", "22:50-51", ""],
+    [12, "nature", "A catch of 153 fish", "", "", "", "21:1-14"]
+  ].map(([box, kind, name, mt, mk, lk, jn, sign]) => ({ box, kind, name, refs: [mt, mk, lk, jn], sign }));
+
+  // ---------------------------------------------------------------
+  // Parables. This follows a common list of about 40. A parable told in
+  // more than one Gospel is placed once. The talents and the ten minas are
+  // counted as two, because they are told in different boxes. The lost
+  // sheep is placed with Luke 15, though Matthew 18 has it too.
+  // Each line is: box, name, the passage in Matthew, Mark and Luke, and
+  // the short name the drawing uses. A parable with no short name is
+  // counted as "more" in the drawing. John has none of these.
+  // ---------------------------------------------------------------
+  const PARABLES = [
+    [4, "A lamp on a stand", "5:14-16", "4:21-22", "8:16-17", "lamp"],
+    [4, "Wise and foolish builders", "7:24-27", "", "6:47-49", "builders"],
+    [4, "New cloth on an old coat", "9:16", "2:21", "5:36", "new cloth"],
+    [4, "New wine in old wineskins", "9:17", "2:22", "5:37-39", "wineskins"],
+    [5, "Two debtors", "", "", "7:41-43"],
+    [5, "The sower", "13:3-9", "4:3-9", "8:5-8", "sower"],
+    [5, "The weeds", "13:24-30", "", "", "weeds"],
+    [5, "The growing seed", "", "4:26-29", ""],
+    [5, "The mustard seed", "13:31-32", "4:30-32", "13:18-19", "mustard seed"],
+    [5, "The leaven", "13:33", "", "13:20-21"],
+    [5, "The hidden treasure", "13:44", "", ""],
+    [5, "The pearl", "13:45-46", "", ""],
+    [5, "The net", "13:47-50", "", ""],
+    [5, "The owner of a house", "13:52", "", ""],
+    [6, "The unforgiving servant", "18:23-35", "", "", "unforgiving servant"],
+    [7, "The good Samaritan", "", "", "10:25-37", "good Samaritan"],
+    [7, "A friend at midnight", "", "", "11:5-8", "friend at midnight"],
+    [8, "The rich fool", "", "", "12:16-21"],
+    [8, "Watchful servants", "", "", "12:35-40"],
+    [8, "The faithful servant", "24:45-51", "", "12:42-48"],
+    [8, "The barren fig tree", "", "", "13:6-9"],
+    [8, "The lowest seat", "", "", "14:7-11"],
+    [8, "The great banquet", "", "", "14:16-24"],
+    [8, "Counting the cost", "", "", "14:28-33"],
+    [8, "The lost sheep", "18:12-14", "", "15:3-7", "lost sheep"],
+    [8, "The lost coin", "", "", "15:8-10", "lost coin"],
+    [8, "The lost son", "", "", "15:11-32", "lost son"],
+    [8, "The shrewd manager", "", "", "16:1-13"],
+    [8, "The rich man and Lazarus", "", "", "16:19-31"],
+    [8, "Master and servant", "", "", "17:7-10"],
+    [9, "The persistent widow", "", "", "18:1-8", "persistent widow"],
+    [9, "The Pharisee and the tax collector", "", "", "18:9-14"],
+    [9, "Workers in the vineyard", "20:1-16", "", ""],
+    [9, "The ten minas", "", "", "19:11-27", "ten minas"],
+    [10, "The two sons", "21:28-32", "", ""],
+    [10, "The wicked tenants", "21:33-46", "12:1-12", "20:9-19", "tenants"],
+    [10, "The wedding banquet", "22:1-14", "", ""],
+    [10, "The fig tree", "24:32-35", "13:28-31", "21:29-33"],
+    [10, "The ten virgins", "25:1-13", "", "", "ten virgins"],
+    [10, "The talents", "25:14-30", "", "", "talents"],
+    [10, "The sheep and the goats", "25:31-46", "", ""]
+  ].map(([box, name, mt, mk, lk, short]) => ({ box, name, refs: [mt, mk, lk], short }));
+
+  // The margin labels for the four Gospel lines and the five lines of the last shelf.
+  const LISTS = [MIRACLES.length + " miracles", "John's 7 signs", PARABLES.length + " parables", "Matthew's 5 sermons", "John's 7 \"I am\""];
+  const SHELF = [
+    ...GOSPELS.map((gname, lane) => ({ text: gname, dy: SHAPE.y.story + 3 + lane * LANE + 9 })),
+    ...LISTS.map((text, line) => ({ text, line }))
+  ];
+
+  // In "marks" and "people", "ref" is the passage in Matthew, Mark, Luke and John, in that order.
+  // An empty passage means that Gospel does not tell it. "full" is the longer name used in the table.
+  // A person's "date" is the day under it, and "dates" holds days and lengths with no event of their own.
+  // A note under a mark on the boundary starts inside the box on the right, like the mark's name.
+  const rows = [
+    {
+      ...SHAPE, shelf: SHELF,
+      name: "Coming",
+      range: ["~30 years"],
+      titles: ["Birth", "Hidden years", "Beginning"],
+      dwell: ["\"Glory to God in the highest\"", "\"Go and search diligently for the child\"", "\"This is my beloved Son\""],
+      marks: [
+        { x: 110, name: "Born", ref: ["1:18-25", "", "2:1-7", ""] },
+        { x: 630, name: "Baptized", ref: ["3:13-17", "1:9-11", "3:21-22", "1:29-34"] }
+      ],
+      gap: "John the Baptist is put in prison",
+      people: [
+        { x: 180, name: "shepherds", ref: ["", "", "2:8-20", ""] },
+        { x: 270, name: "Simeon, Anna", full: "Simeon and Anna", ref: ["", "", "2:22-38", ""] },
+        { x: 405, name: "magi", full: "The magi", ref: ["2:1-12", "", "", ""] },
+        { x: 452, name: "Herod", full: "Herod kills the children", ref: ["2:16-18", "", "", ""] },
+        { x: 498, name: "Egypt", full: "To Egypt and back", ref: ["2:13-15, 19-23", "", "", ""] },
+        // Two events happen away from the place on the line under them, so a small word above the
+        // name says where ("role"): the temple at 12 is in Jerusalem (Luke 2:41-42), and the first
+        // disciples follow him at the Jordan, where John is baptizing (John 1:28, 35-42).
+        { x: 574, name: "age 12", role: "Jerusalem", full: "In the temple at age 12", ref: ["", "", "2:41-52", ""] },
+        { x: 692, name: "40 days", full: "Tempted for 40 days", ref: ["4:1-11", "1:12-13", "4:1-13", ""] },
+        { x: 754, name: "disciples", role: "Jordan", full: "First disciples", ref: ["", "", "", "1:35-51"] },
+        { x: 808, name: "Cana", full: "Wedding at Cana", ref: ["", "", "", "2:1-11"] },
+        { x: 858, name: "Samaria", full: "Woman at the well in Samaria", ref: ["", "", "", "4:1-42"] }
+      ],
+      dates: [{ x: 634, text: "age ~30", anchor: "start" }],
+      places: [
+        { x0: 110, x1: 240, label: "Bethlehem" },
+        { x0: 240, x1: 370, label: "Jerusalem" },
+        { x0: 370, x1: 472, label: "Bethlehem" },
+        { x0: 472, x1: 530, label: "Egypt" },
+        { x0: 530, x1: 630, label: "Nazareth" },
+        { x0: 630, x1: 672, label: "Jordan" },
+        { x0: 672, x1: 736, label: "wilderness" },
+        { x0: 736, x1: 830, label: "Galilee, Jerusalem" },
+        { x0: 830, x1: 890, label: "Samaria" }
+      ],
+      badges: [
+        null,
+        [{ t: "12 years old", kind: "twelve", tip: "At twelve he stays behind in the temple (Luke 2:41-52)." }],
+        [{ t: "3 temptations", kind: "trio", tip: "Bread, the temple, the kingdoms (Matthew 4:1-11)." }]
+      ],
+      chapters: {
+        Matthew: ["1", "2", "3 - 4:11"],
+        Mark: ["", "", "1:1-13"],
+        Luke: ["1 - 2:38", "2:39-52", "3 - 4:13"],
+        John: ["1:1-18", "", "1:19 - 4:42"]
+      },
+      sayings: {
+        sermon: [[], [], []],
+        sign: [[], [], [{ n: 1, text: "water to wine", tip: "John 2:1-11, at Cana." }]],
+        iam: [[], [], []]
+      }
+    },
+    {
+      ...SHAPE, shelf: SHELF,
+      name: "Galilee",
+      range: ["~2 years"],
+      titles: ["Good news in Galilee", "Opposition", "Who he is"],
+      dwell: ["\"The kingdom of heaven is at hand\"", "\"This is a hard saying\"", "\"You are the Christ\""],
+      marks: [
+        { x: 110, name: "Preaches", full: "Preaches in Galilee", ref: ["4:12-17", "1:14-15", "4:14-15", ""] },
+        { x: 630, name: "Confession", full: "Peter's confession", ref: ["16:13-20", "8:27-30", "9:18-21", ""] }
+      ],
+      gap: "He leaves Galilee",
+      people: [
+        { x: 178, name: "4 fishermen", full: "Calls 4 fishermen", ref: ["4:18-22", "1:16-20", "5:1-11", ""] },
+        { x: 250, name: "heals many", ref: ["8:16-17", "1:32-34", "4:40-41", ""] },
+        { x: 320, name: "the twelve", full: "Chooses the twelve", ref: ["10:1-4", "3:13-19", "6:12-16", ""] },
+        { x: 410, name: "Sabbath", full: "Sabbath disputes", ref: ["12:1-14", "2:23 - 3:6", "6:1-11", "5:1-18"] },
+        { x: 462, name: "accused", full: "Accused of using Beelzebul", ref: ["12:22-32", "3:20-30", "11:14-23", ""] },
+        { x: 514, name: "parables", full: "Teaches in parables", ref: ["13:1-52", "4:1-34", "8:4-18", ""] },
+        { x: 572, name: "~5,000 fed", ref: ["14:13-21", "6:30-44", "9:10-17", "6:1-14"] },
+        { x: 706, name: "1st prediction", full: "1st prediction of his death", ref: ["16:21-23", "8:31-33", "9:22", ""] },
+        { x: 800, name: "transfigured", ref: ["17:1-8", "9:2-8", "9:28-36", ""] }
+      ],
+      dates: [],
+      places: [
+        // Capernaum runs past "heals many", which is at Peter's house there (Mark 1:29-34).
+        { x0: 110, x1: 285, label: "Capernaum" },
+        { x0: 285, x1: 630, label: "Galilee" },
+        { x0: 630, x1: 760, label: "Caesarea Philippi" },
+        { x0: 760, x1: 890, label: "a high mountain" }
+      ],
+      badges: [
+        [{ t: "12 disciples", kind: "twelve", tip: "Peter, Andrew, James, John, Philip, Bartholomew, Thomas, Matthew, James son of Alphaeus, Thaddaeus, Simon the Zealot, Judas Iscariot." }],
+        null,
+        [{ t: "3 on the mountain", kind: "trio", tip: "Peter, James and John see him transfigured." }]
+      ],
+      chapters: {
+        Matthew: ["4:12 - 9", "10 - 16:12", "16:13 - 18"],
+        Mark: ["1:14 - 3:19", "3:20 - 8:26", "8:27 - 9"],
+        Luke: ["4:14 - 6", "7 - 9:17", "9:18-50"],
+        John: ["4:43-54", "5-6", ""]
+      },
+      sayings: {
+        sermon: [
+          [{ n: 1, text: "on the mount", tip: "Matthew 5 to 7." }],
+          [{ n: 2, text: "mission", tip: "Matthew 10. He sends out the twelve." }, { n: 3, text: "parables", tip: "Matthew 13." }],
+          [{ n: 4, text: "life together", tip: "Matthew 18." }]
+        ],
+        sign: [
+          [{ n: 2, text: "official's son", tip: "John 4:46-54." }],
+          [
+            { n: 3, text: "lame man", tip: "John 5:1-15, in Jerusalem." },
+            { n: 4, text: "~5,000 fed", tip: "John 6:1-14. Also Matthew 14, Mark 6 and Luke 9.", in: ["Matthew", "Mark", "Luke", "John"] },
+            { n: 5, text: "on the water", tip: "John 6:16-21. Also Matthew 14 and Mark 6.", in: ["Matthew", "Mark", "John"] }
+          ],
+          []
+        ],
+        iam: [[], [{ n: 1, text: "the bread of life", tip: "John 6:35." }], []]
+      }
+    },
+    {
+      ...SHAPE, shelf: SHELF,
+      name: "The road",
+      range: ["~6 months"],
+      titles: ["Toward Jerusalem", "Conflict", "Life from death"],
+      dwell: ["\"Follow me\"", "\"He has a demon\"", "\"I am the resurrection\""],
+      marks: [
+        { x: 110, name: "Sets his face", full: "Sets his face to Jerusalem", ref: ["19:1", "10:1", "9:51", ""] },
+        { x: 630, name: "Lazarus", full: "Lazarus raised", ref: ["", "", "", "11:1-44"] }
+      ],
+      gap: "Six days before the Passover",
+      people: [
+        { x: 160, name: "sends 72", full: "Sends the 72", ref: ["", "", "10:1-20", ""] },
+        { x: 246, name: "good Samaritan", ref: ["", "", "10:25-37", ""] },
+        { x: 330, name: "Martha", full: "Martha and Mary", ref: ["", "", "10:38-42", ""] },
+        { x: 410, name: "woes", full: "Woes to the Pharisees", ref: ["", "", "11:37-54", ""] },
+        { x: 476, name: "nearly stoned", ref: ["", "", "", "10:31-39"] },
+        { x: 552, name: "lost son", full: "The lost son", ref: ["", "", "15:11-32", ""] },
+        { x: 700, name: "plot to kill", full: "The plot to kill him", ref: ["", "", "", "11:45-57"] },
+        { x: 776, name: "3rd prediction", full: "3rd prediction of his death", ref: ["20:17-19", "10:32-34", "18:31-34", ""] },
+        { x: 852, name: "Zacchaeus", ref: ["", "", "19:1-10", ""] }
+      ],
+      dates: [],
+      places: [
+        { x0: 110, x1: 210, label: "Samaria" },
+        // Jerusalem runs past "nearly stoned", which is in the temple at the Feast of Dedication;
+        // then Jesus goes beyond the Jordan (John 10:22-40).
+        { x0: 210, x1: 510, label: "Judea, Jerusalem" },
+        { x0: 510, x1: 630, label: "beyond the Jordan" },
+        { x0: 630, x1: 735, label: "Bethany" },
+        { x0: 735, x1: 890, label: "Jericho" }
+      ],
+      badges: [
+        null,
+        null,
+        [{ t: "3 predictions", kind: "trio", tip: "He foretells his death three times. The third is on the road up to Jerusalem (Mark 10:32-34)." }]
+      ],
+      chapters: {
+        Matthew: ["19:1-2", "", "19:3 - 20"],
+        Mark: ["10:1", "", "10:2-52"],
+        Luke: ["9:51 - 11:13", "11:14 - 17:10", "17:11 - 19:27"],
+        John: ["7-8", "9-10", "11 - 12:11"]
+      },
+      sayings: {
+        sermon: [[], [], []],
+        sign: [[], [{ n: 6, text: "man born blind", tip: "John 9." }], [{ n: 7, text: "Lazarus raised", tip: "John 11." }]],
+        iam: [
+          [{ n: 2, text: "the light of the world", tip: "John 8:12." }],
+          [{ n: 3, text: "the door", tip: "John 10:7." }, { n: 4, text: "the good shepherd", tip: "John 10:11." }],
+          [{ n: 5, text: "the resurrection and the life", tip: "John 11:25." }]
+        ]
+      }
+    },
+    {
+      ...SHAPE, shelf: SHELF,
+      name: "The last week",
+      range: ["8 days,", "then 40 days"],
+      // The line ends with the ascension, an event on this page, so it is set like the other big names.
+      // The marks' names stay 32 above the line, as in the other rows.
+      arrow: true,
+      endName: "Ascended",
+      endAsName: true,
+      nameRise: 32,
+      endRef: ["", "16:19", "24:50-53", ""],
+      titles: ["The King comes", "The cross", "Alive"],
+      dwell: ["\"Hosanna\"", "\"Crucify him\"", "\"My Lord and my God\""],
+      marks: [
+        { x: 110, name: "Palm Sunday", ref: ["21:1-11", "11:1-11", "19:28-44", "12:12-19"] },
+        { x: 630, name: "Risen", ref: ["28:1-10", "16:1-8", "24:1-12", "20:1-18"] }
+      ],
+      people: [
+        { x: 212, name: "temple cleared", date: "Mon", ref: ["21:12-17", "11:15-19", "19:45-48", ""] },
+        { x: 300, name: "teaches", full: "Teaches in the temple", date: "Tue", ref: ["21:23 - 25:46", "11:27 - 13:37", "20:1 - 21:38", ""] },
+        { x: 420, name: "Last Supper", date: "Thu", ref: ["26:17-30", "14:12-26", "22:7-38", "13:1 - 17:26"] },
+        { x: 496, name: "Gethsemane", ref: ["26:36-56", "14:32-52", "22:39-53", "18:1-11"] },
+        { x: 556, name: "cross", full: "The cross", date: "Fri", ref: ["27:32-56", "15:21-41", "23:26-49", "19:16-37"] },
+        { x: 598, name: "tomb", full: "Laid in the tomb", date: "Sat", ref: ["27:57-66", "15:42-47", "23:50-56", "19:38-42"] },
+        { x: 698, name: "Emmaus", full: "On the road to Emmaus", ref: ["", "", "24:13-35", ""] },
+        { x: 756, name: "Thomas", ref: ["", "", "", "20:24-29"] },
+        { x: 824, name: "sends them", full: "Sends them out", ref: ["28:16-20", "", "24:44-49", "20:21-23"] }
+      ],
+      dates: [
+        { x: 113, text: "Sun", anchor: "start" },
+        { x: 634, text: "Sun", anchor: "start" },
+        { x: 886, text: "40 days", anchor: "end" }
+      ],
+      places: [
+        { x0: 110, x1: 370, label: "Jerusalem" },
+        { x0: 370, x1: 454, label: "upper room" },
+        { x0: 454, x1: 536, label: "Gethsemane" },
+        { x0: 536, x1: 630, label: "Golgotha" },
+        { x0: 630, x1: 790, label: "Jerusalem" },
+        { x0: 790, x1: 848, label: "Galilee" },
+        { x0: 848, x1: 890, label: "Olivet" }
+      ],
+      badges: [
+        null,
+        [{ t: "3 prayers, 3 denials", kind: "trio", tip: "He prays three times in Gethsemane and Peter denies him three times. There are also three crosses and three hours of darkness." }],
+        [{ t: "the 3rd day", kind: "trio", tip: "He rises on the third day, as he said." }]
+      ],
+      chapters: {
+        Matthew: ["21-25", "26-27", "28"],
+        Mark: ["11-13", "14-15", "16"],
+        Luke: ["19:28 - 21", "22-23", "24"],
+        John: ["12:12-50", "13-19", "20-21"]
+      },
+      sayings: {
+        sermon: [[{ n: 5, text: "the end of the age", tip: "Matthew 24 to 25, on the Mount of Olives." }], [], []],
+        sign: [[], [], []],
+        iam: [[], [{ n: 6, text: "the way, truth, life", full: "the way, and the truth, and the life", tip: "John 14:6." }, { n: 7, text: "the true vine", tip: "John 15:1." }], []]
+      }
+    }
+  ];
+
+  // 1 becomes 1st, 2 becomes 2nd, and so on. This is only used for 1 to 7.
+  const ordinal = n => n + (["th", "st", "nd", "rd"][n] || "th");
+
+  // ---------------------------------------------------------------
+  // What only this page draws in each row: the four Gospels, one line each, with the chapters in
+  // each box, and the last shelf of five lines, each holding one kind of thing in every box.
+  // ---------------------------------------------------------------
+  function gospelShelves({ r, i, top, base, add, el, T, titled, measure, tileL, tileR, listY, level }) {
+    const laneY = n => top + r.y.story + 3 + n * LANE;
+
+    // ---- The four Gospels, one line each, with the chapters in each box (the books, level 3) ----
+    level(3);
+    GOSPELS.forEach((gname, lane) => r.chapters[gname].forEach((ch, k) => {
+      if (!ch) return;
+      const x0 = tileL(k) + 4, x1 = tileR(k) - 4, by = laneY(lane);
+      const g = titled(add(base, "g", { class: "book bar" }), gname + " " + ch.replace(/ - /g, " to "));
+      g.appendChild(el("rect", { x: x0, y: by, width: x1 - x0, height: 12, rx: 2 }));
+      g.appendChild(el("text", { x: (x0 + x1) / 2, y: by + 9.2 }, ch));
+    }));
+
+    // ---- The last shelf: five lines, and each line holds one kind of thing in every box ----
+    // Line 1 is miracles: how many of each kind, in words, with the count for the box at the right.
+    // Line 2 is John's seven signs. They are seven of the miracles counted on line 1.
+    // Line 3 is parables: the best known ones by name, with the count for the box at the right.
+    // Line 4 is Matthew's five sermons. Line 5 is John's seven I am sayings.
+    // The tables under the drawing give the passage for every one of these. They are details (level 4).
+    level(4);
+    [0, 1, 2].forEach(k => {
+      const box = i * 3 + k + 1, L = tileL(k), R = tileR(k);
+      // A line of words with the count for the box at its right end.
+      const counted = (line, words, total, tipText) => {
+        const y = listY(line);
+        titled(T(base, "sname", L + 10, y, words), tipText);
+        T(base, "stotal", R - 8, y, String(total));
+      };
+      const done = MIRACLES.filter(m => m.box === box);
+      if (done.length) {
+        const words = KINDS.map(([kind, one, many]) => {
+          const count = done.filter(m => m.kind === kind).length;
+          return count ? count + " " + (count === 1 ? one : many) : "";
+        }).filter(Boolean).join(", ");
+        counted(0, words, done.length, done.map(m => m.name).join(", ") + ".");
+      }
+      const told = PARABLES.filter(p => p.box === box);
+      if (told.length) {
+        const named = told.filter(p => p.short).map(p => p.short);
+        const more = told.length - named.length;
+        counted(2, named.join(", ") + (more ? ", " + more + " more" : ""), told.length, told.map(p => p.name).join(", ") + ".");
+      }
+      // Each sign, sermon and saying starts with its place in the order, in bold: 1st, 2nd, 3rd.
+      [["sign", 1], ["sermon", 3], ["iam", 4]].forEach(([kind, line]) => {
+        let sx = L + 10;
+        const y = listY(line);
+        r.sayings[kind][k].forEach(item => {
+          const t = titled(T(base, "sname", sx, y, ""), item.text + ". " + item.tip);
+          t.appendChild(el("tspan", { class: "ord" }, ordinal(item.n)));
+          t.appendChild(el("tspan", { dx: 4 }, item.text));
+          sx += measure("ordm", ordinal(item.n)) + 4 + measure("sname", item.text) + 12;
+        });
+      });
+    });
+  }
+
+  TwelveBoxes.draw({
+    path: "gospels",
+    name: "The Gospels in twelve boxes",
+    title: ["The Gospels ", "in twelve boxes"],
+    meta: ["BIRTH TO ASCENSION", "4 GOSPELS IN 12 BOXES"],
+    // Printed under the grid on a poster only.
+    verse: { text: "These are written so that you may believe that Jesus is the Christ, the Son of God, and that by believing you may have life in his name.", ref: "John 20:31" },
+    label: "The life of Jesus drawn as a grid of twelve boxes",
+    cols: COLS,
+    rows,
+    storyLabel: false,
+    rowExtra: gospelShelves
+  });
+
+  // ---------------------------------------------------------------
+  // The tables under the drawing say where each thing is found in each Gospel.
+  // "heads" names the columns after the box. "list" has one entry for each row, with its box
+  // and its cells. The box is named on the first row of each box, with its number in the
+  // column's color.
+  // ---------------------------------------------------------------
+  function buildTable(id, heads, list) {
+    const table = document.getElementById(id);
+    const cell = (tag, text, cls) => {
+      const c = document.createElement(tag);
+      c.textContent = typo(text);
+      if (cls) c.className = cls;
+      return c;
+    };
+    const head = table.createTHead().insertRow();
+    ["Box", ...heads].forEach(text => head.appendChild(cell("th", text)));
+    const body = table.createTBody();
+    let last = 0;
+    list.forEach(({ box, cells }) => {
+      const tr = body.insertRow();
+      const first = box !== last;
+      const th = document.createElement("th");
+      if (first) {
+        tr.className = "first";
+        th.className = "k" + ((box - 1) % 3 + 1);
+        th.append(cell("span", String(box), "tnum"), cell("span", rows[Math.floor((box - 1) / 3)].titles[(box - 1) % 3], "ttitle"));
+      }
+      tr.appendChild(th);
+      cells.forEach((text, j) => tr.appendChild(cell("td", text, j === 0 ? "what" : "ref")));
+      last = box;
+    });
+  }
+
+  // The events on the timeline, in the order they are drawn.
+  const capital = text => text[0].toUpperCase() + text.slice(1);
+  const eventList = [];
+  rows.forEach((r, i) => {
+    const drawn = [...r.marks, ...r.people].sort((a, b) => a.x - b.x);
+    if (r.endName) drawn.push({ x: 889, name: r.endName, ref: r.endRef });
+    drawn.forEach(ev => eventList.push({ box: i * 3 + Math.floor((ev.x - 110) / 260) + 1, cells: [ev.full || capital(ev.name), ...ev.ref] }));
+  });
+  buildTable("eventTable", ["Event", ...GOSPELS], eventList);
+
+  // The miracles. A miracle that is one of John's seven signs says which sign it is.
+  const kindWords = Object.fromEntries(KINDS.map(([kind, , , words]) => [kind, words]));
+  document.getElementById("mirHead").textContent = "The " + MIRACLES.length + " miracles";
+  buildTable("mirTable", ["Miracle", "Kind", ...GOSPELS], MIRACLES.map(m => ({
+    box: m.box,
+    cells: [m.name + (m.sign ? " (John's " + ordinal(m.sign) + " sign)" : ""), kindWords[m.kind], ...m.refs]
+  })));
+
+  // The sermons are in Matthew and the I am sayings are in John.
+  const SERMON_REFS = ["Matthew 5-7", "Matthew 10", "Matthew 13", "Matthew 18", "Matthew 24-25"];
+  const IAM_REFS = ["John 6:35", "John 8:12", "John 10:7", "John 10:11", "John 11:25", "John 14:6", "John 15:1"];
+  const sayList = [];
+  rows.forEach((r, i) => [0, 1, 2].forEach(k => {
+    r.sayings.sermon[k].forEach(item => sayList.push({ box: i * 3 + k + 1, cells: [ordinal(item.n) + " sermon", capital(item.text), SERMON_REFS[item.n - 1]] }));
+    // The table gives each saying in full ("full"), where the drawing has room only for a short label.
+    r.sayings.iam[k].forEach(item => sayList.push({ box: i * 3 + k + 1, cells: [ordinal(item.n) + " \"I am\"", "I am " + (item.full || item.text), IAM_REFS[item.n - 1]] }));
+  }));
+  buildTable("sayTable", ["Which", "Name", "Where"], sayList);
+
+  // The parables. John has none of them.
+  document.getElementById("parHead").textContent = "The " + PARABLES.length + " parables";
+  buildTable("parTable", ["Parable", "Matthew", "Mark", "Luke"], PARABLES.map(p => ({ box: p.box, cells: [p.name, ...p.refs] })));
+</script>
+</body>
+</html>

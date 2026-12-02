@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High Priest’s Breastpiece (Breastplate) Stones Chart · Twelve Boxes</title>
+<meta name="description" content="The twelve stones of the high priest's breastpiece, often called the breastplate, in their four rows of three, on one printable page: where else each stone appears in the Bible, with a verse for each.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="The breastpiece in twelve boxes">
+<meta property="og:description" content="The twelve stones of the high priest's breastpiece, often called the breastplate, in their four rows of three, on one printable page: where else each stone appears in the Bible, with a verse for each.">
+<meta property="og:url" content="https://twelveboxes.com/breastpiece/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/breastpiece.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/breastpiece/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "The breastpiece in twelve boxes", "description": "The twelve stones of the high priest's breastpiece, often called the breastplate, in their four rows of three, on one printable page: where else each stone appears in the Bible, with a verse for each.", "url": "https://twelveboxes.com/breastpiece/", "image": "https://twelveboxes.com/assets/share/breastpiece.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>The twelve stones of the high priest’s breastpiece in Exodus 28:17-20, in their four rows of three. The ESV calls it the breastpiece, and many other translations call it the breastplate. Each stone is engraved with the name of one of the sons of Israel (Exodus 28:21). Each box shows where else the stone appears in the Bible, with a verse.</p>
+    <ol>
+      <li><b>First row</b><span>Sardius · Topaz · Carbuncle</span></li>
+      <li><b>Second row</b><span>Emerald · Sapphire · Diamond</span></li>
+      <li><b>Third row</b><span>Jacinth · Agate · Amethyst</span></li>
+      <li><b>Fourth row</b><span>Beryl · Onyx · Jasper</span></li>
+    </ol>
+    <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // The breastpiece in twelve boxes: the data. assets/twelve.js draws it as a
+  // roster, one stone to a box.
+  //
+  // The grid is the Bible's own. The high priest's breastpiece holds four rows
+  // of three stones (Exodus 28:17-20), and the sheet keeps each stone in its row
+  // and its place in the row. "Breastpiece" is the ESV's word.
+  //
+  // Each stone is engraved with the name of one of the sons of Israel (Exodus
+  // 28:21), but the Bible does not say which name is on which stone, so the
+  // sheet does not guess. The names of some stones are uncertain in Hebrew, and
+  // the sheet uses the ESV's names.
+  //
+  // Each box says whether the stone is in two other lists of jewels: the jewels
+  // that covered the king of Tyre "in Eden" (Ezekiel 28:13), and the foundations
+  // of the new Jerusalem (Revelation 21:19-20). Its verse is another place the
+  // Bible names that stone, where there is one.
+  // ---------------------------------------------------------------
+  const COLS = [
+    { word: "First", sub: "stone in the row" },
+    { word: "Second", sub: "stone in the row" },
+    { word: "Third", sub: "stone in the row" }
+  ];
+
+  // Every box gives these facts, in this order, and a verse at the foot.
+  //   Eden  whether Ezekiel 28:13 names it among the jewels "in Eden"
+  //   City  which foundation of the new Jerusalem it adorns (Revelation 21:19-20)
+  const FIELDS = ["Eden", "City"];
+  const EDEN = { text: "in the list", ref: "Ezekiel 28:13" };
+  const NOT_EDEN = { text: "not in the list", none: true, ref: "Ezekiel 28:13" };
+  const NOT_CITY = { text: "not in the list", none: true, ref: "Revelation 21:19-20" };
+  const city = (n, v) => ({ text: n + " foundation", ref: "Revelation 21:" + v });
+
+  const rows = [
+    {
+      name: "First|row",
+      range: ["Exodus 28:17"],
+      boxes: [
+        { name: "Sardius", sub: "stone 1 of 12", subTip: "Revelation 21:20 calls it carnelian. Its Greek word there, sardion, is the one the Greek Old Testament uses in Exodus 28:17.",
+          facts: [EDEN, { text: "6th foundation, as carnelian", ref: "Revelation 21:20" }],
+          key: { lines: ["He who sat there had the appearance", "of jasper and carnelian."], ref: "Revelation 4:3", tip: "John's vision of God on his throne (Revelation 4:3)." } },
+        { name: "Topaz", sub: "stone 2 of 12",
+          facts: [EDEN, city("9th", "20")],
+          key: { lines: ["The topaz of Ethiopia cannot equal it,", "nor can it be valued in pure gold."], ref: "Job 28:19", tip: "Said of wisdom (Job 28:12-19)." } },
+        { name: "Carbuncle", sub: "stone 3 of 12",
+          facts: [EDEN, NOT_CITY],
+          key: { lines: ["Your gates of carbuncles, and all", "your wall of precious stones."], ref: "Isaiah 54:12", tip: "God's promise to rebuild his people like a city of jewels (Isaiah 54:11-12)." } }
+      ]
+    },
+    {
+      name: "Second|row",
+      range: ["Exodus 28:18"],
+      // Exodus 28:21: each stone bears a name, but the Bible does not say which.
+      gap: "Each stone is engraved with the name of one of the sons of Israel (Exodus 28:21). The Bible does not say which name is on which stone.",
+      boxes: [
+        { name: "Emerald", sub: "stone 4 of 12",
+          facts: [EDEN, city("4th", "19")],
+          key: { lines: ["Around the throne was a rainbow that", "had the appearance of an emerald."], ref: "Revelation 4:3" } },
+        { name: "Sapphire", sub: "stone 5 of 12",
+          facts: [EDEN, city("2nd", "19")],
+          key: { lines: ["There was under his feet as it were", "a pavement of sapphire stone."], ref: "Exodus 24:10", tip: "Moses and the elders see the God of Israel on Mount Sinai (Exodus 24:9-10)." } },
+        { name: "Diamond", sub: "stone 6 of 12",
+          facts: [EDEN, NOT_CITY],
+          key: { lines: ["With a point of diamond it is engraved", "on the tablet of their heart."], ref: "Jeremiah 17:1", tip: "Said of the sin of Judah (Jeremiah 17:1)." } }
+      ]
+    },
+    {
+      name: "Third|row",
+      range: ["Exodus 28:19"],
+      boxes: [
+        { name: "Jacinth", sub: "stone 7 of 12",
+          facts: [NOT_EDEN, city("11th", "20")],
+          key: { lines: ["There shall be twelve stones with", "their names, ... for the twelve tribes."], ref: "Exodus 28:21" } },
+        { name: "Agate", sub: "stone 8 of 12",
+          facts: [NOT_EDEN, city("3rd", "19")],
+          key: { lines: ["I will make your pinnacles of agate."], ref: "Isaiah 54:12" } },
+        { name: "Amethyst", sub: "stone 9 of 12",
+          facts: [NOT_EDEN, city("12th", "20")],
+          key: { lines: ["Aaron shall bear the names of the sons", "of Israel ... on his heart."], ref: "Exodus 28:29", tip: "So Aaron shall bear the names of the sons of Israel in the breastpiece of judgment on his heart, when he goes into the Holy Place, to bring them to regular remembrance before the LORD (Exodus 28:29)." } }
+      ]
+    },
+    {
+      name: "Fourth|row",
+      range: ["Exodus 28:20"],
+      boxes: [
+        { name: "Beryl", sub: "stone 10 of 12",
+          facts: [EDEN, city("8th", "20")],
+          key: { lines: ["His body was like beryl, his face like", "the appearance of lightning."], ref: "Daniel 10:6", tip: "The man Daniel sees by the river Tigris (Daniel 10:4-6)." } },
+        { name: "Onyx", sub: "stone 11 of 12",
+          facts: [EDEN, city("5th", "20")],
+          key: { lines: ["Two onyx stones ... engrave on them", "the names of the sons of Israel."], ref: "Exodus 28:9", tip: "The two onyx stones on the high priest's shoulders carry the twelve names, six on each, in the order of their birth (Exodus 28:9-10)." } },
+        { name: "Jasper", sub: "stone 12 of 12",
+          facts: [EDEN, city("1st", "19")],
+          key: { lines: ["Its radiance like a most rare jewel,", "like a jasper, clear as crystal."], ref: "Revelation 21:11", tip: "The new Jerusalem, having the glory of God (Revelation 21:10-11)." } }
+      ]
+    }
+  ];
+
+  TwelveBoxes.draw({
+    path: "breastpiece",
+    layout: "roster",
+    name: "The breastpiece in twelve boxes",
+    title: ["The breastpiece ", "in twelve boxes"],
+    meta: ["THE HIGH PRIEST'S BREASTPIECE, EXODUS 28", "12 STONES IN 12 BOXES"],
+    label: "The twelve stones of the high priest's breastpiece, in their four rows of three, drawn as a grid of twelve boxes",
+    cols: COLS,
+    fields: FIELDS,
+    keyLabel: "Verse",
+    // The four levels: the stones, then their order, then the two lists, then the verse.
+    levels: ["Stones", "Order", "Facts", "All"],
+    pitch: 24,
+    // As tall as the timeline sheets, so every sheet has the same shape (twelve.js, renderRoster).
+    height: 1340,
+    rows
+  });
+</script>
+</body>
+</html>
