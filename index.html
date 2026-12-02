@@ -1,410 +1,1059 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twelve Boxes · Printable Bible Charts, Timelines and Posters</title>
-<meta name="description" content="A free printable Bible timeline: the whole story of Scripture on one page, in twelve boxes, with every book in its place. More sheets are coming soon.">
-<!-- What shows when a link to this page is shared. While the Bible is the only sheet that is live,
-     the picture is the Bible sheet's (assets/share/bible.png). -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Twelve Boxes">
-<meta property="og:title" content="The story of Scripture, in twelve boxes">
-<meta property="og:description" content="The whole Bible on one printable page, in twelve boxes, from creation to new creation. More sheets are coming soon.">
-<meta property="og:url" content="https://twelveboxes.com/">
-<meta property="og:image" content="https://twelveboxes.com/assets/share/bible.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Bible in twelve boxes: the top of the sheet, with its title, its three columns and its first row of boxes">
-<meta name="twitter:card" content="summary_large_image">
-<!-- For search engines: the page's one address, and what the site is. -->
-<link rel="canonical" href="https://twelveboxes.com/">
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/", "description": "Free printable Bible charts and timelines, each on one page in twelve boxes.", "inLanguage": "en"}
-</script>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/site.js"></script>
-<style>
-  /* ---------------------------------------------------------------
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Twelve Boxes · Printable Bible Charts, Timelines and Posters</title>
+    <meta
+      name="description"
+      content="A free printable Bible timeline: the whole story of Scripture on one page, in twelve boxes, with every book in its place. More sheets are coming soon."
+    />
+    <!-- What shows when a link to this page is shared. While the Bible is the only sheet that is live,
+     the picture is the Bible sheet's (assets/share/bible.png) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Twelve Boxes" />
+    <meta
+      property="og:title"
+      content="The story of Scripture, in twelve boxes"
+    />
+    <meta
+      property="og:description"
+      content="The whole Bible on one printable page, in twelve boxes, from creation to new creation. More sheets are coming soon."
+    />
+    <meta property="og:url" content="https://twelveboxes.com/" />
+    <meta
+      property="og:image"
+      content="https://twelveboxes.com/assets/share/bible.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The Bible in twelve boxes: the top of the sheet, with its title, its three columns and its first row of boxes"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- For search engines: the page's one address, and what the site is. -->
+    <link rel="canonical" href="https://twelveboxes.com/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Twelve Boxes",
+        "url": "https://twelveboxes.com/",
+        "description": "Free printable Bible charts and timelines, each on one page in twelve boxes.",
+        "inLanguage": "en"
+      }
+    </script>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js"></script>
+    <style>
+      /* ---------------------------------------------------------------
      The home page: a short introduction and the four sheets, each
      with a print button. It uses the same type and colors as the sheets.
      --------------------------------------------------------------- */
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; color: var(--desk-ink); font-family: var(--sans);
-    background: radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / .35), transparent 70%), var(--desk); }
-  main { max-width: 1040px; margin: 0 auto; padding: 0 20px 72px; }
-
-  /* The introduction */
-  .intro { padding: 64px 0 44px; max-width: 760px; }
-  .kicker { margin: 0 0 18px; font-size: 11px; font-weight: 600; letter-spacing: .22em; font-stretch: 86%; text-transform: uppercase; opacity: .6; }
-  /* Display words match the sheets: Bodoni Moda at 500, with its sturdier shapes ("opsz" 16). */
-  h1 { margin: 0; font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 16; font-size: clamp(40px, 7vw, 72px); line-height: 1.02; letter-spacing: -.015em; }
-  h1 i { font-style: italic; }
-  .lede { margin: 22px 0 0; max-width: 600px; font-family: var(--serif); font-size: 18px; line-height: 1.55; opacity: .85; }
-
-  /* The sheets */
-  .sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 470px), 1fr)); gap: 18px; padding: 0; margin: 0; list-style: none; }
-  .sheet {
-    display: grid; grid-template-columns: 116px 1fr; gap: 22px; align-items: start;
-    padding: 22px; border-radius: 3px; color: var(--ink); background: var(--paper);
-    box-shadow: 0 1px 1px rgb(0 0 0 / .07), 0 4px 10px rgb(0 0 0 / .05), 0 18px 44px rgb(0 0 0 / .1);
-  }
-  .sheet svg { width: 100%; height: auto; display: block; }
-  .sheet > div { min-width: 0; }
-  .meta { margin: 2px 0 6px; font-size: 10px; font-weight: 600; letter-spacing: .2em; font-stretch: 86%; text-transform: uppercase; color: var(--ink3); }
-  .sheet h3 { margin: 0; font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 16; font-size: 30px; line-height: 1.05; }
-  .sheet h3 a { color: inherit; text-decoration: none; }
-  .sheet h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-  /* A click anywhere on a card opens its sheet: the title's link covers the whole card, and the
-     print buttons sit above it. */
-  .sheet { position: relative; transition: box-shadow .2s, transform .2s; }
-  .sheet h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-  .sheet .actions { position: relative; z-index: 1; }
-  .sheet:has(h3 a):hover { transform: translateY(-2px); box-shadow: 0 1px 1px rgb(0 0 0 / .07), 0 6px 14px rgb(0 0 0 / .07), 0 24px 52px rgb(0 0 0 / .14); }
-  /* The sheets come in groups, each under a small heading with a rule after it. */
-  .group-head { display: flex; align-items: center; gap: 16px; margin: 52px 0 18px; font-size: 11px; font-weight: 600; letter-spacing: .22em; font-stretch: 86%; text-transform: uppercase; opacity: .7; }
-  .group-head::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .35; }
-  .intro + .group-head { margin-top: 0; }
-  /* The three column words, in the column colors. They wrap on a narrow screen. */
-  .cols { display: flex; flex-wrap: wrap; gap: 0 .4em; margin: 6px 0 0; font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 16; font-size: 16px; }
-  .cols span:nth-child(1) { color: var(--c1d); } .cols span:nth-child(3) { color: var(--c2d); } .cols span:nth-child(5) { color: var(--c3d); }
-  .cols .dot { color: var(--ink4); }
-  .about { margin: 10px 0 16px; font-family: var(--serif); font-size: 14px; line-height: 1.5; color: var(--ink2); }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
-  .btn {
-    display: inline-block; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--ink);
-    font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
-    color: var(--ink); background: transparent;
-  }
-  .btn.solid { color: var(--paper); background: var(--ink); }
-  .btn:hover { opacity: .82; }
-  .view { margin-left: 4px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--ink3); text-decoration: none; }
-  .view:hover { color: var(--ink); }
-  a:focus-visible { outline: 2px solid var(--c2); outline-offset: 3px; }
-  /* A sheet that is not finished yet (LIVE in assets/site.js): faded, with "Coming soon" in place
-     of its buttons. */
-  .sheet.soon svg { opacity: .45; filter: grayscale(1); }
-  .sheet.soon .meta, .sheet.soon h3, .sheet.soon .cols, .sheet.soon .about { opacity: .55; }
-  .soon-tag { display: inline-block; padding: 7px 16px; border-radius: 999px; border: 1px dashed var(--ink4);
-    font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink3); }
-
-  /* How the sheets work */
-  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; margin: 64px 0 0; padding: 30px 0 0; border-top: 1px solid rgb(127 127 127 / .3); }
-  .how h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 16; font-size: 22px; }
-  .how p { margin: 0; font-family: var(--serif); font-size: 15px; line-height: 1.55; opacity: .85; }
-  .site-foot { max-width: 1040px; margin: 0 auto; padding: 0 20px 40px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .55; }
-  .site-foot a { color: inherit; text-underline-offset: 3px; }
-  .site-foot a:hover { opacity: .8; }
-
-  @media (max-width: 520px) {
-    .intro { padding: 40px 0 30px; }
-    .lede { font-size: 16px; }
-    .sheet { grid-template-columns: 78px 1fr; gap: 16px; padding: 18px; }
-    .sheet h3 { font-size: 26px; }
-  }
-
-  /* On screen the sheets rise in one after another. */
-  @media (prefers-reduced-motion: no-preference) {
-    .intro, .sheet, .how { animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; }
-    .sheet:nth-child(1) { animation-delay: .08s; } .sheet:nth-child(2) { animation-delay: .16s; }
-    .sheet:nth-child(3) { animation-delay: .24s; } .sheet:nth-child(4) { animation-delay: .32s; }
-    .how { animation-delay: .4s; }
-  }
-  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
-</style>
-</head>
-<body>
-<main>
-  <section class="intro">
-    <p class="kicker">Printable one-page sheets</p>
-    <h1>The story of Scripture, <i>in twelve boxes</i></h1>
-    <p class="lede">Each sheet draws part of the Bible on a single page. Four rows tell the story in order, and three columns repeat in every row. Print it filled to study, or blank to fill in from memory.</p>
-  </section>
-
-  <h2 class="group-head">The story, in order</h2>
-  <ul class="sheets">
-    <li class="sheet">
-      <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
-      <div>
-        <p class="meta">Genesis to Revelation &middot; 66 books</p>
-        <h3><a href="bible/">The Bible</a></h3>
-        <p class="cols"><span>Presence</span><span class="dot">&middot;</span><span>Pride</span><span class="dot">&middot;</span><span>Promise</span></p>
-        <p class="about">The whole story, from creation to new creation, with every book in its place.</p>
-        <div class="actions">
-          <a class="btn solid" href="bible/?print&amp;sheet=filled&amp;level=4&amp;ink=color">Print</a>
-          <a class="btn" href="bible/?print&amp;sheet=blank&amp;level=4&amp;ink=color">Print blank</a>
-          <a class="view" href="bible/">View &rarr;</a>
-        </div>
-      </div>
-    </li>
-    <li class="sheet">
-      <svg class="mini roster" viewBox="0 0 116 150" aria-hidden="true"></svg>
-      <div>
-        <p class="meta">Joshua to Esther &middot; 12 books</p>
-        <h3><a href="history/">The History Books</a></h3>
-        <p class="cols"><span>Begins</span><span class="dot">&middot;</span><span>Goes on</span><span class="dot">&middot;</span><span>Beside</span></p>
-        <p class="about">Israel's history from the conquest to the return, one book to a box, with its years, people, places and a key verse.</p>
-        <div class="actions">
-          <a class="btn solid" href="history/?print&amp;sheet=filled&amp;level=4&amp;ink=color">Print</a>
-          <a class="btn" href="history/?print&amp;sheet=blank&amp;level=4&amp;ink=color">Print blank</a>
-          <a class="view" href="history/">View &rarr;</a>
-        </div>
-      </div>
-    </li>
-    <li class="sheet">
-      <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
-      <div>
-        <p class="meta">Birth to ascension &middot; 4 Gospels</p>
-        <h3><a href="gospels/">The Gospels</a></h3>
-        <p class="cols"><span>Revealed</span><span class="dot">&middot;</span><span>Rejected</span><span class="dot">&middot;</span><span>Recognized</span></p>
-        <p class="about">The life of Jesus, with tables of where each event, miracle and parable is found.</p>
-        <div class="actions">
-          <a class="btn solid" href="gospels/?print&amp;sheet=filled&amp;level=4&amp;ink=color">Print</a>
-          <a class="btn" href="gospels/?print&amp;sheet=blank&amp;level=4&amp;ink=color">Print blank</a>
-          <a class="view" href="gospels/">View &rarr;</a>
-        </div>
-      </div>
-    </li>
-    <li class="sheet">
-      <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
-      <div>
-        <p class="meta">Acts to Revelation &middot; 23 books</p>
-        <h3><a href="church/">The Church</a></h3>
-        <p class="cols"><span>Spirit</span><span class="dot">&middot;</span><span>Suffering</span><span class="dot">&middot;</span><span>Spread</span></p>
-        <p class="about">Acts and the letters, from Pentecost to the end of the apostles.</p>
-        <div class="actions">
-          <a class="btn solid" href="church/?print&amp;sheet=filled&amp;level=4&amp;ink=color">Print</a>
-          <a class="btn" href="church/?print&amp;sheet=blank&amp;level=4&amp;ink=color">Print blank</a>
-          <a class="view" href="church/">View &rarr;</a>
-        </div>
-      </div>
-    </li>
-    <li class="sheet">
-      <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
-      <div>
-        <p class="meta">Chapters 1 to 22</p>
-        <h3><a href="revelation/">Revelation</a></h3>
-        <p class="cols"><span>Throne</span><span class="dot">&middot;</span><span>Tribulation</span><span class="dot">&middot;</span><span>Triumph</span></p>
-        <p class="about">The last book of the Bible, from the seven churches to the new Jerusalem.</p>
-        <div class="actions">
-          <a class="btn solid" href="revelation/?print&amp;sheet=filled&amp;level=4&amp;ink=color">Print</a>
-          <a class="btn" href="revelation/?print&amp;sheet=blank&amp;level=4&amp;ink=color">Print blank</a>
-          <a class="view" href="revelation/">View &rarr;</a>
-        </div>
-      </div>
-    </li>
-  </ul>
-
-  <h2 class="group-head">People and places</h2>
-  <ul class="sheets">
-    <li class="sheet">
-      <svg class="mini roster" viewBox="0 0 116 150" aria-hidden="true"></svg>
-      <div>
-        <p class="meta">The four camps of Numbers 2 &middot; 12 tribes</p>
-        <h3><a href="tribes/">The Tribes</a></h3>
-        <p class="cols"><span>Leads</span><span class="dot">&middot;</span><span>Next</span><span class="dot">&middot;</span><span>Then</span></p>
-        <p class="about">The twelve tribes as they camp around the tabernacle, with each one's mother, census, land and blessing.</p>
-        <div class="actions">
-          <a class="btn solid" href="tribes/?print&amp;sheet=filled&amp;level=4&amp;ink=color">Print</a>
-          <a class="btn" href="tribes/?print&amp;sheet=blank&amp;level=4&amp;ink=color">Print blank</a>
-          <a class="view" href="tribes/">View &rarr;</a>
-        </div>
-      </div>
-    </li>
-    <li class="sheet">
-      <svg class="mini roster" viewBox="0 0 116 150" aria-hidden="true"></svg>
-      <div>
-        <p class="meta">Three groups of four &middot; 12 disciples</p>
-        <h3><a href="disciples/">The Disciples</a></h3>
-        <p class="cols"><span>Peter</span><span class="dot">&middot;</span><span>Philip</span><span class="dot">&middot;</span><span>James</span></p>
-        <p class="about">The twelve in the three groups every list gives, with each one's family, home, calling and a key verse.</p>
-        <div class="actions">
-          <a class="btn solid" href="disciples/?print&amp;sheet=filled&amp;level=4&amp;ink=color">Print</a>
-          <a class="btn" href="disciples/?print&amp;sheet=blank&amp;level=4&amp;ink=color">Print blank</a>
-          <a class="view" href="disciples/">View &rarr;</a>
-        </div>
-      </div>
-    </li>
-    <li class="sheet">
-      <svg class="mini roster" viewBox="0 0 116 150" aria-hidden="true"></svg>
-      <div>
-        <p class="meta">Israel's neighbors &middot; 12 nations</p>
-        <h3><a href="nations/">The Nations</a></h3>
-        <p class="cols"><span>In the land</span><span class="dot">&middot;</span><span>East</span><span class="dot">&middot;</span><span>South</span><span class="dot">&middot;</span><span>North</span></p>
-        <p class="about">The peoples around Israel, where each one came from, how it met Israel, and the prophet who spoke against it.</p>
-        <div class="actions">
-          <a class="btn solid" href="nations/?print&amp;sheet=filled&amp;level=4&amp;ink=color">Print</a>
-          <a class="btn" href="nations/?print&amp;sheet=blank&amp;level=4&amp;ink=color">Print blank</a>
-          <a class="view" href="nations/">View &rarr;</a>
-        </div>
-      </div>
-    </li>
-    <li class="sheet">
-      <svg class="mini roster" viewBox="0 0 116 150" aria-hidden="true"></svg>
-      <div>
-        <p class="meta">The city of Ezekiel 48 &middot; 12 gates</p>
-        <h3><a href="gates/">The Gates</a></h3>
-        <p class="cols"><span>North</span><span class="dot">&middot;</span><span>East</span><span class="dot">&middot;</span><span>South</span><span class="dot">&middot;</span><span>West</span></p>
-        <p class="about">Three gates on each side of the city, each named for a son of Israel, compared with the camp, the land and the sealed.</p>
-        <div class="actions">
-          <a class="btn solid" href="gates/?print&amp;sheet=filled&amp;level=4&amp;ink=color">Print</a>
-          <a class="btn" href="gates/?print&amp;sheet=blank&amp;level=4&amp;ink=color">Print blank</a>
-          <a class="view" href="gates/">View &rarr;</a>
-        </div>
-      </div>
-    </li>
-  </ul>
-
-  <h2 class="group-head">Worship and teaching</h2>
-  <ul class="sheets">
-    <li class="sheet">
-      <svg class="mini roster" viewBox="0 0 116 150" aria-hidden="true"></svg>
-      <div>
-        <p class="meta">The Hebrew year &middot; 12 months</p>
-        <h3><a href="feasts/">The Feasts</a></h3>
-        <p class="cols"><span>Spring</span><span class="dot">&middot;</span><span>Summer</span><span class="dot">&middot;</span><span>Fall</span><span class="dot">&middot;</span><span>Winter</span></p>
-        <p class="about">The twelve months in four seasons, with the feasts of Leviticus 23 and what the Bible dates to each month.</p>
-        <div class="actions">
-          <a class="btn solid" href="feasts/?print&amp;sheet=filled&amp;level=4&amp;ink=color">Print</a>
-          <a class="btn" href="feasts/?print&amp;sheet=blank&amp;level=4&amp;ink=color">Print blank</a>
-          <a class="view" href="feasts/">View &rarr;</a>
-        </div>
-      </div>
-    </li>
-    <li class="sheet">
-      <svg class="mini roster" viewBox="0 0 116 150" aria-hidden="true"></svg>
-      <div>
-        <p class="meta">Tabernacle to new Jerusalem &middot; 4 dwellings</p>
-        <h3><a href="temple/">The Temple</a></h3>
-        <p class="cols"><span>Court</span><span class="dot">&middot;</span><span>Holy Place</span><span class="dot">&middot;</span><span>Most Holy</span></p>
-        <p class="about">Where God dwells with his people: the tabernacle, the temple, Jesus and the new Jerusalem, from the altar to the ark.</p>
-        <div class="actions">
-          <a class="btn solid" href="temple/?print&amp;sheet=filled&amp;level=4&amp;ink=color">Print</a>
-          <a class="btn" href="temple/?print&amp;sheet=blank&amp;level=4&amp;ink=color">Print blank</a>
-          <a class="view" href="temple/">View &rarr;</a>
-        </div>
-      </div>
-    </li>
-    <li class="sheet">
-      <svg class="mini roster" viewBox="0 0 116 150" aria-hidden="true"></svg>
-      <div>
-        <p class="meta">Exodus 28 &middot; 12 stones</p>
-        <h3><a href="breastpiece/">The Breastpiece</a></h3>
-        <p class="cols"><span>First</span><span class="dot">&middot;</span><span>Second</span><span class="dot">&middot;</span><span>Third</span></p>
-        <p class="about">The high priest's twelve stones in their four rows of three, with where else the Bible names each one.</p>
-        <div class="actions">
-          <a class="btn solid" href="breastpiece/?print&amp;sheet=filled&amp;level=4&amp;ink=color">Print</a>
-          <a class="btn" href="breastpiece/?print&amp;sheet=blank&amp;level=4&amp;ink=color">Print blank</a>
-          <a class="view" href="breastpiece/">View &rarr;</a>
-        </div>
-      </div>
-    </li>
-    <li class="sheet">
-      <svg class="mini roster" viewBox="0 0 116 150" aria-hidden="true"></svg>
-      <div>
-        <p class="meta">Four sets of three &middot; 12 parables</p>
-        <h3><a href="parables/">The Parables</a></h3>
-        <p class="cols"><span>Seeds</span><span class="dot">&middot;</span><span>Worth all</span><span class="dot">&middot;</span><span>Lost</span><span class="dot">&middot;</span><span>Ready</span></p>
-        <p class="about">Twelve parables in the sets of three the Gospels give together, each with its story, who heard it, and a line from it.</p>
-        <div class="actions">
-          <a class="btn solid" href="parables/?print&amp;sheet=filled&amp;level=4&amp;ink=color">Print</a>
-          <a class="btn" href="parables/?print&amp;sheet=blank&amp;level=4&amp;ink=color">Print blank</a>
-          <a class="view" href="parables/">View &rarr;</a>
-        </div>
-      </div>
-    </li>
-    <li class="sheet">
-      <svg class="mini roster" viewBox="0 0 116 150" aria-hidden="true"></svg>
-      <div>
-        <p class="meta">Luke 24:44 &middot; 12 prophecies</p>
-        <h3><a href="prophecies/">The Prophecies</a></h3>
-        <p class="cols"><span>Law</span><span class="dot">&middot;</span><span>Prophets</span><span class="dot">&middot;</span><span>Psalms</span></p>
-        <p class="about">Twelve prophecies Jesus fulfilled, from his birth to his glory, each with who gave it, when, and how long it waited.</p>
-        <div class="actions">
-          <a class="btn solid" href="prophecies/?print&amp;sheet=filled&amp;level=4&amp;ink=color">Print</a>
-          <a class="btn" href="prophecies/?print&amp;sheet=blank&amp;level=4&amp;ink=color">Print blank</a>
-          <a class="view" href="prophecies/">View &rarr;</a>
-        </div>
-      </div>
-    </li>
-  </ul>
-
-  <section class="how">
-    <div>
-      <h3>Four rows</h3>
-      <p>Each row is one stretch of the story. Read it left to right, then drop to the next row.</p>
-    </div>
-    <div>
-      <h3>Three columns</h3>
-      <p>The same three movements repeat in every row, so the shape of the story is easy to remember and to draw by hand.</p>
-    </div>
-    <div>
-      <h3>Filled and blank</h3>
-      <p>Print the filled sheet to learn it. Print the blank sheet to test yourself, or hand it out and teach from the filled one.</p>
-    </div>
-    <div>
-      <h3>Four levels</h3>
-      <p>Each sheet builds up in four levels, from the outline to every detail. Teach one level at a time. A blank sheet can keep any earlier levels filled in.</p>
-    </div>
-  </section>
-</main>
-<footer class="site-foot">Print on letter paper at 100% scale. Each sheet fits one page. &middot; <a href="about/">About, sources and corrections</a> &middot; <a href="about/#privacy" data-cookie-settings>Cookie settings</a></footer>
-
-<script>
-  // On the public site, a sheet that is not finished yet keeps its card, with no links and
-  // "Coming soon" in place of its buttons (LIVE in assets/site.js).
-  document.querySelectorAll(".sheet").forEach(card => {
-    const a = card.querySelector("h3 a"), slug = a.getAttribute("href").split("/")[0];
-    if (!window.twelveSoon || !twelveSoon(slug)) return;
-    card.classList.add("soon");
-    a.replaceWith(a.textContent);
-    const tag = document.createElement("span");
-    tag.className = "soon-tag";
-    tag.textContent = "Coming soon";
-    card.querySelector(".actions").replaceChildren(tag);
-  });
-
-  // The small drawing on each card: twelve boxes in three colored columns, with the line that runs
-  // through each row, dips in the middle column, and returns through the gap to the next row.
-  (function () {
-    const NS = "http://www.w3.org/2000/svg";
-    const W = 116, COLW = 36, GAP = 4, ROWH = 30, ROWGAP = 8, TOP = 4;
-    const colX = k => k * (COLW + GAP);
-    const rowY = i => TOP + i * (ROWH + ROWGAP);
-    const colors = ["var(--c1)", "var(--c2)", "var(--c3)"];
-    const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-    document.querySelectorAll("svg.mini").forEach((svg, n) => {
-      const id = "mini-line-" + n;
-      const defs = svg.appendChild(el("defs", {}));
-      const grad = defs.appendChild(el("linearGradient", { id, gradientUnits: "userSpaceOnUse", x1: 0, y1: 0, x2: W, y2: 0 }));
-      [[0, 0], [.3, 0], [.38, 1], [.62, 1], [.7, 2], [1, 2]].forEach(([o, k]) => grad.appendChild(el("stop", { offset: o, "stop-color": colors[k] })));
-      for (let i = 0; i < 4; i++) {
-        const y = rowY(i);
-        for (let k = 0; k < 3; k++) {
-          svg.appendChild(el("rect", { x: colX(k) + .5, y: y + .5, width: COLW - 1, height: ROWH - 1, fill: "none", stroke: "#d6d1c7", "stroke-width": .75 }));
-          // As on the sheets, the column's color is a short bar under the box's heading.
-          svg.appendChild(el("rect", { x: colX(k) + 4, y: y + 5, width: 9, height: 1.4, fill: colors[k] }));
-          // A roster sheet has one person to a box and no line: a name, then a few lines of facts.
-          if (svg.classList.contains("roster")) {
-            svg.appendChild(el("rect", { x: colX(k) + 4, y: y + 9, width: 18, height: 4, rx: 1, fill: "#171614" }));
-            [16, 20.5, 25].forEach(dy => svg.appendChild(el("rect", { x: colX(k) + 4, y: y + dy, width: 28, height: 1.6, fill: "#c9c3b8" })));
-          }
-        }
-        if (svg.classList.contains("roster")) continue;
-        const h = y + 14, l = y + 19;
-        svg.appendChild(el("path", { d: `M2 ${h} H38 C42 ${h} 42 ${l} 46 ${l} H70 C74 ${l} 74 ${h} 78 ${h} H${i === 3 ? 108 : W - 2}`, fill: "none", stroke: `url(#${id})`, "stroke-width": 2.2, "stroke-linecap": "round" }));
-        if (i < 3) {
-          const g = y + ROWH + ROWGAP / 2;
-          // The return to the next row, in the line's colors, fainter than the line.
-          svg.appendChild(el("path", { d: `M${W - 2} ${h} V${g} H2 V${rowY(i + 1) + 14}`, fill: "none", stroke: `url(#${id})`, "stroke-width": .9, opacity: .6 }));
-        } else {
-          svg.appendChild(el("path", { d: `M114 ${h} L107 ${h - 3.5} V${h + 3.5} Z`, fill: "var(--c3)" }));
-        }
-        svg.appendChild(el("circle", { cx: 3, cy: h, r: 3, fill: "#171614" }));
+      * {
+        box-sizing: border-box;
       }
-    });
-  })();
-</script>
-</body>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--desk-ink);
+        font-family: var(--sans);
+        background:
+          radial-gradient(
+            120% 70% at 50% 0%,
+            rgb(255 255 255 / 0.35),
+            transparent 70%
+          ),
+          var(--desk);
+      }
+      main {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 20px 72px;
+      }
+
+      /* The introduction */
+      .intro {
+        padding: 64px 0 44px;
+        max-width: 760px;
+      }
+      .kicker {
+        margin: 0 0 18px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        font-stretch: 86%;
+        text-transform: uppercase;
+        opacity: 0.6;
+      }
+      /* Display words match the sheets: Bodoni Moda at 500, with its sturdier shapes ("opsz" 16). */
+      h1 {
+        margin: 0;
+        font-family: var(--display);
+        font-weight: 500;
+        font-variation-settings: "opsz" 16;
+        font-size: clamp(40px, 7vw, 72px);
+        line-height: 1.02;
+        letter-spacing: -0.015em;
+      }
+      h1 i {
+        font-style: italic;
+      }
+      .lede {
+        margin: 22px 0 0;
+        max-width: 600px;
+        font-family: var(--serif);
+        font-size: 18px;
+        line-height: 1.55;
+        opacity: 0.85;
+      }
+
+      /* The sheets */
+      .sheets {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 470px), 1fr));
+        gap: 18px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      .sheet {
+        display: grid;
+        grid-template-columns: 116px 1fr;
+        gap: 22px;
+        align-items: start;
+        padding: 22px;
+        border-radius: 3px;
+        color: var(--ink);
+        background: var(--paper);
+        box-shadow:
+          0 1px 1px rgb(0 0 0 / 0.07),
+          0 4px 10px rgb(0 0 0 / 0.05),
+          0 18px 44px rgb(0 0 0 / 0.1);
+      }
+      .sheet svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .sheet > div {
+        min-width: 0;
+      }
+      .meta {
+        margin: 2px 0 6px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        font-stretch: 86%;
+        text-transform: uppercase;
+        color: var(--ink3);
+      }
+      .sheet h3 {
+        margin: 0;
+        font-family: var(--display);
+        font-weight: 500;
+        font-variation-settings: "opsz" 16;
+        font-size: 30px;
+        line-height: 1.05;
+      }
+      .sheet h3 a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .sheet h3 a:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+      }
+      /* A click anywhere on a card opens its sheet: the title's link covers the whole card, and the
+     print buttons sit above it. */
+      .sheet {
+        position: relative;
+        transition:
+          box-shadow 0.2s,
+          transform 0.2s;
+      }
+      .sheet h3 a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+      }
+      .sheet .actions {
+        position: relative;
+        z-index: 1;
+      }
+      .sheet:has(h3 a):hover {
+        transform: translateY(-2px);
+        box-shadow:
+          0 1px 1px rgb(0 0 0 / 0.07),
+          0 6px 14px rgb(0 0 0 / 0.07),
+          0 24px 52px rgb(0 0 0 / 0.14);
+      }
+      /* The sheets come in groups, each under a small heading with a rule after it. */
+      .group-head {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 52px 0 18px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        font-stretch: 86%;
+        text-transform: uppercase;
+        opacity: 0.7;
+      }
+      .group-head::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: currentColor;
+        opacity: 0.35;
+      }
+      .intro + .group-head {
+        margin-top: 0;
+      }
+      /* The three column words, in the column colors. They wrap on a narrow screen. */
+      .cols {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 0.4em;
+        margin: 6px 0 0;
+        font-family: var(--display);
+        font-weight: 500;
+        font-variation-settings: "opsz" 16;
+        font-size: 16px;
+      }
+      .cols span:nth-child(1) {
+        color: var(--c1d);
+      }
+      .cols span:nth-child(3) {
+        color: var(--c2d);
+      }
+      .cols span:nth-child(5) {
+        color: var(--c3d);
+      }
+      .cols .dot {
+        color: var(--ink4);
+      }
+      .about {
+        margin: 10px 0 16px;
+        font-family: var(--serif);
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--ink2);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 10px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 8px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--ink);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--ink);
+        background: transparent;
+      }
+      .btn.solid {
+        color: var(--paper);
+        background: var(--ink);
+      }
+      .btn:hover {
+        opacity: 0.82;
+      }
+      .view {
+        margin-left: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--ink3);
+        text-decoration: none;
+      }
+      .view:hover {
+        color: var(--ink);
+      }
+      a:focus-visible {
+        outline: 2px solid var(--c2);
+        outline-offset: 3px;
+      }
+      /* A sheet that is not finished yet (LIVE in assets/site.js): faded, with "Coming soon" in place
+     of its buttons. */
+      .sheet.soon svg {
+        opacity: 0.45;
+        filter: grayscale(1);
+      }
+      .sheet.soon .meta,
+      .sheet.soon h3,
+      .sheet.soon .cols,
+      .sheet.soon .about {
+        opacity: 0.55;
+      }
+      .soon-tag {
+        display: inline-block;
+        padding: 7px 16px;
+        border-radius: 999px;
+        border: 1px dashed var(--ink4);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink3);
+      }
+
+      /* How the sheets work */
+      .how {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 28px;
+        margin: 64px 0 0;
+        padding: 30px 0 0;
+        border-top: 1px solid rgb(127 127 127 / 0.3);
+      }
+      .how h3 {
+        margin: 0 0 8px;
+        font-family: var(--display);
+        font-weight: 500;
+        font-variation-settings: "opsz" 16;
+        font-size: 22px;
+      }
+      .how p {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 15px;
+        line-height: 1.55;
+        opacity: 0.85;
+      }
+      .site-foot {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 20px 40px;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        opacity: 0.55;
+      }
+      .site-foot a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      .site-foot a:hover {
+        opacity: 0.8;
+      }
+
+      @media (max-width: 520px) {
+        .intro {
+          padding: 40px 0 30px;
+        }
+        .lede {
+          font-size: 16px;
+        }
+        .sheet {
+          grid-template-columns: 78px 1fr;
+          gap: 16px;
+          padding: 18px;
+        }
+        .sheet h3 {
+          font-size: 26px;
+        }
+      }
+
+      /* On screen the sheets rise in one after another. */
+      @media (prefers-reduced-motion: no-preference) {
+        .intro,
+        .sheet,
+        .how {
+          animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+        .sheet:nth-child(1) {
+          animation-delay: 0.08s;
+        }
+        .sheet:nth-child(2) {
+          animation-delay: 0.16s;
+        }
+        .sheet:nth-child(3) {
+          animation-delay: 0.24s;
+        }
+        .sheet:nth-child(4) {
+          animation-delay: 0.32s;
+        }
+        .how {
+          animation-delay: 0.4s;
+        }
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="intro">
+        <p class="kicker">Printable one-page sheets</p>
+        <h1>The story of Scripture, <i>in twelve boxes</i></h1>
+        <p class="lede">
+          Each sheet draws part of the Bible on a single page. Four rows tell
+          the story in order, and three columns repeat in every row. Print it
+          filled to study, or blank to fill in from memory.
+        </p>
+      </section>
+
+      <h2 class="group-head">The story, in order</h2>
+      <ul class="sheets">
+        <li class="sheet">
+          <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
+          <div>
+            <p class="meta">Genesis to Revelation &middot; 66 books</p>
+            <h3><a href="bible/">The Bible</a></h3>
+            <p class="cols">
+              <span>Presence</span><span class="dot">&middot;</span
+              ><span>Pride</span><span class="dot">&middot;</span
+              ><span>Promise</span>
+            </p>
+            <p class="about">
+              The whole story, from creation to new creation, with every book in
+              its place.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="bible/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="bible/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="bible/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+        <li class="sheet">
+          <svg
+            class="mini roster"
+            viewBox="0 0 116 150"
+            aria-hidden="true"
+          ></svg>
+          <div>
+            <p class="meta">Joshua to Esther &middot; 12 books</p>
+            <h3><a href="history/">The History Books</a></h3>
+            <p class="cols">
+              <span>Begins</span><span class="dot">&middot;</span
+              ><span>Goes on</span><span class="dot">&middot;</span
+              ><span>Beside</span>
+            </p>
+            <p class="about">
+              Israel's history from the conquest to the return, one book to a
+              box, with its years, people, places and a key verse.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="history/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="history/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="history/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+        <li class="sheet">
+          <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
+          <div>
+            <p class="meta">Birth to ascension &middot; 4 Gospels</p>
+            <h3><a href="gospels/">The Gospels</a></h3>
+            <p class="cols">
+              <span>Revealed</span><span class="dot">&middot;</span
+              ><span>Rejected</span><span class="dot">&middot;</span
+              ><span>Recognized</span>
+            </p>
+            <p class="about">
+              The life of Jesus, with tables of where each event, miracle and
+              parable is found.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="gospels/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="gospels/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="gospels/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+        <li class="sheet">
+          <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
+          <div>
+            <p class="meta">Acts to Revelation &middot; 23 books</p>
+            <h3><a href="church/">The Church</a></h3>
+            <p class="cols">
+              <span>Spirit</span><span class="dot">&middot;</span
+              ><span>Suffering</span><span class="dot">&middot;</span
+              ><span>Spread</span>
+            </p>
+            <p class="about">
+              Acts and the letters, from Pentecost to the end of the apostles.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="church/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="church/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="church/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+        <li class="sheet">
+          <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
+          <div>
+            <p class="meta">Chapters 1 to 22</p>
+            <h3><a href="revelation/">Revelation</a></h3>
+            <p class="cols">
+              <span>Throne</span><span class="dot">&middot;</span
+              ><span>Tribulation</span><span class="dot">&middot;</span
+              ><span>Triumph</span>
+            </p>
+            <p class="about">
+              The last book of the Bible, from the seven churches to the new
+              Jerusalem.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="revelation/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="revelation/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="revelation/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <h2 class="group-head">People and places</h2>
+      <ul class="sheets">
+        <li class="sheet">
+          <svg
+            class="mini roster"
+            viewBox="0 0 116 150"
+            aria-hidden="true"
+          ></svg>
+          <div>
+            <p class="meta">The four camps of Numbers 2 &middot; 12 tribes</p>
+            <h3><a href="tribes/">The Tribes</a></h3>
+            <p class="cols">
+              <span>Leads</span><span class="dot">&middot;</span
+              ><span>Next</span><span class="dot">&middot;</span
+              ><span>Then</span>
+            </p>
+            <p class="about">
+              The twelve tribes as they camp around the tabernacle, with each
+              one's mother, census, land and blessing.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="tribes/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="tribes/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="tribes/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+        <li class="sheet">
+          <svg
+            class="mini roster"
+            viewBox="0 0 116 150"
+            aria-hidden="true"
+          ></svg>
+          <div>
+            <p class="meta">Three groups of four &middot; 12 disciples</p>
+            <h3><a href="disciples/">The Disciples</a></h3>
+            <p class="cols">
+              <span>Peter</span><span class="dot">&middot;</span
+              ><span>Philip</span><span class="dot">&middot;</span
+              ><span>James</span>
+            </p>
+            <p class="about">
+              The twelve in the three groups every list gives, with each one's
+              family, home, calling and a key verse.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="disciples/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="disciples/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="disciples/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+        <li class="sheet">
+          <svg
+            class="mini roster"
+            viewBox="0 0 116 150"
+            aria-hidden="true"
+          ></svg>
+          <div>
+            <p class="meta">Israel's neighbors &middot; 12 nations</p>
+            <h3><a href="nations/">The Nations</a></h3>
+            <p class="cols">
+              <span>In the land</span><span class="dot">&middot;</span
+              ><span>East</span><span class="dot">&middot;</span
+              ><span>South</span><span class="dot">&middot;</span
+              ><span>North</span>
+            </p>
+            <p class="about">
+              The peoples around Israel, where each one came from, how it met
+              Israel, and the prophet who spoke against it.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="nations/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="nations/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="nations/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+        <li class="sheet">
+          <svg
+            class="mini roster"
+            viewBox="0 0 116 150"
+            aria-hidden="true"
+          ></svg>
+          <div>
+            <p class="meta">The city of Ezekiel 48 &middot; 12 gates</p>
+            <h3><a href="gates/">The Gates</a></h3>
+            <p class="cols">
+              <span>North</span><span class="dot">&middot;</span
+              ><span>East</span><span class="dot">&middot;</span
+              ><span>South</span><span class="dot">&middot;</span
+              ><span>West</span>
+            </p>
+            <p class="about">
+              Three gates on each side of the city, each named for a son of
+              Israel, compared with the camp, the land and the sealed.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="gates/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="gates/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="gates/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <h2 class="group-head">Worship and teaching</h2>
+      <ul class="sheets">
+        <li class="sheet">
+          <svg
+            class="mini roster"
+            viewBox="0 0 116 150"
+            aria-hidden="true"
+          ></svg>
+          <div>
+            <p class="meta">The Hebrew year &middot; 12 months</p>
+            <h3><a href="feasts/">The Feasts</a></h3>
+            <p class="cols">
+              <span>Spring</span><span class="dot">&middot;</span
+              ><span>Summer</span><span class="dot">&middot;</span
+              ><span>Fall</span><span class="dot">&middot;</span
+              ><span>Winter</span>
+            </p>
+            <p class="about">
+              The twelve months in four seasons, with the feasts of Leviticus 23
+              and what the Bible dates to each month.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="feasts/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="feasts/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="feasts/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+        <li class="sheet">
+          <svg
+            class="mini roster"
+            viewBox="0 0 116 150"
+            aria-hidden="true"
+          ></svg>
+          <div>
+            <p class="meta">Tabernacle to new Jerusalem &middot; 4 dwellings</p>
+            <h3><a href="temple/">The Temple</a></h3>
+            <p class="cols">
+              <span>Court</span><span class="dot">&middot;</span
+              ><span>Holy Place</span><span class="dot">&middot;</span
+              ><span>Most Holy</span>
+            </p>
+            <p class="about">
+              Where God dwells with his people: the tabernacle, the temple,
+              Jesus and the new Jerusalem, from the altar to the ark.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="temple/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="temple/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="temple/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+        <li class="sheet">
+          <svg
+            class="mini roster"
+            viewBox="0 0 116 150"
+            aria-hidden="true"
+          ></svg>
+          <div>
+            <p class="meta">Exodus 28 &middot; 12 stones</p>
+            <h3><a href="breastpiece/">The Breastpiece</a></h3>
+            <p class="cols">
+              <span>First</span><span class="dot">&middot;</span
+              ><span>Second</span><span class="dot">&middot;</span
+              ><span>Third</span>
+            </p>
+            <p class="about">
+              The high priest's twelve stones in their four rows of three, with
+              where else the Bible names each one.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="breastpiece/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="breastpiece/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="breastpiece/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+        <li class="sheet">
+          <svg
+            class="mini roster"
+            viewBox="0 0 116 150"
+            aria-hidden="true"
+          ></svg>
+          <div>
+            <p class="meta">Four sets of three &middot; 12 parables</p>
+            <h3><a href="parables/">The Parables</a></h3>
+            <p class="cols">
+              <span>Seeds</span><span class="dot">&middot;</span
+              ><span>Worth all</span><span class="dot">&middot;</span
+              ><span>Lost</span><span class="dot">&middot;</span
+              ><span>Ready</span>
+            </p>
+            <p class="about">
+              Twelve parables in the sets of three the Gospels give together,
+              each with its story, who heard it, and a line from it.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="parables/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="parables/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="parables/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+        <li class="sheet">
+          <svg
+            class="mini roster"
+            viewBox="0 0 116 150"
+            aria-hidden="true"
+          ></svg>
+          <div>
+            <p class="meta">Luke 24:44 &middot; 12 prophecies</p>
+            <h3><a href="prophecies/">The Prophecies</a></h3>
+            <p class="cols">
+              <span>Law</span><span class="dot">&middot;</span
+              ><span>Prophets</span><span class="dot">&middot;</span
+              ><span>Psalms</span>
+            </p>
+            <p class="about">
+              Twelve prophecies Jesus fulfilled, from his birth to his glory,
+              each with who gave it, when, and how long it waited.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="prophecies/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="prophecies/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="prophecies/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <section class="how">
+        <div>
+          <h3>Four rows</h3>
+          <p>
+            Each row is one stretch of the story. Read it left to right, then
+            drop to the next row.
+          </p>
+        </div>
+        <div>
+          <h3>Three columns</h3>
+          <p>
+            The same three movements repeat in every row, so the shape of the
+            story is easy to remember and to draw by hand.
+          </p>
+        </div>
+        <div>
+          <h3>Filled and blank</h3>
+          <p>
+            Print the filled sheet to learn it. Print the blank sheet to test
+            yourself, or hand it out and teach from the filled one.
+          </p>
+        </div>
+        <div>
+          <h3>Four levels</h3>
+          <p>
+            Each sheet builds up in four levels, from the outline to every
+            detail. Teach one level at a time. A blank sheet can keep any
+            earlier levels filled in.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-foot">
+      Print on letter paper at 100% scale. Each sheet fits one page. &middot;
+      <a href="about/">About, sources and corrections</a> &middot;
+      <a href="about/#privacy" data-cookie-settings>Cookie settings</a>
+    </footer>
+
+    <script>
+      // On the public site, a sheet that is not finished yet keeps its card, with no links and
+      // "Coming soon" in place of its buttons (LIVE in assets/site.js).
+      document.querySelectorAll(".sheet").forEach((card) => {
+        const a = card.querySelector("h3 a"),
+          slug = a.getAttribute("href").split("/")[0];
+        if (!window.twelveSoon || !twelveSoon(slug)) return;
+        card.classList.add("soon");
+        a.replaceWith(a.textContent);
+        const tag = document.createElement("span");
+        tag.className = "soon-tag";
+        tag.textContent = "Coming soon";
+        card.querySelector(".actions").replaceChildren(tag);
+      });
+
+      // The small drawing on each card: twelve boxes in three colored columns, with the line that runs
+      // through each row, dips in the middle column, and returns through the gap to the next row.
+      (function () {
+        const NS = "http://www.w3.org/2000/svg";
+        const W = 116,
+          COLW = 36,
+          GAP = 4,
+          ROWH = 30,
+          ROWGAP = 8,
+          TOP = 4;
+        const colX = (k) => k * (COLW + GAP);
+        const rowY = (i) => TOP + i * (ROWH + ROWGAP);
+        const colors = ["var(--c1)", "var(--c2)", "var(--c3)"];
+        const el = (tag, attrs) => {
+          const e = document.createElementNS(NS, tag);
+          for (const k in attrs) e.setAttribute(k, attrs[k]);
+          return e;
+        };
+        document.querySelectorAll("svg.mini").forEach((svg, n) => {
+          const id = "mini-line-" + n;
+          const defs = svg.appendChild(el("defs", {}));
+          const grad = defs.appendChild(
+            el("linearGradient", {
+              id,
+              gradientUnits: "userSpaceOnUse",
+              x1: 0,
+              y1: 0,
+              x2: W,
+              y2: 0,
+            }),
+          );
+          [
+            [0, 0],
+            [0.3, 0],
+            [0.38, 1],
+            [0.62, 1],
+            [0.7, 2],
+            [1, 2],
+          ].forEach(([o, k]) =>
+            grad.appendChild(
+              el("stop", { offset: o, "stop-color": colors[k] }),
+            ),
+          );
+          for (let i = 0; i < 4; i++) {
+            const y = rowY(i);
+            for (let k = 0; k < 3; k++) {
+              svg.appendChild(
+                el("rect", {
+                  x: colX(k) + 0.5,
+                  y: y + 0.5,
+                  width: COLW - 1,
+                  height: ROWH - 1,
+                  fill: "none",
+                  stroke: "#d6d1c7",
+                  "stroke-width": 0.75,
+                }),
+              );
+              // As on the sheets, the column's color is a short bar under the box's heading.
+              svg.appendChild(
+                el("rect", {
+                  x: colX(k) + 4,
+                  y: y + 5,
+                  width: 9,
+                  height: 1.4,
+                  fill: colors[k],
+                }),
+              );
+              // A roster sheet has one person to a box and no line: a name, then a few lines of facts.
+              if (svg.classList.contains("roster")) {
+                svg.appendChild(
+                  el("rect", {
+                    x: colX(k) + 4,
+                    y: y + 9,
+                    width: 18,
+                    height: 4,
+                    rx: 1,
+                    fill: "#171614",
+                  }),
+                );
+                [16, 20.5, 25].forEach((dy) =>
+                  svg.appendChild(
+                    el("rect", {
+                      x: colX(k) + 4,
+                      y: y + dy,
+                      width: 28,
+                      height: 1.6,
+                      fill: "#c9c3b8",
+                    }),
+                  ),
+                );
+              }
+            }
+            if (svg.classList.contains("roster")) continue;
+            const h = y + 14,
+              l = y + 19;
+            svg.appendChild(
+              el("path", {
+                d: `M2 ${h} H38 C42 ${h} 42 ${l} 46 ${l} H70 C74 ${l} 74 ${h} 78 ${h} H${i === 3 ? 108 : W - 2}`,
+                fill: "none",
+                stroke: `url(#${id})`,
+                "stroke-width": 2.2,
+                "stroke-linecap": "round",
+              }),
+            );
+            if (i < 3) {
+              const g = y + ROWH + ROWGAP / 2;
+              // The return to the next row, in the line's colors, fainter than the line.
+              svg.appendChild(
+                el("path", {
+                  d: `M${W - 2} ${h} V${g} H2 V${rowY(i + 1) + 14}`,
+                  fill: "none",
+                  stroke: `url(#${id})`,
+                  "stroke-width": 0.9,
+                  opacity: 0.6,
+                }),
+              );
+            } else {
+              svg.appendChild(
+                el("path", {
+                  d: `M114 ${h} L107 ${h - 3.5} V${h + 3.5} Z`,
+                  fill: "var(--c3)",
+                }),
+              );
+            }
+            svg.appendChild(
+              el("circle", { cx: 3, cy: h, r: 3, fill: "#171614" }),
+            );
+          }
+        });
+      })();
+    </script>
+  </body>
 </html>
