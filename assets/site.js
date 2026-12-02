@@ -218,10 +218,11 @@
   }
 
   // ---- A tap or a click on a name shows its note ----
-  // On a computer, holding the mouse over a part of the sheet shows its note (an SVG <title>) in
-  // the browser's small tooltip. A phone has no hover, so a tap shows the note in a card at the
-  // foot of the screen instead, and a click does the same on a computer. The card closes with its
-  // × button, with Esc, or with the next touch or click anywhere else.
+  // Each part of the sheet can carry a note (twelve.js writes it as an SVG <title>). A tap on a
+  // phone, or a click on a computer, shows it in a card at the foot of the screen. The card closes
+  // with its × button, with Esc, or with the next touch or click anywhere else.
+  // A part's note: its <title>, or the <desc> it moves into so it gives no tooltip (zoomable).
+  const NOTE = ":scope > title, :scope > desc.note";
   let noteCard = null;
   function showNote(node) {
     if (!noteCard) {
@@ -247,9 +248,9 @@
     // The card's heading is the words shown on the sheet, and its text is the note.
     // A name in a list keeps the comma after it on the sheet, so that is left off. A note that
     // starts with the name ("Deborah. A prophetess.") drops it, since the heading shows it.
-    const name = [...node.childNodes].filter(c => c.nodeName !== "title").map(c => c.textContent).join(" ")
+    const name = [...node.childNodes].filter(c => c.nodeName !== "title" && c.nodeName !== "desc").map(c => c.textContent).join(" ")
       .replace(/\s+/g, " ").replace(/[\s,;:.]+$/, "").trim();
-    let note = node.querySelector(":scope > title").textContent.trim();
+    let note = node.querySelector(NOTE).textContent.trim();
     if (name && note.startsWith(name) && /^[.:]\s/.test(note.slice(name.length))) note = note.slice(name.length + 1).trim();
     noteCard.querySelector("b").textContent = name;
     noteCard.querySelector("b").hidden = !name;
@@ -263,7 +264,7 @@
     for (const [dx, dy] of [[0, 0], [0, -8], [0, 8], [-8, 0], [8, 0], [-7, -7], [7, -7], [-7, 7], [7, 7]]) {
       for (const hit of document.elementsFromPoint(cx + dx, cy + dy)) {
         if (!svg.contains(hit)) continue;
-        for (let n = hit; n && n !== svg; n = n.parentNode) if (n.querySelector(":scope > title")) return n;
+        for (let n = hit; n && n !== svg; n = n.parentNode) if (n.querySelector(NOTE)) return n;
       }
     }
     return null;
@@ -461,6 +462,18 @@
     window.addEventListener("beforeprint", () => { s = 1; x = 0; y = 0; sharpen(false); });
 
     // Full screen (fullScreen): the frame covers the screen, and the drawing starts whole in the middle.
+    // A tap or a click shows each note in the card, so the browser's own tooltip on hover would
+    // only repeat it. A <title> always gives that tooltip, so each note moves into a <desc> (class
+    // "note"), which holds the same words without one. The sheet is drawn once its fonts have
+    // loaded (twelve.js, "twelve:drawn"), which may be before or after this runs.
+    const quietNotes = () => svg.querySelectorAll("title").forEach(t => {
+      const n = document.createElementNS("http://www.w3.org/2000/svg", "desc");
+      n.setAttribute("class", "note");
+      n.textContent = t.textContent;
+      t.replaceWith(n);
+    });
+    quietNotes();
+    document.addEventListener("twelve:drawn", quietNotes);
     // zoomOut says whether there was anything to zoom out of.
     return {
       enter() { canvas.classList.add("exploring"); fit = 1; whole(); },

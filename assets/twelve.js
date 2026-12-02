@@ -436,7 +436,8 @@
         const drop = [];
         from.forEach((node, k) => {
           const cs = styles.get(node), out = to[k];
-          if (node.tagName === "title" || (cs.display === "none" && !HIDDEN_OK.has(node.tagName))) { drop.push(out); return; }
+          // Notes are left out: a <title>, or the <desc> site.js moves each one into.
+          if (node.tagName === "title" || node.tagName === "desc" || (cs.display === "none" && !HIDDEN_OK.has(node.tagName))) { drop.push(out); return; }
           const parent = node === sheet ? null : styles.get(node.parentNode);
           const drawIn = node.matches(".route, .branch, .link");
           let s = "";
