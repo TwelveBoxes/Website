@@ -567,6 +567,8 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 10000);
+      // Counted in the site's visitor reports (site.js).
+      if (window.twelveTrack) window.twelveTrack("save_image", { sheet: cfg.path || "", paper: size, ink: root.dataset.ink || "" });
     }
   }
 
@@ -1710,6 +1712,8 @@
       // has taken that in, which starts them all again from the beginning.
       const replay = document.querySelector(".replay");
       if (replay) replay.addEventListener("click", () => {
+        // Counted in the site's visitor reports (site.js).
+        if (window.twelveTrack) window.twelveTrack("replay", { sheet: cfg.path || "" });
         root.classList.add("drawn");
         root.getBoundingClientRect();
         root.classList.remove("drawn");

@@ -67,6 +67,55 @@
     return;
   }
 
+  // ---- Visitor counts (Google Analytics) ----
+  // Counted only on the public site, never on this computer, and never in the still views other
+  // tools take (a shared-link picture, a poster view, a film). Visitors in Europe, where the law
+  // asks for it, are counted only after they say yes in a small box (cookieBox). Everyone else is
+  // counted unless they say no under "Cookie settings" (the About page, and the foot of the home
+  // page). The choice is kept in this browser. Nothing is used for ads, so those settings stay off.
+  const GA_ID = "G-LVEHE07NN8", OFF = "ga-disable-" + GA_ID, CHOICE = "twelve-cookies";
+  const counting = !onThisComputer && !["card", "poster", "film"].some(k => params.has(k));
+  const readChoice = () => { try { return localStorage.getItem(CHOICE); } catch (e) { return null; } };
+  const saveChoice = v => { try { localStorage.setItem(CHOICE, v); } catch (e) { /* kept for this visit only */ } };
+  // Europe is judged by the browser's time zone, since a page with no server cannot look up a country.
+  const zone = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } })();
+  const inEurope = /^Europe\//.test(zone) || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(zone);
+  let gaLoaded = false;
+  const startCounting = () => {
+    if (!counting) return;
+    window[OFF] = false;
+    if (gaLoaded) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID);
+    const tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.append(tag);
+  };
+  // Saying no stops the counting at once and clears the cookies it set.
+  const stopCounting = () => {
+    window[OFF] = true;
+    const domain = location.hostname.replace(/^www\./, "");
+    document.cookie.split(";").map(c => c.split("=")[0].trim()).filter(n => /^_ga/.test(n)).forEach(n => {
+      document.cookie = n + "=; Max-Age=0; path=/; domain=." + domain;
+      document.cookie = n + "=; Max-Age=0; path=/";
+    });
+  };
+  // An event the reports can count, like a print (twelve.js uses it too). Nothing is sent unless
+  // counting is on.
+  window.twelveTrack = (name, detail) => { if (gaLoaded && !window[OFF]) window.gtag("event", name, detail || {}); };
+  const sheetName = here ? here.slug : location.pathname.includes("/about/") ? "about" : "home";
+  if (readChoice() === "granted" || (readChoice() === null && !inEurope)) startCounting();
+  // Every print: the Print button, Ctrl+P, a print link, or a poster's Print or Save PDF.
+  addEventListener("beforeprint", () => {
+    const d = document.documentElement.dataset;
+    window.twelveTrack("print", { sheet: sheetName, view: d.view || "", level: d.level || "", ink: d.ink || "", paper: d.poster || "letter" });
+  });
+
   document.addEventListener("DOMContentLoaded", () => {
     // ---- The navigation bar ----
     const make = (tag, attrs, ...kids) => {
@@ -118,7 +167,49 @@
     // The sheet, ink, level and keep choices in a link are read by twelve.js once the sheet is drawn.
 
     sheetZoom();
+
+    // The cookie question: asked of visitors in Europe until they answer, and of anyone who opens
+    // "Cookie settings".
+    if (counting && inEurope && readChoice() === null) cookieBox();
+    document.addEventListener("click", e => {
+      if (!e.target.closest || !e.target.closest("[data-cookie-settings]")) return;
+      e.preventDefault();
+      cookieBox();
+    });
   });
+
+  // ---- The cookie question ----
+  // A small box in the bottom corner, with Accept and Decline given the same weight.
+  function cookieBox() {
+    let box = document.querySelector(".cookie-box");
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "cookie-box";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-label", "Cookies");
+      const text = document.createElement("p");
+      const more = document.createElement("a");
+      more.href = link("about/") + "#privacy";
+      more.textContent = "Privacy";
+      text.append("Twelve Boxes uses Google Analytics cookies to count visits and see which sheets get printed. Nothing is used for ads. Is that all right? ", more);
+      const answers = document.createElement("div");
+      answers.className = "cookie-answers";
+      [["Accept", "granted"], ["Decline", "denied"]].forEach(([label, value]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = label;
+        btn.addEventListener("click", () => {
+          saveChoice(value);
+          if (value === "granted") startCounting(); else stopCounting();
+          box.hidden = true;
+        });
+        answers.append(btn);
+      });
+      box.append(text, answers);
+      document.body.append(box);
+    }
+    box.hidden = false;
+  }
 
   // ---- The sheet zooms, and the page stays put ----
   // Only the drawing zooms, inside its frame, so the navigation and controls stay where they are.
@@ -204,6 +295,7 @@
       current.enter();
       history.pushState({ explore: true }, "");
       if (root.requestFullscreen) root.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+      window.twelveTrack("full_screen", { sheet: sheetName });
     });
     close.addEventListener("click", leave);
     addEventListener("popstate", exit);
@@ -256,6 +348,7 @@
     noteCard.querySelector("b").hidden = !name;
     noteCard.querySelector("p").textContent = note;
     noteCard.hidden = false;
+    window.twelveTrack("note_open", { sheet: sheetName, item: name.slice(0, 100) });
   }
   function hideNote() { if (noteCard) noteCard.hidden = true; }
   // The part of the sheet with a note at a point on the screen. A finger is wider than a word, so
@@ -289,7 +382,10 @@
       const b = canvas.getBoundingClientRect();
       return { px: touch.clientX - b.left, py: touch.clientY - b.top };
     };
+    // The first zoom on each visit is counted, to see how many people zoom at all.
+    let zoomCounted = false;
     const show = () => {
+      if (s > 1 && !zoomCounted) { zoomCounted = true; window.twelveTrack("zoom", { sheet: sheetName }); }
       const moved = s > 1 || x || y;
       svg.style.transform = !moved ? "" : sharp ? `translate(${x}px, ${y}px)` : `translate(${x}px, ${y}px) scale(${s})`;
       canvas.classList.toggle("zoomed", s > 1);

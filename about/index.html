@@ -44,6 +44,11 @@
   a:hover { text-decoration-thickness: 2px; }
   a:focus-visible { outline: 2px solid var(--c2); outline-offset: 3px; }
   .mail { font-family: var(--sans); font-size: 18px; font-weight: 600; letter-spacing: .02em; }
+  /* "Cookie settings" opens the cookie question (site.js). It is a button that looks like a link. */
+  .linkish { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; font-family: var(--sans); font-size: 15px; font-weight: 600;
+    letter-spacing: .02em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .linkish:hover { text-decoration-thickness: 2px; }
+  .linkish:focus-visible { outline: 2px solid var(--c2); outline-offset: 3px; }
 
   @media (max-width: 720px) {
     .intro { padding: 40px 0 30px; }
@@ -71,9 +76,9 @@
   <section class="part">
     <h2>Sources</h2>
     <div>
-      <p>Bible quotations are from the English Standard Version (ESV). A quotation in a hover note gives its reference with “ESV” after it.</p>
+      <p>Bible quotations are from the English Standard Version (ESV). A quotation in a note gives its reference with “ESV” after it.</p>
       <p>Dates follow the ESV Study Bible. Where a date or a detail is disputed, the sheets follow the ESV Study Bible’s view. For example, the exodus is dated 1446 BC, counted back from 1 Kings 6:1.</p>
-      <p>A tilde (~) on a sheet marks a number that is approximate. On screen, the hover notes give the verses behind each item.</p>
+      <p>A tilde (~) on a sheet marks a number that is approximate. On screen, a click or a tap on an item shows its note, with the verses behind it.</p>
     </div>
   </section>
 
@@ -91,6 +96,16 @@
     <div>
       <p>The sheets are free to print, copy and share. Please do not sell them.</p>
       <p>Print on letter paper at 100% scale, and each sheet fits one page. The Print menu on every sheet also makes posters, from 11 × 17 to 36 × 48, as an image or a PDF.</p>
+    </div>
+  </section>
+
+  <section class="part" id="privacy">
+    <h2>Privacy</h2>
+    <div>
+      <p>Twelve Boxes uses Google Analytics to count visits and to see which sheets are printed, saved and explored. It does not collect your name or email address, and nothing is used for advertising.</p>
+      <p>In Europe, the site asks first and counts your visit only if you say yes. Everywhere else, it counts visits unless you say no. Your choice is kept in your browser, and you can change it at any time.</p>
+      <p><button type="button" class="linkish" data-cookie-settings>Cookie settings</button></p>
+      <p class="note">Google Analytics keeps this data for 14 months.</p>
     </div>
   </section>
 
