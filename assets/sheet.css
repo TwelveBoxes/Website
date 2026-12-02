@@ -422,6 +422,13 @@ stop.s1 { stop-color: var(--c1); } stop.s2 { stop-color: var(--c2); } stop.s3 { 
 .role { font-family: var(--serif); font-style: italic; font-size: 9px; fill: var(--ink3); text-anchor: middle; }
 .cov { font-family: var(--serif); font-style: italic; font-size: 10px; fill: var(--ink2); }
 .covstar { fill: var(--ink); }
+/* A find outside the Bible (twelve.js, "finds"): a small spade after the name it confirms, with
+   its key at the foot of the sheet. The blank sheet leaves them out, like the names they follow. */
+.find-handle { fill: none; stroke: var(--ink2); stroke-width: 1.1; stroke-linecap: round; }
+.find-blade { fill: var(--ink2); }
+.find-hit { fill: transparent; stroke: none; }
+@media print { .find-hit { display: none; } }
+svg.blank .find, svg.blank .find-key { visibility: hidden; }
 .covstar.open { fill: var(--paper); stroke: var(--ink); stroke-width: .75; stroke-linejoin: round; }
 .side { font-family: var(--serif); font-style: italic; font-size: 12.5px; }
 .note { font-family: var(--serif); font-style: italic; font-size: 11px; fill: var(--ink3); }

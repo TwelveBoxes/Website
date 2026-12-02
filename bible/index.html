@@ -193,6 +193,11 @@
       rh: 259,
       y: { high: 104, low: 118, dates: 142, place: 151, story: 168, writ: 212 },
       shelf: [],
+      // Finds outside the Bible: a small spade after the name a find confirms (twelve.js, "finds").
+      // The sheet's twelve finds are spread over rows II to IV. Earlier times left few named records.
+      finds: [
+        { at: "Judges", name: "Merneptah Stele", tip: "Found in Egypt in 1896, from about 1208 BC, in the days of the judges. Pharaoh Merneptah boasts that \"Israel is laid waste\". It is the oldest mention of Israel outside the Bible, already a people in Canaan. It is kept in the Egyptian Museum in Cairo." }
+      ],
       heads: ["Joshua's conquest, in order", "The 12 judges", "Poetry books"],
       // The poetry books are books (level 3). The cities and the judges are details.
       listLevels: [4, 4, 3],
@@ -381,6 +386,17 @@
       rh: 339,
       y: { high: 136, low: 150, dates: 170, place: 191, story: 205, kings: 243, writ: 259 },
       lanePitch: 14,
+      // Finds outside the Bible (see row II). "count" is how many finds one spade stands for.
+      finds: [
+        { at: "Ahab, Elijah", before: true, name: "Mesha Stele", tip: "Found in 1868 east of the Dead Sea, from about 840 BC. Mesha, king of Moab, paid tribute to Ahab and rebelled when Ahab died (2 Kings 3:4-5). On this stone Mesha tells of that revolt. He names Omri, Ahab's father, as the king of Israel who held Moab down, says Moab broke free in his son's days, and names the LORD, Israel's God. It is kept in the Louvre in Paris." },
+        { at: "Jehu", count: 2, name: "Black Obelisk and Tel Dan Stele", tip: "The Black Obelisk of Shalmaneser III of Assyria, found in 1846, shows Jehu, or his envoy, bowing with tribute in 841 BC. It is the only picture of an Israelite king, and it is kept in the British Museum. The Tel Dan Stele, found in northern Israel in 1993, has an Aramean king boasting that he killed the king of Israel and the king of the \"House of David\" (2 Kings 9:14-28). It is the oldest mention of David outside the Bible, and it is kept in the Israel Museum." },
+        { at: "Jerusalem spared", count: 2, name: "Sennacherib's Prism and Hezekiah's seal", tip: "Sennacherib's own record of 701 BC says he shut Hezekiah up in Jerusalem \"like a bird in a cage\". It lists the cities he took, and Jerusalem is not one of them (2 Kings 18:13 to 19:36). Copies are kept in the British Museum, in Chicago and in Jerusalem. A clay seal impression found in Jerusalem in 2009 reads \"Belonging to Hezekiah son of Ahaz, king of Judah\" (2 Kings 18:1)." },
+        { at: "Law found", before: true, name: "Ketef Hinnom silver scrolls", tip: "Two tiny rolled-up silver scrolls found in a tomb outside Jerusalem in 1979, from about 600 BC, near the time the Book of the Law is found. They carry the priestly blessing, \"The LORD bless you and keep you\" (Numbers 6:24-26 ESV). They are the oldest known copy of words from the Bible, and they are kept in the Israel Museum." },
+        { at: "Ezekiel", before: true, dx: -5, dy: 1, count: 2, name: "Babylonian Chronicle and Jehoiachin's rations", tip: "Ezekiel is taken to Babylon in 597 BC with King Jehoiachin, who had reigned only three months (2 Kings 24:8-16; Ezekiel 1:2). A Babylonian Chronicle tablet records Nebuchadnezzar taking Jerusalem that year and setting up a king of his own choice: Jehoiachin's uncle Zedekiah, Judah's last king (2 Kings 24:17). Ration tablets from Babylon still call the captive \"Jehoiachin, king of Judah\", and list oil for him and his sons. The chronicle is kept in the British Museum, and the ration tablets in Berlin." },
+        { at: "Jeremiah", before: true, dx: -5, name: "Seals of Jeremiah's officials", tip: "Clay seal impressions of Jehucal son of Shelemiah and Gedaliah son of Pashhur, found in the City of David in 2005 and 2008. Both men are among the officials who have Jeremiah thrown into a muddy cistern (Jeremiah 38:1-6)." },
+        { at: "Cyrus 539, Darius 522", before: true, name: "Cyrus Cylinder", tip: "Found in Babylon in 1879. Cyrus tells how he took Babylon in 539 BC and sent conquered peoples home to rebuild their temples, the same thing Ezra 1:1-4 says he did for the Jews. It is kept in the British Museum." },
+        { at: "430 silent years (Persia, Greece, Rome)", before: true, name: "Dead Sea Scrolls", tip: "Found in caves near Qumran from 1947. They hold copies of every Old Testament book except Esther, made from about 250 BC to AD 68. The Great Isaiah Scroll, from about 125 BC, is about 1,000 years older than the copies known before it. Most are kept in the Israel Museum in Jerusalem." }
+      ],
       // The minor prophets' margin label also gives their count across the three boxes, 4 + 3 + 5 = 12,
       // in place of a "4 of 12" tag in each box.
       shelf: [{ text: "kings of Judah", dy: 253, level: 4 }, { text: "minor prophets", lane: 0.5 }, { text: "4 + 3 + 5 = 12", lane: 1.4, tip: "The twelve minor prophets: Jonah, Amos, Hosea and Micah in box 7; Nahum, Zephaniah and Habakkuk in box 8; Obadiah, Haggai, Zechariah, Joel and Malachi in box 9." }, { text: "major prophets", lane: 3 }, { text: "all to Judah", lane: 3.9, tip: "Every major prophet speaks to Judah. Isaiah and Jeremiah prophesy in Jerusalem, Lamentations mourns its fall, and Ezekiel and Daniel are among Judah's exiles in Babylon (Isaiah 1:1; Jeremiah 1:1-3; Ezekiel 1:1-3; Daniel 1:1-6)." }],
@@ -583,6 +599,12 @@
       rh: 325,
       y: { high: 88, low: 102, dates: 119, place: 125, story: 141, writ: 183 },
       pitch: 14.5,
+      // Finds outside the Bible (see row II).
+      finds: [
+        { at: "Cross", before: true, count: 2, name: "Pilate Stone and Caiaphas's bone box", tip: "A stone found at Caesarea in 1961 names \"Pontius Pilate, prefect of Judea\" (Luke 23:1). A bone box found in Jerusalem in 1990 is carved \"Joseph son of Caiaphas\", the high priest at Jesus' trial (Matthew 26:57). Both are kept in the Israel Museum." },
+        { at: "temple falls", before: true, name: "Arch of Titus", tip: "A victory arch in Rome, built about AD 81. Its carving shows Roman soldiers carrying the temple's lampstand and other treasures after Jerusalem fell in AD 70, as Jesus foretold (Luke 21:6). It still stands in Rome, a short walk from the Colosseum." },
+        { at: "Paul", name: "Gallio inscription", tip: "A letter of Emperor Claudius carved in stone at Delphi, Greece, names Gallio as proconsul of Achaia in about AD 51 to 52. Paul stands before Gallio in Corinth on his second journey (Acts 18:12), so this stone helps date Paul's life." }
+      ],
       // Each box's bottom shelf holds something different, so each box names its own shelf.
       // Box 12 has a second shelf, for the letters by other writers.
       shelf: [],
@@ -668,6 +690,7 @@
       // The 40 days from the resurrection to the ascension sit over the line between their dots,
       // since the dates line below holds the year 33.
       durs: [{ a: 276, at: "30", b: 364, text: "3 years", tip: "From his baptism in about 30 AD to the cross in 33 AD. John names three Passovers in his ministry (John 2:13; 6:4; 11:55)." },
+        { a: 482, b: 530, rise: 28, text: "3 days", tip: "Jesus dies on the cross and is raised on the third day (Luke 24:7; 1 Corinthians 15:4)." },
         { a: 530, b: 612, rise: 28, text: "40 days", tip: "After his resurrection Jesus appears to the apostles over 40 days, then is taken up into heaven (Acts 1:3, 9)." }],
       places: [
         { x0: 110, x1: 166, label: "Bethlehem", tip: "Jesus is born in Bethlehem, the town of David (Luke 2:4-7)." },

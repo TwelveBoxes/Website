@@ -60,7 +60,7 @@
   // or sheet.css that changes how that sheet looks. Set the date part to today, and the last part
   // to the next number for that day (2026.11.30.1, 2026.11.30.2, then 2026.12.1.1 the next day).
   const VERSIONS = {
-    bible: "2026.12.2.1",
+    bible: "2026.12.2.2",
     history: "2026.12.1.1",
     gospels: "2026.12.1.4",
     church: "2026.12.1.3",
@@ -743,6 +743,17 @@
         pts.push((cx + rr * Math.cos(a)).toFixed(2) + " " + (cy + rr * Math.sin(a)).toFixed(2));
       }
       titled(add(g, "path", { class: "covstar" + (open ? " open" : ""), d: "M" + pts.join(" L") + " Z" }), tip);
+    };
+    // A find outside the Bible: a small spade centered on (cx, cy), with a note headed by the
+    // find's name ("data-name", read by site.js).
+    const spade = (g, cx, cy, name, tip) => {
+      const s = titled(add(g, "g", name ? { class: "find", "data-name": name } : { class: "find" }), tip);
+      // The spade is small, so a find with a note gets a larger, unseen area to tap or click
+      // ("find-hit"). It stops just short of the name before it, and is left out of a print.
+      if (name) s.appendChild(el("rect", { class: "find-hit", x: cx - 5, y: cy - 8, width: 12, height: 16 }));
+      s.appendChild(el("path", { class: "find-handle", d: `M${cx - 2.2} ${cy - 4.6} H${cx + 2.2} M${cx} ${cy - 4.6} V${cy - 0.6}` }));
+      s.appendChild(el("path", { class: "find-blade", d: `M${cx - 2.7} ${cy - 0.9} H${cx + 2.7} V${cy + 2} Q${cx + 2.7} ${cy + 4.4} ${cx} ${cy + 5.2} Q${cx - 2.7} ${cy + 4.4} ${cx - 2.7} ${cy + 2} Z` }));
+      return s;
     };
     // A covenant is one group with one note, so its star, its name and its sign all show the same
     // note, headed with the covenant's name ("data-name", read by site.js). The group moves as one
@@ -1443,7 +1454,28 @@
         // A covenant can sit higher than the name ("covLift"), clear of what runs under it.
         if (m.cov) covenant(over, nameX + measure(svg, "mark-name", m.name) + 10, nameY - (m.covLift || 0), m.cov, m.covOpen, m.covTip);
       });
+
+      // ---- Finds outside the Bible ("finds") ----
+      // A small spade right after a name in the row, like Jehu's, where something found outside the
+      // Bible names that person or event: here, the Black Obelisk and the Tel Dan Stele. "at" is the
+      // name's words as they stand in the row, drawn last so every name is in place. The spade can
+      // go before the name ("before") and be nudged ("dx", "dy"). Its note says what was found,
+      // when, where, and where it is kept. Finds are details (level 4).
+      const ownWords = t => [...t.childNodes].filter(c => c.nodeType === 3).map(c => c.textContent).join("").trim();
+      (r.finds || []).forEach(f => {
+        LV = 4;
+        const label = [...rowG.querySelectorAll("text")].find(t => ownWords(t) === f.at);
+        if (!label) { console.warn("twelve: no name for a find", f.at); return; }
+        const b = label.getBBox();
+        spade(over, (f.before ? b.x - 6 : b.x + b.width + 6) + (f.dx || 0), b.y + b.height / 2 + (f.dy || 0), f.name, f.tip);
+      });
     });
+    // The key to the spades, at the foot of the sheet on the left, when the page has any.
+    if (rows.some(r => r.finds && r.finds.length)) {
+      const fy = rowTop(rows.length) - GAP + FOOT - 3.5, key = add(svg.querySelector("g.mast") || svg, "g", { class: "find-key sheet-only" });
+      spade(key, PX + 3, fy - 3.4);
+      T(key, "mast-meta", PX + 11, fy, "FOUND OUTSIDE THE BIBLE (" + rows.reduce((n, r) => n + (r.finds || []).reduce((m, f) => m + (f.count || 1), 0), 0) + " FINDS)", "start");
+    }
 
     // ---- On screen the line draws itself in, from its beginning to its end ----
     // One piece starts when the piece before it ends: the first row's line, its turn and its return,
@@ -1493,7 +1525,7 @@
     const set = (node, cls, t) => { node.classList.add(cls); node.style.setProperty("--a", Math.max(0, t).toFixed(3) + "s"); };
     // A good king's check mark comes in with his name, and a letter's numbered mark with the
     // letters beside it (a-wake), not before them.
-    const POP = ".mark, .mark-halo, .mark-num, .station, .ndot, .covstar, .arrow, .tick, .branch-end";
+    const POP = ".mark, .mark-halo, .mark-num, .station, .ndot, .covstar, .find, .arrow, .tick, .branch-end";
     const RISE = ".person, .role, .cap, .cov, .covenant, .note, .side, .emp, .end-note, .person-lead, .leader, .rulers";
     const HEADING = ".tilebar, .box-num, .box-title, .dwell, .house, .strike, .badge";
     svg.querySelectorAll(":scope > g.row").forEach((rowG, i) => {
