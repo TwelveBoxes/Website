@@ -60,7 +60,7 @@
   // or sheet.css that changes how that sheet looks. Set the date part to today, and the last part
   // to the next number for that day (2026.11.30.1, 2026.11.30.2, then 2026.12.1.1 the next day).
   const VERSIONS = {
-    bible: "2026.12.1.12",
+    bible: "2026.12.2.1",
     history: "2026.12.1.1",
     gospels: "2026.12.1.4",
     church: "2026.12.1.3",
@@ -735,17 +735,24 @@
       add(g, "path", { class: "house " + kind, d: `M${x} ${baseY} v-6.5 l6 -5 l6 5 v6.5 z` });
       if (kind === "loss") add(g, "path", { class: "strike", d: `M${x - 2} ${baseY + 1.5} L${x + 14} ${baseY - 12}` });
     };
-    // A covenant: a star, then its name. A hollow star is a covenant that is promised and not yet made.
-    const covenant = (g, x, y, text, open, anchor, tip) => {
-      const total = 12 + measure(svg, "cov", text);
-      const x0 = anchor === "start" ? x : x - total / 2;
-      const cx = x0 + 4.5, cy = y - 3.6, pts = [];
+    // A covenant's star, centered on (cx, cy). A hollow star is a covenant that is promised and not yet made.
+    const star = (g, cx, cy, open, tip) => {
+      const pts = [];
       for (let n = 0; n < 10; n++) {
         const a = -Math.PI / 2 + n * Math.PI / 5, rr = n % 2 ? 2 : 4.8;
         pts.push((cx + rr * Math.cos(a)).toFixed(2) + " " + (cy + rr * Math.sin(a)).toFixed(2));
       }
-      add(g, "path", { class: "covstar" + (open ? " open" : ""), d: "M" + pts.join(" L") + " Z" });
-      titled(T(g, "cov", x0 + 12, y, text, "start"), tip);
+      titled(add(g, "path", { class: "covstar" + (open ? " open" : ""), d: "M" + pts.join(" L") + " Z" }), tip);
+    };
+    // A covenant is one group with one note, so its star, its name and its sign all show the same
+    // note, headed with the covenant's name ("data-name", read by site.js). The group moves as one
+    // as the sheet draws itself in (".covenant" in RISE).
+    const covGroup = (g, name, tip) => titled(add(g, "g", { class: "covenant", "data-name": name }), tip);
+    // A covenant after a big name: a star, then the covenant's name.
+    const covenant = (g, x, y, text, open, tip) => {
+      const c = covGroup(g, text, tip);
+      star(c, x + 4.5, y - 3.6, open);
+      T(c, "cov", x + 12, y, text, "start");
     };
     // A small numbered circle on the line: one member of a trio.
     const ndot = (g, x, y, n, tipText) => {
@@ -1078,13 +1085,17 @@
         // with a thin line up to it from its dot, so neighbors can take different heights.
         const lift = p.raise === true ? 1 : p.raise || 0;
         if (lift) add(over, "path", { class: "person-lead", d: `M${x} ${py - 4.5} V${ly - 9.5 - 14 * lift}` });
-        if (p.name) titled(T(over, "person", lx, ly - 12 - 14 * lift, p.name), p.tip);
-        // A covenant's sign ("covSign"), like the rainbow, goes on its own line under the covenant,
-        // which then moves up a line.
-        if (p.cov) covenant(over, x, py - 26 - (p.covSign ? 11 : 0), p.cov, false, "middle", p.covTip);
-        if (p.cov && p.covSign) {
-          const total = 12 + measure(svg, "cov", p.cov);
-          titled(T(over, "cov", x - total / 2 + 12 + (total - 12) / 2, py - 25, p.covSign, "middle"), p.covTip);
+        const nameY = ly - 12 - 14 * lift;
+        if (p.name) titled(T(over, "person", lx, nameY, p.name), p.tip);
+        // A covenant made at an event ("cov"): its star sits right over the event's name, so it is
+        // plain which event it belongs to, and the covenant's name goes above the star. A sign
+        // ("covSign"), like the rainbow, goes between them, and the covenant's name moves up a line.
+        if (p.cov) {
+          const c = covGroup(over, p.cov, p.covTip);
+          star(c, lx, nameY - 15, false);
+          let cy = nameY - 23.5;
+          if (p.covSign) { T(c, "cov", lx, cy, p.covSign, "middle"); cy -= 11; }
+          T(c, "cov", lx, cy, p.cov, "middle");
         }
         // The date and the role share the person's hover note. A date can also sit a little apart
         // from its dot ("dateX"), where two dates are close. The role sits over the name.
@@ -1430,7 +1441,7 @@
         if (m.n) titled(T(over, "mark-num", x, my + 3.8, String(m.n)), m.tip);
         if (m.date) titled(T(base, "date", edge ? x + 3 : x, top + r.y.dates, m.date, edge ? "start" : null), m.tip);
         // A covenant can sit higher than the name ("covLift"), clear of what runs under it.
-        if (m.cov) covenant(over, nameX + measure(svg, "mark-name", m.name) + 10, nameY - (m.covLift || 0), m.cov, m.covOpen, "start", m.covTip);
+        if (m.cov) covenant(over, nameX + measure(svg, "mark-name", m.name) + 10, nameY - (m.covLift || 0), m.cov, m.covOpen, m.covTip);
       });
     });
 
@@ -1483,7 +1494,7 @@
     // A good king's check mark comes in with his name, and a letter's numbered mark with the
     // letters beside it (a-wake), not before them.
     const POP = ".mark, .mark-halo, .mark-num, .station, .ndot, .covstar, .arrow, .tick, .branch-end";
-    const RISE = ".person, .role, .cap, .cov, .note, .side, .emp, .end-note, .person-lead, .leader, .rulers";
+    const RISE = ".person, .role, .cap, .cov, .covenant, .note, .side, .emp, .end-note, .person-lead, .leader, .rulers";
     const HEADING = ".tilebar, .box-num, .box-title, .dwell, .house, .strike, .badge";
     svg.querySelectorAll(":scope > g.row").forEach((rowG, i) => {
       const p = pieces[i];

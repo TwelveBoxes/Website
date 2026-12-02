@@ -318,7 +318,10 @@ svg { width: 100%; min-width: 820px; height: auto; display: block; }
 .era { font-size: .8em; letter-spacing: .06em; }
 
 /* Every label has a paper-colored edge, so it stays readable where it crosses a line. */
-svg text { font-family: var(--sans); font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+/* Text is drawn at its exact size ("geometricPrecision"). Otherwise a phone rounds the tiny size of
+   a whole sheet on its screen, the words measure a little wider than they draw once zoomed in, and
+   anything placed after them, like a check mark, drifts away from them. */
+svg text { font-family: var(--sans); font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; text-rendering: geometricPrecision; }
 /* Weights. Ordinary words are a step heavier than regular (500), which holds up in print and
    light on dark. Every display word is Bodoni Moda at 500, with the sturdier shapes the font draws
    for smaller sizes ("opsz" 16), so its thin strokes keep their presence at any size. */

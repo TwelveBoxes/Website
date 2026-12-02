@@ -232,7 +232,7 @@
       // Safari on the iPhone ignores that setting, so its own pinch gesture on the page is stopped here.
       ["gesturestart", "gesturechange"].forEach(type => document.addEventListener(type, e => e.preventDefault()));
       document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
-      hint.append("Pinch or double-tap to zoom.", document.createElement("br"), "Tap a name to read its note.");
+      hint.append("Tap the sheet to open it full screen.", document.createElement("br"), "Pinch to zoom, then tap a name for its note.");
     } else {
       const mac = /Mac|iPhone|iPad/.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform);
       hint.append((mac ? "⌘" : "Ctrl") + " + scroll or double-click to zoom.", document.createElement("br"), "Click a name to read its note.");
@@ -298,6 +298,8 @@
       window.twelveTrack("full_screen", { sheet: sheetName });
     });
     close.addEventListener("click", leave);
+    // On a phone, a tap on the sheet before it is zoomed opens full screen (zoomable).
+    openFull = () => open.click();
     addEventListener("popstate", exit);
     // Leaving the browser's full screen some other way (Esc, a swipe, or the back button on
     // Android) closes the sheet's full screen too.
@@ -315,6 +317,8 @@
   // with its × button, with Esc, or with the next touch or click anywhere else.
   // A part's note: its <title>, or the <desc> it moves into so it gives no tooltip (zoomable).
   const NOTE = ":scope > title, :scope > desc.note";
+  // Opens full screen, once the page has the button for it (fullScreen).
+  let openFull = null;
   let noteCard = null;
   function showNote(node) {
     if (!noteCard) {
@@ -337,13 +341,22 @@
         if (e.key === "Escape" && !noteCard.hidden) { hideNote(); e.stopImmediatePropagation(); }
       }, true);
     }
-    // The card's heading is the words shown on the sheet, and its text is the note.
-    // A name in a list keeps the comma after it on the sheet, so that is left off. A note that
-    // starts with the name ("Deborah. A prophetess.") drops it, since the heading shows it.
-    const name = [...node.childNodes].filter(c => c.nodeName !== "title" && c.nodeName !== "desc").map(c => c.textContent).join(" ")
-      .replace(/\s+/g, " ").replace(/[\s,;:.]+$/, "").trim();
+    // The card's heading is the name the sheet gives the part ("data-name", like a covenant's), or
+    // else the words shown on it. Those are read a piece at a time, so a name and a year drawn
+    // apart keep a space between them ("Joel 500"). A name in a list keeps the comma after it on
+    // the sheet, so that is left off.
+    const words = [];
+    const walk = n => n.childNodes.forEach(c => {
+      if (c.nodeType === 3) words.push(c.textContent);
+      else if (c.nodeType === 1 && c.nodeName !== "title" && c.nodeName !== "desc") { words.push(" "); walk(c); words.push(" "); }
+    });
+    walk(node);
+    let name = node.getAttribute("data-name") || words.join("").replace(/\s+/g, " ").replace(/[\s,;:.]+$/, "").trim();
     let note = node.querySelector(NOTE).textContent.trim();
-    if (name && note.startsWith(name) && /^[.:]\s/.test(note.slice(name.length))) note = note.slice(name.length + 1).trim();
+    // A note that starts with the name ("Joel. To Judah ...") leaves it off, since the heading
+    // shows it, and the heading becomes just that name ("Joel", not "Joel 500").
+    const lead = note.match(/^([^.:]{1,60})[.:]\s+/);
+    if (lead && name.startsWith(lead[1])) { name = lead[1]; note = note.slice(lead[0].length); }
     noteCard.querySelector("b").textContent = name;
     noteCard.querySelector("b").hidden = !name;
     noteCard.querySelector("p").textContent = note;
@@ -548,9 +561,15 @@
         lastTap = 0;
       } else {
         lastTap = now;
-        // One tap shows the note under it, once it is clear that no second tap is coming.
+        // One tap, once it is clear that no second tap is coming: on the page, before the sheet is
+        // zoomed, it opens full screen, since the sheet is too small there to tap one name. In full
+        // screen, or once zoomed, it shows the note under it.
         const { clientX, clientY } = touch;
-        noteTimer = setTimeout(() => { const n = noteAt(clientX, clientY, svg); if (n) showNote(n); else hideNote(); }, 320);
+        noteTimer = setTimeout(() => {
+          if (!fit && s <= 1 && openFull) { openFull(); return; }
+          const n = noteAt(clientX, clientY, svg);
+          if (n) showNote(n); else hideNote();
+        }, 320);
       }
     });
 
