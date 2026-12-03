@@ -60,7 +60,7 @@
   // or sheet.css that changes how that sheet looks. Set the date part to today, and the last part
   // to the next number for that day (2026.11.30.1, 2026.11.30.2, then 2026.12.1.1 the next day).
   const VERSIONS = {
-    bible: "2026.12.2.4",
+    bible: "2026.12.2.5",
     history: "2026.12.1.1",
     gospels: "2026.12.2.1",
     church: "2026.12.2.1",
@@ -1214,12 +1214,14 @@
       add(base, "path", { class: "placetick", d: [...placeTicks].map(x => `M${x} ${ply - 3.5} v7`).join(" ") });
 
       // ---- The powers that rule ("empires") ----
-      // A line just under the title shelf, from the first power's start, with a tick where each
-      // new power takes over. A name can sit off center ("lx"), and the rulers are named under it.
+      // A line just under the title shelf, from the first power's start to the end of the row. A
+      // tick at each end shows it is a span of time, and a tick marks where each new power takes
+      // over. A name can sit off center ("lx"), and the rulers are named under it.
       if (r.empires) {
         LV = 4;
-        const ey = top + 60;
-        add(base, "path", { class: "empline", d: `M${X(r.empires.parts[0].x0)} ${ey} H${GX1 - 4} ` + r.empires.parts.slice(1).map(p => `M${X(p.x0)} ${ey - 4} v8`).join(" ") });
+        const ey = top + 60, ex0 = X(r.empires.parts[0].x0), ex1 = GX1 - 4;
+        const ticks = [ex0, ...r.empires.parts.slice(1).map(p => X(p.x0)), ex1];
+        add(base, "path", { class: "empline", d: `M${ex0} ${ey} H${ex1} ` + ticks.map(x => `M${x} ${ey - 4} v8`).join(" ") });
         r.empires.parts.forEach(p => {
           titled(T(over, "emp", p.lx != null ? X(p.lx) : (X(p.x0) + X(p.x1)) / 2, ey + 3, p.label.toUpperCase()), p.labelTip || (p.note ? null : p.tip));
           if (p.note) titled(T(over, "emp", X(p.nx), ey + 3, p.note.toUpperCase()), p.tip);

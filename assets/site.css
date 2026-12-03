@@ -139,6 +139,11 @@ html { scrollbar-gutter: stable; }
 :root:not(.touch) .canvas:not(.dragging) svg :is(:has(> title), :has(> desc.note)) { cursor: pointer; }
 .touch .canvas { overflow: hidden; touch-action: pan-y; }
 .touch .canvas.zoomed { touch-action: none; }
+/* On a touch screen a double tap never zooms the page itself, only the sheet (site.js). */
+:root.touch { touch-action: manipulation; }
+/* If the page itself has been zoomed anyway, the sheet lets a pinch through to the page, in full
+   screen too, so the page can always be zoomed back out (site.js). */
+:root.page-zoomed .canvas { touch-action: manipulation !important; }
 .zoom-hint { margin: -4px 0 10px; font-size: 11px; letter-spacing: .04em; text-align: right; opacity: .6; }
 /* "Whole sheet", in the frame's top right corner while the drawing is zoomed. */
 .fitbtn { display: none; position: absolute; z-index: 2; top: 10px; right: 10px; padding: 8px 14px; border: 0; border-radius: 999px;

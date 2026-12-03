@@ -211,6 +211,9 @@
     box.hidden = false;
   }
 
+  // Whether the page itself is zoomed in by the browser, not just the sheet inside it.
+  function pageZoomed() { return !!window.visualViewport && visualViewport.scale > 1.01; }
+
   // ---- The sheet zooms, and the page stays put ----
   // Only the drawing zooms, inside its frame, so the navigation and controls stay where they are.
   // On a touch screen: pinch to zoom, one finger moves around a zoomed drawing, and a double tap
@@ -237,9 +240,15 @@
       document.documentElement.classList.add("touch");
       const viewport = document.querySelector('meta[name="viewport"]');
       if (viewport) viewport.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1");
-      // Safari on the iPhone ignores that setting, so its own pinch gesture on the page is stopped here.
-      ["gesturestart", "gesturechange"].forEach(type => document.addEventListener(type, e => e.preventDefault()));
-      document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+      // Safari on the iPhone ignores that setting, so its own pinch gesture on the page is stopped
+      // here, and site.css stops its double tap. If the page has been zoomed anyway (and a reload
+      // brings the old zoom back), a pinch is let through, so the page can always be zoomed back out.
+      ["gesturestart", "gesturechange"].forEach(type => document.addEventListener(type, e => { if (!pageZoomed()) e.preventDefault(); }));
+      document.addEventListener("touchmove", e => { if (e.touches.length > 1 && !pageZoomed()) e.preventDefault(); }, { passive: false });
+      // While it is zoomed, the sheet lets a pinch through to the page too (site.css, zoomable).
+      const markZoom = () => document.documentElement.classList.toggle("page-zoomed", pageZoomed());
+      if (window.visualViewport) visualViewport.addEventListener("resize", markZoom);
+      markZoom();
       hint.append("Tap the sheet to open it full screen.", document.createElement("br"),
         either("Pinch to zoom, then tap a name for its note.", "Pinch to zoom, then tap a blank to fill it in."));
     } else {
@@ -724,7 +733,8 @@
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !fit && s > 1) whole(); });
 
     canvas.addEventListener("touchstart", e => {
-      if (onFitBtn(e)) { tap = null; return; }
+      // While the page itself is zoomed, fingers zoom and move the page, so it can be zoomed back out.
+      if (onFitBtn(e) || pageZoomed()) { tap = null; pinch = null; pan = null; return; }
       // A tap is one finger, down and up quickly without moving. Anything else is not a tap.
       tap = e.touches.length === 1 ? { ...at(e.touches[0]), t: Date.now() } : null;
       if (e.touches.length === 2) {
