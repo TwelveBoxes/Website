@@ -282,7 +282,8 @@
 
     // Full screen adds a step to the browser's history, so a phone's back button closes it instead
     // of leaving the page. Every way of closing it goes back through that step, once ("leaving").
-    let current = null, leaving = false;
+    // Closing it also closes the Find box (below), if it is open.
+    let current = null, leaving = false, hideFindBar = () => {};
     const exit = () => {
       leaving = false;
       if (!current) return;
@@ -290,6 +291,7 @@
       current = null;
       root.classList.remove("explore");
       hideNote();
+      hideFindBar();
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     };
     const leave = () => {
@@ -348,38 +350,65 @@
     const bar = document.createElement("form");
     bar.className = "find-bar";
     bar.hidden = true;
-    bar.innerHTML = '<input type="search" list="find-names" placeholder="Find a name, like Gideon" aria-label="Find a name on the sheet" autocomplete="off"><datalist id="find-names"></datalist><button type="submit">Find</button><button type="button" class="find-close" aria-label="Close">×</button>';
+    bar.innerHTML = '<input type="search" placeholder="Find a name, like Gideon" aria-label="Find a name on the sheet" autocomplete="off"><button type="submit">Find</button><button type="button" class="find-close" aria-label="Close">×</button><div class="find-list" hidden></div>';
     document.body.append(bar);
-    const input = bar.querySelector("input");
+    const input = bar.querySelector("input"), list = bar.querySelector(".find-list");
     const filled = canvases.find(c => c.classList.contains("filled")) || canvases[0];
+    // The parts of the filled sheet that carry a note, with their names. They are gathered the
+    // first time Find opens, from the notes themselves, which is quick even on a phone.
     let names = null;
     const gather = () => {
-      names = [...filled.querySelectorAll("svg *")].filter(n => n.querySelector(NOTE) && n.getBBox && n.getBBox().width > 0)
+      names = [...new Set([...filled.querySelectorAll("svg title, svg desc.note")].map(t => t.parentNode))]
+        .filter(n => n.ownerSVGElement && n.getBBox && n.getBBox().width > 0)
         .map(n => ({ node: n, name: noteParts(n).name })).filter(e => e.name);
-      const list = bar.querySelector("datalist");
-      [...new Set(names.map(e => e.name))].sort((a, b) => a.localeCompare(b)).forEach(n => list.append(Object.assign(document.createElement("option"), { value: n })));
     };
+    // The names that match what is typed: an exact name first, then a name that starts with the
+    // words, then one that holds them, and shorter names before longer ones.
+    const matches = q => {
+      const rank = n => { n = n.toLowerCase(); return n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : 9; };
+      return names.map(e => ({ e, r: rank(e.name) })).filter(x => x.r < 9)
+        .sort((a, b) => a.r - b.r || a.e.name.length - b.e.name.length || a.e.name.localeCompare(b.e.name));
+    };
+    // Up to six names that match are offered under the box as you type, and a tap on one finds it.
+    // Nothing is offered before the first letter, so a phone has no long list to show.
+    const offer = () => {
+      const q = input.value.trim().toLowerCase();
+      const seen = new Set(), picks = [];
+      if (q) for (const { e } of matches(q)) {
+        if (seen.has(e.name)) continue;
+        seen.add(e.name);
+        picks.push(e.name);
+        if (picks.length === 6) break;
+      }
+      list.replaceChildren(...picks.map(name => {
+        const b = Object.assign(document.createElement("button"), { type: "button", textContent: name });
+        b.addEventListener("click", () => { input.value = name; find(); });
+        return b;
+      }));
+      list.hidden = !picks.length;
+    };
+    const closeBar = () => { bar.hidden = true; list.hidden = true; };
+    hideFindBar = closeBar;
     const openBar = () => {
       if (!names) gather();
       bar.hidden = false;
       input.value = "";
       input.setCustomValidity("");
+      offer();
       input.focus();
     };
     findBtn.addEventListener("click", openBar);
     findFull.addEventListener("click", openBar);
-    bar.querySelector(".find-close").addEventListener("click", () => { bar.hidden = true; });
-    input.addEventListener("input", () => input.setCustomValidity(""));
-    input.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); bar.hidden = true; } });
-    bar.addEventListener("submit", e => {
-      e.preventDefault();
+    bar.querySelector(".find-close").addEventListener("click", closeBar);
+    input.addEventListener("input", () => { input.setCustomValidity(""); offer(); });
+    input.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); closeBar(); } });
+    bar.addEventListener("submit", e => { e.preventDefault(); find(); });
+    function find() {
       const q = input.value.trim().toLowerCase();
       if (!q) return;
-      // An exact name first, then a name that starts with the words, then one that holds them.
-      const rank = n => { n = n.toLowerCase(); return n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : 9; };
-      const best = names.map(e => ({ e, r: rank(e.name) })).filter(x => x.r < 9).sort((a, b) => a.r - b.r || a.e.name.length - b.e.name.length)[0];
+      const best = matches(q)[0];
       if (!best) { input.setCustomValidity("Nothing on the sheet by that name."); input.reportValidity(); return; }
-      bar.hidden = true;
+      closeBar();
       input.blur();
       // Full screen always shows the filled sheet while Find is on offer.
       const entering = !current;
@@ -392,7 +421,7 @@
         ring(best.e.node);
       }, entering ? 500 : 0);
       window.twelveTrack("find", { sheet: sheetName, item: best.e.name.slice(0, 100) });
-    });
+    }
   }
 
   // A ring around a part of the sheet for a moment, to show where a found name is.
