@@ -340,10 +340,14 @@
         .sort((a, b) => a.at - b.at);
       // Each name stays up long enough to read, even where two come close together (Pentecost and
       // the new creation), so a name may come a moment after the line reaches it.
-      big.forEach((m, n) => { if (n) m.at = Math.max(m.at, big[n - 1].at + 0.9); });
-      const after = Math.max(T + 0.6, big[big.length - 1].at + 1.1);
-      big.forEach((m, n) => caps.push({ t0: m.at, t1: n < big.length - 1 ? big[n + 1].at : after, layout: "card", kicker: m.year, color: m.color, title: m.name }));
-      hold(after - T);
+      big.forEach((m, n) => { if (n) m.at = Math.max(m.at, big[n - 1].at + 0.75); });
+      // The new creation comes up as the line reaches the end, holds a moment, and the camera sets
+      // off for the first close look while it is still on screen. Waiting longer left the finished
+      // sheet standing still, which looked like the film had stopped. The sheet's last small details
+      // may still be settling at the far end as the camera leaves, which does not show.
+      const go = big[big.length - 1].at + 0.75;
+      big.forEach((m, n) => caps.push({ t0: m.at, t1: n < big.length - 1 ? big[n + 1].at : go + 0.5, layout: "card", kicker: m.year, color: m.color, title: m.name }));
+      T = go;
       // Two close looks: the books and prophets of box 7, then down to box 10.
       move(1.6, { cam: fit(rows[2].tiles[0], 1.35, 0.1) });
       caps.push({ t0: T - 0.3, t1: T + 2.4, layout: "card", color: colors[0], title: "Every book", line: "in its place, on one line" });
@@ -474,9 +478,13 @@
     // ---- Saving the film as a video file ----
     // Chrome or Edge can record this tab itself. Save video asks to share "this tab", plays the
     // film from the start, and saves it when it ends: an MP4 where the browser can make one, and a
-    // WebM otherwise. YouTube takes either. The picture is the film's 16:9 frame at the size it is
-    // on screen, so make the window full screen first, on a 1920 × 1080 screen for a 1080p video.
-    // It records in real time, so leave the computer alone while it plays.
+    // WebM otherwise. YouTube takes either. It records in real time, so leave the computer alone
+    // while it plays.
+    // Each frame of the tab is copied onto a canvas of a standard size, 1920 × 1080 (or 1080 × 1920
+    // for the Short), and the canvas is what gets recorded. Recording the tab cropped to the film
+    // came out scrambled when the film did not fill the window (the Short on a wide screen), and a
+    // standard size is what YouTube expects. The film is copied at the size it is on screen and
+    // scaled to fit, so make the window full screen first (F) for the sharpest picture.
     let onEnd = null, saving = false;
     async function saveVideo() {
       if (saving) return;
@@ -490,13 +498,34 @@
       } catch (e) { return; }
       saving = true;
       const [track] = stream.getVideoTracks();
-      // Only the film's frame, not the black around it on a screen of another shape.
-      try { if (window.CropTarget && track.cropTo) await track.cropTo(await CropTarget.fromElement(stage)); } catch (e) { /* the whole tab, then */ }
+      // The tab plays in a video element that is never shown, and each new frame of it is copied
+      // onto the canvas: only the film's frame, not the black around it on a screen of another
+      // shape. The tab's picture can have more pixels than the page has CSS pixels, so the film's
+      // place on the page is scaled to the picture first.
+      const OUT_W = SHORT ? 1080 : 1920, OUT_H = SHORT ? 1920 : 1080;
+      const tab = Object.assign(document.createElement("video"), { muted: true, srcObject: stream });
+      await tab.play();
+      const canvas = Object.assign(document.createElement("canvas"), { width: OUT_W, height: OUT_H });
+      const g = canvas.getContext("2d");
+      g.imageSmoothingQuality = "high";
+      let copying = true;
+      const next = () => tab.requestVideoFrameCallback ? tab.requestVideoFrameCallback(copy) : requestAnimationFrame(copy);
+      function copy() {
+        if (!copying) return;
+        if (tab.videoWidth) {
+          const kx = tab.videoWidth / innerWidth, ky = tab.videoHeight / innerHeight, b = stage.getBoundingClientRect();
+          g.drawImage(tab, b.left * kx, b.top * ky, b.width * kx, b.height * ky, 0, 0, OUT_W, OUT_H);
+        }
+        next();
+      }
+      copy();
       const type = ["video/mp4;codecs=avc1.640028", "video/mp4", "video/webm;codecs=vp9", "video/webm"].find(m => MediaRecorder.isTypeSupported(m));
-      const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 16e6 });
+      const rec = new MediaRecorder(canvas.captureStream(60), { mimeType: type, videoBitsPerSecond: 16e6 });
       const chunks = [];
       rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
       rec.onstop = () => {
+        copying = false;
+        tab.srcObject = null;
         track.stop();
         saving = false;
         onEnd = null;

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <!-- The Twelve Boxes profile picture (Google, YouTube): the favicon's twelve boxes, three columns
+       in the sheet's gold, crimson and blue, on the sheet's dark paper. Sites crop it to a circle,
+       so the boxes sit well inside it: their corners are 277 from the middle, and the circle's edge is 400. -->
+  <rect width="800" height="800" fill="#1b1a18"/>
+  <g>
+    <rect x="210" y="199" width="112" height="84" rx="14" fill="#d4a02a"/>
+    <rect x="344" y="199" width="112" height="84" rx="14" fill="#d6574b"/>
+    <rect x="478" y="199" width="112" height="84" rx="14" fill="#4f86d8"/>
+    <rect x="210" y="305" width="112" height="84" rx="14" fill="#d4a02a"/>
+    <rect x="344" y="305" width="112" height="84" rx="14" fill="#d6574b"/>
+    <rect x="478" y="305" width="112" height="84" rx="14" fill="#4f86d8"/>
+    <rect x="210" y="411" width="112" height="84" rx="14" fill="#d4a02a"/>
+    <rect x="344" y="411" width="112" height="84" rx="14" fill="#d6574b"/>
+    <rect x="478" y="411" width="112" height="84" rx="14" fill="#4f86d8"/>
+    <rect x="210" y="517" width="112" height="84" rx="14" fill="#d4a02a"/>
+    <rect x="344" y="517" width="112" height="84" rx="14" fill="#d6574b"/>
+    <rect x="478" y="517" width="112" height="84" rx="14" fill="#4f86d8"/>
+  </g>
+</svg>

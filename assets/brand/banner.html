@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Twelve Boxes YouTube banner</title>
+<!-- The YouTube channel banner, 2560 x 1440. YouTube shows all of it only on a TV. A computer
+     shows a band across the middle (the full width, 423 high), and a phone shows only the middle
+     1546 x 423, so the words and the line's middle stay inside that box (x 507 to 2053,
+     y 508 to 931). The line is the sheet's own line: gold, then crimson where it dips, then blue,
+     with the sheet's dots. It runs the full width, so a wide screen shows more of it.
+     Made into banner.png with headless Chrome from http://localhost:8123/assets/brand/banner.html. -->
+<style>
+  @font-face { font-family: "Bodoni Moda"; font-style: normal; font-weight: 400 600; src: url("../fonts/bodoni-moda.woff2") format("woff2"); }
+  @font-face { font-family: "Bodoni Moda"; font-style: italic; font-weight: 400 600; src: url("../fonts/bodoni-moda-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 600; src: url("../fonts/barlow-semi-condensed-600.woff2") format("woff2"); }
+  html, body { margin: 0; width: 2560px; height: 1440px; overflow: hidden; background: #1b1a18; }
+  svg { display: block; }
+  .title { font-family: "Bodoni Moda", serif; font-weight: 400; font-size: 112px; fill: #f1ebdf; text-anchor: middle; }
+  .title.it { font-style: italic; }
+  .url { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 600; font-size: 30px; letter-spacing: .28em; fill: #aca598; text-anchor: middle; }
+  .line { fill: none; stroke: url(#col); stroke-width: 7; stroke-linecap: round; }
+  .dot { fill: #1b1a18; stroke: #f1ebdf; stroke-width: 4; }
+</style>
+</head>
+<body>
+<svg width="2560" height="1440" viewBox="0 0 2560 1440">
+  <defs>
+    <!-- The sheet's stops (110, 352, 388, 612, 648, 890 across 110 to 890), spread over the banner. -->
+    <linearGradient id="col" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="2560" y2="0">
+      <stop offset="0" stop-color="#d4a02a"/><stop offset=".3103" stop-color="#d4a02a"/>
+      <stop offset=".3564" stop-color="#d6574b"/><stop offset=".6436" stop-color="#d6574b"/>
+      <stop offset=".6897" stop-color="#4f86d8"/><stop offset="1" stop-color="#4f86d8"/>
+    </linearGradient>
+  </defs>
+  <text class="title" x="1280" y="628">The story of Scripture,</text>
+  <text class="title it" x="1280" y="742">in twelve boxes</text>
+  <!-- High in the gold, low in the crimson, high again in the blue, as on the sheet. -->
+  <path class="line" d="M-10 812 H788 C837 812 870 846 919 846 H1641 C1690 846 1723 812 1772 812 H2570"/>
+  <circle class="dot" cx="210" cy="812" r="10"/>
+  <circle class="dot" cx="430" cy="812" r="10"/>
+  <circle class="dot" cx="640" cy="812" r="10"/>
+  <circle class="dot" cx="1060" cy="846" r="10"/>
+  <circle class="dot" cx="1280" cy="846" r="10"/>
+  <circle class="dot" cx="1500" cy="846" r="10"/>
+  <circle class="dot" cx="1920" cy="812" r="10"/>
+  <circle class="dot" cx="2130" cy="812" r="10"/>
+  <circle class="dot" cx="2350" cy="812" r="10"/>
+  <text class="url" x="1280" y="912">TWELVEBOXES.COM</text>
+</svg>
+</body>
+</html>

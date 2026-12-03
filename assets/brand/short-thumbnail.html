@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Twelve Boxes Short thumbnail</title>
+<!-- The thumbnail for the Bible Short, 1080 x 1920: a short headline, then the whole Bible sheet as
+     the site's poster view draws it (bible/?poster&ink=dark), so it always matches the sheet.
+     Made into short-thumbnail.png with headless Chrome from
+     http://localhost:8123/assets/brand/short-thumbnail.html. -->
+<style>
+  @font-face { font-family: "Bodoni Moda"; font-style: normal; font-weight: 400 600; src: url("../fonts/bodoni-moda.woff2") format("woff2"); }
+  @font-face { font-family: "Bodoni Moda"; font-style: italic; font-weight: 400 600; src: url("../fonts/bodoni-moda-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 600; src: url("../fonts/barlow-semi-condensed-600.woff2") format("woff2"); }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #1b1a18; }
+  .head { height: 440px; text-align: center; color: #f1ebdf; }
+  .kicker { margin: 0; padding-top: 96px; font: 600 34px/1 "Barlow Semi Condensed", sans-serif; letter-spacing: .28em; color: #aca598; }
+  .title { margin: 34px 0 0; font: 400 118px/1.02 "Bodoni Moda", serif; }
+  .title i { color: #d4a02a; }
+  /* The poster view starts with 80 of empty paper above its title, which is left off. */
+  .sheet { height: 1480px; overflow: hidden; }
+  .sheet iframe { display: block; width: 1080px; height: 1620px; margin-top: -80px; border: 0; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <p class="kicker">FREE TO PRINT</p>
+    <p class="title">The whole Bible<br><i>on one page</i></p>
+  </div>
+  <div class="sheet"><iframe src="../../bible/?poster&amp;ink=dark" scrolling="no"></iframe></div>
+</body>
+</html>
