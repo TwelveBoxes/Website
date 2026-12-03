@@ -413,10 +413,10 @@
       // Full screen always shows the filled sheet while Find is on offer.
       const entering = !current;
       if (entering) open.click();
-      // In full screen any change of the screen's size sets the zoom back to the whole sheet
-      // (zoomable). Going full screen changes it, and so does a phone's keyboard closing once a
-      // name is picked, so the zoom to the name waits until the size has stopped changing.
-      afterResizes(entering || root.classList.contains("touch") ? 500 : 0, () => {
+      // Going full screen changes the screen's size, which fits the whole sheet to it again
+      // (zoomable), so the zoom to the name waits until the size has stopped changing. A phone's
+      // keyboard closing changes only the height, which keeps the zoom, so there is no wait for it.
+      afterResizes(entering ? 500 : 0, () => {
         current.focus(best.e.node);
         showNote(best.e.node);
         ring(best.e.node);
@@ -641,12 +641,19 @@
       keepInside(); sharpen(false);
     };
     // A turned phone changes the frame's width, so the drawing goes back to the whole sheet. In full
-    // screen any change of size does, since the browser's bars may come or go.
+    // screen the whole sheet is fitted again to any new size, since the browser's bars may come or
+    // go. A zoomed drawing in full screen stays zoomed when only the height changes, as when a
+    // phone's keyboard closes after Find: it keeps its size on the screen and stays in the frame.
     let lastWidth = innerWidth;
     addEventListener("resize", () => {
       const turned = innerWidth !== lastWidth;
       lastWidth = innerWidth;
-      if (fit || (turned && s > 1)) whole();
+      if ((turned && s > 1) || (fit && s <= 1)) { whole(); return; }
+      if (!fit) return;
+      const shown = fit * s;
+      fit = Math.min(canvas.clientWidth, canvas.clientHeight / ratio());
+      s = Math.min(MAX, Math.max(1, shown / fit));
+      keepInside(); sharpen(true);
     });
 
     // "Whole sheet": in the frame's corner while the drawing is zoomed, to zoom back out.
