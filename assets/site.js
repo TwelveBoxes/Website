@@ -413,15 +413,28 @@
       // Full screen always shows the filled sheet while Find is on offer.
       const entering = !current;
       if (entering) open.click();
-      // Going full screen resizes the page, which sets the zoom back to the whole sheet, so the
-      // zoom to the name waits for that.
-      setTimeout(() => {
+      // In full screen any change of the screen's size sets the zoom back to the whole sheet
+      // (zoomable). Going full screen changes it, and so does a phone's keyboard closing once a
+      // name is picked, so the zoom to the name waits until the size has stopped changing.
+      afterResizes(entering || root.classList.contains("touch") ? 500 : 0, () => {
         current.focus(best.e.node);
         showNote(best.e.node);
         ring(best.e.node);
-      }, entering ? 500 : 0);
+      });
       window.twelveTrack("find", { sheet: sheetName, item: best.e.name.slice(0, 100) });
     }
+  }
+
+  // Runs "fn" after "wait" milliseconds, or a quarter second after the screen's size last changed,
+  // whichever is later.
+  function afterResizes(wait, fn) {
+    const start = Date.now();
+    let timer = 0;
+    const arm = ms => { clearTimeout(timer); timer = setTimeout(done, ms); };
+    const again = () => arm(Math.max(250, start + wait - Date.now()));
+    function done() { removeEventListener("resize", again); fn(); }
+    addEventListener("resize", again);
+    arm(wait);
   }
 
   // A ring around a part of the sheet for a moment, to show where a found name is.
