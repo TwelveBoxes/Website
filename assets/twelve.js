@@ -60,7 +60,7 @@
   // or sheet.css that changes how that sheet looks. Set the date part to today, and the last part
   // to the next number for that day (2026.11.30.1, 2026.11.30.2, then 2026.12.1.1 the next day).
   const VERSIONS = {
-    bible: "2026.12.2.5",
+    bible: "2026.12.4.1",
     history: "2026.12.1.1",
     gospels: "2026.12.2.1",
     church: "2026.12.2.1",
@@ -1216,17 +1216,23 @@
       // ---- The powers that rule ("empires") ----
       // A line just under the title shelf, from the first power's start to the end of the row. A
       // tick at each end shows it is a span of time, and a tick marks where each new power takes
-      // over. A name can sit off center ("lx"), and the rulers are named under it.
+      // over. A name can sit off center ("lx"). Under the line, either a line of rulers' names
+      // ("rulers"), or the kings one by one ("kings"): a short tick down from the line where each
+      // king's reign begins, with his name just after it. A king whose reign begins with his
+      // power's shares its tick.
       if (r.empires) {
         LV = 4;
         const ey = top + 60, ex0 = X(r.empires.parts[0].x0), ex1 = GX1 - 4;
         const ticks = [ex0, ...r.empires.parts.slice(1).map(p => X(p.x0)), ex1];
-        add(base, "path", { class: "empline", d: `M${ex0} ${ey} H${ex1} ` + ticks.map(x => `M${x} ${ey - 4} v8`).join(" ") });
+        const kings = r.empires.kings || [];
+        const kingTicks = kings.map(k => X(k.x)).filter(x => !ticks.some(t => Math.abs(t - x) < 1));
+        add(base, "path", { class: "empline", d: `M${ex0} ${ey} H${ex1} ` + ticks.map(x => `M${x} ${ey - 4} v8`).join(" ") + kingTicks.map(x => ` M${x} ${ey} v5`).join("") });
         r.empires.parts.forEach(p => {
           titled(T(over, "emp", p.lx != null ? X(p.lx) : (X(p.x0) + X(p.x1)) / 2, ey + 3, p.label.toUpperCase()), p.labelTip || (p.note ? null : p.tip));
           if (p.note) titled(T(over, "emp", X(p.nx), ey + 3, p.note.toUpperCase()), p.tip);
         });
-        titled(T(over, "rulers", X(r.empires.rulers.x), ey + 15, r.empires.rulers.text), r.empires.rulers.tip);
+        if (r.empires.rulers) titled(T(over, "rulers", X(r.empires.rulers.x), ey + 15, r.empires.rulers.text), r.empires.rulers.tip);
+        kings.forEach(k => titled(T(over, "rulers", X(k.x) + 3, ey + 15, k.name, "start"), k.tip));
       }
 
       // ---- Books on the story shelf ----
