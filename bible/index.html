@@ -415,9 +415,9 @@
         { at: "Cyrus", before: true, dx: -3, name: "Cyrus Cylinder", tip: "Found in Babylon in 1879. Cyrus tells how he took Babylon in 539 BC and sent conquered peoples home to rebuild their temples, the same thing Ezra 1:1-4 says he did for the Jews. It is kept in the British Museum." },
         { at: "430 silent years (Persia, Greece, Rome)", before: true, name: "Dead Sea Scrolls", tip: "Found in caves near Qumran from 1947. They hold copies of every Old Testament book except Esther, made from about 250 BC to AD 68. The Great Isaiah Scroll, from about 125 BC, is about 1,000 years older than the copies known before it. Most are kept in the Israel Museum in Jerusalem." }
       ],
-      // The minor prophets' margin label also gives their count across the three boxes, 4 + 3 + 5 = 12,
-      // in place of a "4 of 12" tag in each box.
-      shelf: [{ text: "kings of Judah", dy: 253, level: 4 }, { text: "minor prophets", lane: 0.5 }, { text: "4 + 3 + 5 = 12", lane: 1.4, tip: "The twelve minor prophets: Jonah, Amos, Hosea and Micah in box 7; Nahum, Zephaniah and Habakkuk in box 8; Obadiah, Haggai, Zechariah, Joel and Malachi in box 9." }, { text: "major prophets", lane: 3 }, { text: "all to Judah", lane: 3.9, tip: "Every major prophet speaks to Judah. Isaiah and Jeremiah prophesy in Jerusalem, Lamentations mourns its fall, and Ezekiel and Daniel are among Judah's exiles in Babylon (Isaiah 1:1; Jeremiah 1:1-3; Ezekiel 1:1-3; Daniel 1:1-6)." }],
+      // The minor prophets' label sits in the middle of their three lanes, and its note names them box
+      // by box. "all to Judah" is a small italic line under the major prophets' label ("sub").
+      shelf: [{ text: "kings of Judah", dy: 253, level: 4 }, { text: "minor prophets", lane: 1, tip: "The twelve minor prophets: Jonah, Amos, Hosea and Micah in box 7; Nahum, Zephaniah and Habakkuk in box 8; Obadiah, Haggai, Zechariah, Joel and Malachi in box 9." }, { text: "major prophets", lane: 3 }, { text: "all to Judah", lane: 3.85, sub: true, tip: "Every major prophet speaks to Judah. Isaiah and Jeremiah prophesy in Jerusalem, Lamentations mourns its fall, and Ezekiel and Daniel are among Judah's exiles in Babylon (Isaiah 1:1; Jeremiah 1:1-3; Ezekiel 1:1-3; Daniel 1:1-6)." }],
       // Judah has 20 rulers in these 345 years, and some reign only months, so not every name fits.
       // These are the long reigns whose names fit inside their bars, plus Zedekiah, the last king, so the
       // prophets below can be read against them (Isaiah 1:1; Jeremiah 1:2-3; Zephaniah 1:1). Each bar runs from the
@@ -759,10 +759,12 @@
       lists: [
         // Box 10: each Gospel shows Jesus a different way, for a different first reader.
         [
-          { books: [b("Matthew", "Jesus the promised King, the son of David (Matthew 1:1). Written first for Jewish readers.")], note: "the King, for Jews" },
-          { books: [b("Mark", "Jesus the Servant, who came to serve and give his life (Mark 10:45). Written for Roman readers.")], note: "the Servant, for Romans" },
-          { books: [b("Luke", "Jesus the Son of Man, who came to seek and save the lost (Luke 19:10). Written for Theophilus and Greek readers.")], note: "the Son of Man, for Greeks" },
-          { books: [b("John", "Jesus the Son of God, written so that you may believe (John 20:31).")], note: "the Son of God, for all" },
+          // Each Gospel's portrait of Jesus rests on a verse in its own note. Who each was first
+          // written for is left out, since only Luke and John say (Luke 1:3; John 20:31).
+          { books: [b("Matthew", "Jesus the promised King, the son of David (Matthew 1:1).")], note: "the King" },
+          { books: [b("Mark", "Jesus the Servant, who came to serve and give his life (Mark 10:45).")], note: "the Servant" },
+          { books: [b("Luke", "Jesus the Son of Man, who came to seek and save the lost (Luke 19:10). Written for Theophilus (Luke 1:3).")], note: "the Son of Man" },
+          { books: [b("John", "Jesus the Son of God, written so that you may believe (John 20:31).")], note: "the Son of God" },
           // The twelve, in the order of Matthew 10:2-4. Every list of the twelve falls into the same
           // three groups of four, and each group starts with the same name: Peter, Philip, and James
           // the son of Alphaeus (Mark 3:16-19; Luke 6:14-16; Acts 1:13).
@@ -861,6 +863,21 @@
     "Romans", "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians",
     "1 Thessalonians", "2 Thessalonians", "1 Timothy", "2 Timothy", "Titus", "Philemon",
     "Hebrews", "James", "1 Peter", "2 Peter", "1 John", "2 John", "3 John", "Jude", "Revelation"];
+
+  // The tour (site.js): the sheet built a layer at a time, in the order a newcomer needs it. The
+  // first eight steps each bring in one layer: the line, the four rows, the three columns, the
+  // twelve boxes, then levels 1 to 4. The last step shows the whole sheet.
+  window.twelveTour = { steps: [
+    { title: "One story", text: "The Bible is one story, from creation to the new creation. This line follows it all the way through." },
+    { title: "Four chapters", text: "The story falls into four chapters: a family, a nation, a remnant and a new family. The first three are the Old Testament and the fourth is the New. Between them come long stretches of time, like 430 years in Egypt." },
+    { title: "Three movements", text: "In every chapter the same three things happen. God comes near to his people. They turn away from him in pride. And he promises to rescue them." },
+    { title: "Twelve boxes", text: "Four chapters, each with those three movements, make twelve boxes, from Eden to the church." },
+    { title: "The turning points", text: "Each chapter turns on a few great moments: creation and Abraham, Moses and David, the split and the exile, Jesus and Pentecost." },
+    { title: "The story on the line", text: "The people and events of each box come next, with their dates and places. The stars mark God's covenants. The dates follow the ESV Study Bible." },
+    { title: "Every book", text: "All 66 books sit under the part of the story they tell, so you can see where each one belongs." },
+    { title: "Every detail", text: "The prophets, the kings, the lists and the rest fill in the picture. A spade marks something found outside the Bible, and a cross marks something the New Testament says points ahead to Jesus." },
+    { title: "Now it's yours", text: "Tap or click any name to read its note and the verses behind it. To build the sheet up again yourself, open View and step through Detail, from Outline to All. Print it filled in to study, or blank to fill in from memory." }
+  ] };
 
   TwelveBoxes.draw({
     path: "bible",

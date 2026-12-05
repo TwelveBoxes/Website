@@ -129,9 +129,10 @@ body { margin: 0; min-height: 100vh; color: var(--desk-ink); font-family: var(--
   background: radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / .35), transparent 70%), var(--desk); }
 main { max-width: 1040px; margin: 0 auto; padding: 22px 20px 64px; }
 
-/* The controls above the sheet. Rules for them say "div.bar", because a book on the sheet is a
-   "book bar" too, and a rule that hides the controls must not hide the books. */
-div.bar { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px 16px; margin: 0 0 16px; }
+/* Above the sheet, the page's own title, read aloud but not shown ("div.bar"; a book on the sheet
+   is a "book bar" too, and a rule that hides this must not hide the books). The controls are one
+   row under it ("sheet-tools", below). */
+div.bar { margin: 0; }
 h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .opts { display: flex; align-items: center; }
 .optlab { margin-right: 8px; font-size: 10px; font-weight: 700; letter-spacing: .2em; font-stretch: 85%; text-transform: uppercase; opacity: .6; }
@@ -172,13 +173,49 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
   box-shadow: 0 1px 1px rgb(0 0 0 / .08), 0 10px 30px rgb(0 0 0 / .18);
 }
 .menulab { margin: 0; font-size: 9.5px; font-weight: 600; letter-spacing: .2em; font-stretch: 88%; text-transform: uppercase; color: var(--ink3); }
-.printmenu .optlab { display: none; }
+:is(.printmenu, .viewmenu) .optlab { display: none; }
 .menurow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; margin-bottom: 12px; border-bottom: .75px solid var(--hair); }
-/* Ink inside the menu: the same switch as on the bar, in the menu's colors. */
-.printmenu .opts button { padding: 5px 12px; font-size: 11px; color: var(--ink2); border-color: var(--ink4); }
-.printmenu .opts button:first-of-type { padding-left: 14px; }
-.printmenu .opts button:last-of-type { padding-right: 14px; }
-.printmenu .opts button[aria-pressed="true"] { position: relative; background: var(--ink); border-color: var(--ink); color: var(--paper); }
+/* The switches inside a menu, in the menu's colors. */
+:is(.printmenu, .viewmenu) .opts button { padding: 5px 12px; font-size: 11px; color: var(--ink2); border-color: var(--ink4); }
+:is(.printmenu, .viewmenu) .opts button:first-of-type { padding-left: 14px; }
+:is(.printmenu, .viewmenu) .opts button:last-of-type { padding-right: 14px; }
+:is(.printmenu, .viewmenu) .opts button[aria-pressed="true"] { position: relative; background: var(--ink); border-color: var(--ink); color: var(--paper); }
+/* View: an outlined button with the choice made on it ("View · All, Blank"), and a menu of Level,
+   Sheet, Keep filled (only for a blank sheet past the first level) and Ink. */
+/* The View menu hangs from the right end of View and Print together, which is the right end of the
+   row, so on a phone, where Print sits to the right of View, it still fits on the screen. */
+.tools-end { position: relative; display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.viewmore { position: static; }
+.viewmore summary {
+  display: inline-flex; align-items: center; gap: 7px; list-style: none; cursor: pointer; padding: 6px 14px; border: 1px solid currentColor; border-radius: 999px;
+  font-size: 11px; font-weight: 600; letter-spacing: .14em; font-stretch: 88%; text-transform: uppercase; white-space: nowrap; opacity: .85;
+}
+.viewmore summary::-webkit-details-marker { display: none; }
+.viewmore summary svg { width: 13px; height: 13px; min-width: 0; }
+.viewnow:not(:empty)::before { content: "· "; }
+.viewnow { opacity: .75; }
+.viewmore summary::after { content: ""; width: 5px; height: 5px; margin-left: 2px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.viewmore[open] summary::after { transform: translateY(1.5px) rotate(-135deg); }
+.viewmore summary:hover { opacity: 1; }
+.viewmore summary:focus-visible { outline: 2px solid var(--c2); outline-offset: 2px; }
+.viewmenu {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 50; width: 300px; max-width: calc(100vw - 40px); padding: 4px 18px 16px;
+  color: var(--ink); background: var(--paper); border-radius: 3px; box-shadow: 0 1px 1px rgb(0 0 0 / .08), 0 10px 30px rgb(0 0 0 / .18);
+}
+.viewmenu .menulab { margin: 12px 0 6px; }
+.viewreset { position: absolute; top: 7px; right: 10px; padding: 5px 8px; border: 0; border-radius: 999px; background: none; color: var(--ink3); cursor: pointer;
+  font: inherit; font-size: 10px; font-weight: 600; letter-spacing: .16em; font-stretch: 88%; text-transform: uppercase; }
+.viewreset:hover:not(:disabled) { color: var(--ink); }
+.viewreset:disabled { opacity: .35; cursor: default; }
+.viewreset:focus-visible { outline: 2px solid var(--c2); outline-offset: 1px; }
+.menunote { margin: 7px 0 0; font-family: var(--serif); font-style: italic; font-size: 12px; line-height: 1.35; color: var(--ink3); }
+.keeprow { display: none; }
+:root:not([data-view="filled"]):not([data-level="1"]) .keeprow { display: block; }
+.viewmenu .opts.keep { visibility: visible; min-height: 0; justify-content: flex-start; }
+/* Each Keep filled button is its own pill, with room at its left for its check box, the first one
+   too (the menu's first and last buttons are otherwise the ends of a joined row). */
+.viewmenu .opts.keep button, .viewmenu .opts.keep button:first-of-type, .viewmenu .opts.keep button:last-of-type {
+  margin-left: 0; border-radius: 999px; padding: 5px 13px 5px 30px; }
 /* Paper: one row for each size, with its page drawn small (all to one scale), its size, and a note
    on what it is for. The chosen row is marked with a tint and a bar at its left. */
 .papers { display: flex; flex-direction: column; margin: 6px -8px 10px; }
@@ -220,24 +257,27 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 .printhow:empty { display: none; }
 .printhow { margin: 12px 0 0; padding-top: 10px; border-top: .75px solid var(--hair); font-size: 11px; line-height: 1.45; color: var(--ink3); }
 
-/* Above the sheet, on the right: Replay (twelve.js), and on a phone the zoom hint beside it
-   (site.js). Replay only shows where the sheet moves as it draws itself in. */
-.sheet-tools { display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin: -6px 0 10px; }
-.sheet-tools .zoom-hint { flex: 0 1 auto; margin: 0; line-height: 1.4; }
-.replay, .fullbtn, .findbtn { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: 0; background: none; color: inherit; cursor: pointer;
+/* The controls above the sheet. View and Print, which are about the page, are a line of their own
+   at the right. The sheet's own buttons, Tour, Find and Full screen (site.js) and Replay
+   (twelve.js), are the line just above the sheet, with the hint at its right (site.js). On a phone
+   the hint has a line of its own above the buttons, so they stay next to the sheet. Replay only
+   shows where the sheet moves as it draws itself in. */
+.sheet-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 10px; }
+.sheet-tools .tools-end { order: -2; flex: 1 0 100%; justify-content: flex-end; }
+.sheet-tools .zoom-hint { flex: 1 1 220px; margin: 0; text-align: right; line-height: 1.4; }
+@media (max-width: 720px) {
+  .sheet-tools .zoom-hint { order: -1; flex-basis: 100%; }
+}
+.replay, .fullbtn, .findbtn, .tourbtn { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: 0; background: none; color: inherit; cursor: pointer;
   font: inherit; font-size: 11px; font-weight: 600; letter-spacing: .16em; font-stretch: 88%; text-transform: uppercase; opacity: .6; }
-.replay:hover, .fullbtn:hover, .findbtn:hover { opacity: 1; }
-.replay:focus-visible, .fullbtn:focus-visible, .findbtn:focus-visible { outline: 2px solid var(--c2); outline-offset: 3px; }
-.replay svg, .fullbtn svg, .findbtn svg { width: 13px; height: 13px; min-width: 0; }
-/* On a phone the buttons are round icons, so the hint fits beside them: Find and Full screen
-   (site.js), and Replay. */
-.touch .sheet-tools .label { display: none; }
-.touch .replay, .touch .fullbtn, .touch .findbtn { justify-content: center; width: 36px; height: 36px; padding: 0; border: 1px solid rgb(127 127 127 / .5); border-radius: 50%; opacity: .8; }
-.touch .replay svg, .touch .fullbtn svg, .touch .findbtn svg { width: 15px; height: 15px; }
-.touch .sheet-tools { gap: 10px; }
-/* Find searches the filled sheet, so it is hidden while only the blank sheet is shown. The hint
-   then says what a tap does on the blank sheet. */
-:root[data-view="blank"] .findbtn, :root[data-view="blank"] .explore-find { display: none !important; }
+.replay:hover, .fullbtn:hover, .findbtn:hover, .tourbtn:hover { opacity: 1; }
+.replay:focus-visible, .fullbtn:focus-visible, .findbtn:focus-visible, .tourbtn:focus-visible { outline: 2px solid var(--c2); outline-offset: 3px; }
+.replay svg, .fullbtn svg, .findbtn svg, .tourbtn svg { width: 13px; height: 13px; min-width: 0; }
+/* Every button keeps its words, on a phone too, where they stand a little taller for a finger. */
+.touch .replay, .touch .fullbtn, .touch .findbtn, .touch .tourbtn { min-height: 36px; opacity: .75; }
+/* Find searches the filled sheet, and the tour shows it, so both are hidden while only the blank
+   sheet is shown. The hint then says what a tap does on the blank sheet. */
+:root[data-view="blank"] .findbtn, :root[data-view="blank"] .explore-find, :root[data-view="blank"] .tourbtn { display: none !important; }
 .hint-blank { display: none; }
 :root[data-view="blank"] .hint-blank { display: inline; }
 :root[data-view="blank"] .hint-filled { display: none; }
@@ -408,6 +448,8 @@ svg text.halo + text { stroke: none; }
 .shelf-lab { font-size: 8px; font-weight: 600; letter-spacing: .17em; font-stretch: 82%; fill: var(--ink3); text-anchor: end; stroke: none; }
 /* A shelf label too wide for the margin is set with less space between its letters. */
 .shelf-lab.tight { letter-spacing: .08em; }
+/* A quieter line under a shelf label, like "all to Judah" under the major prophets. */
+.shelf-lab.shelf-sub { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 9px; letter-spacing: 0; font-stretch: normal; fill: var(--ink4); }
 /* A shelf heading inside a box, sitting on the shelf's hairline. Its paper edge breaks the line. */
 .legend { font-size: 8px; font-weight: 600; letter-spacing: .17em; font-stretch: 82%; fill: var(--ink3); stroke-width: 6px; }
 
@@ -528,9 +570,8 @@ svg.blank .find, svg.blank .pic, svg.blank .find-key { visibility: hidden; }
 :root[data-level="2"] [data-lv="3"], :root[data-level="2"] [data-lv="4"],
 :root[data-level="3"] [data-lv="4"] { display: none; }
 /* Keep filled matters only for a blank sheet past the first level. Each earlier level is its own
-   check box, on or off; the script hides the boxes for the level shown and later ones. It has its
-   own row under the other controls, and the row keeps its height while it is hidden, so nothing
-   moves when it comes and goes. */
+   check box, on or off; the script hides the boxes for the level shown and later ones. It is in
+   the View menu, which shows it only then ("keeprow"). */
 .opts.keep { flex-basis: 100%; min-height: 32px; flex-wrap: wrap; justify-content: flex-end; gap: 6px; visibility: hidden; }
 .opts.keep .optlab { white-space: nowrap; }
 :root:not([data-view="filled"]):not([data-level="1"]) .opts.keep { visibility: visible; }
@@ -600,13 +641,29 @@ svg.blank .kept .slot, svg.blank .slot.kept { display: none; }
    as see-through, which some office printers print unevenly. */
 .ripple { fill: none; stroke-width: 2; opacity: 0; }
 @media print { .ripple { display: none; } }
-/* When a visitor hurries the drawing (twelve.js), a soft warm light rises over the finished sheet
-   and fades, as if it had just come into being. */
+/* When a visitor hurries the drawing (twelve.js), a faint warm light comes up around where the
+   sheet was touched (--gx, --gy) at the same moment and fades as the drawing finishes. It only
+   fades in and out, and never grows past the frame, which made scroll bars flash. */
 .sheet-glow { position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 45%, rgb(255 246 222 / .2), rgb(255 246 222 / .06) 55%, transparent 80%);
-  animation: sheet-glow .9s ease-out both; }
-@keyframes sheet-glow { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 45%), rgb(255 246 222 / .12), rgb(255 246 222 / .04) 35%, transparent 70%);
+  animation: sheet-glow .55s ease-out both; }
+@keyframes sheet-glow { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
 @media print, (prefers-reduced-motion: reduce) { .sheet-glow { display: none; } }
+/* The tour (site.js) builds the sheet a layer at a time: a layer still to come is hidden, and the
+   layers already shown step back, so the newest one stands out. Nothing on the sheet answers a tap
+   meanwhile. In the first step the line draws itself in again, twice as fast as when the page
+   opens, and the arrow at its end and the name there come once the line reaches them. */
+:root.touring svg :is([data-lv], .mast *) { transition: opacity .6s ease; }
+:root.touring svg .t-hide { opacity: 0 !important; pointer-events: none; }
+:root.touring svg .t-dim { opacity: .3 !important; }
+:root.touring .canvas svg { pointer-events: none; }
+:root.tour-draw svg :is(.arrow, .end-name, .end-note) { transition-delay: 3.1s; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root.drawn.tour-draw .route, :root.drawn.tour-draw .branch, :root.drawn.tour-draw .link {
+    stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw calc(var(--t, 1s) * .5) linear calc(var(--d, 0s) * .5) forwards !important; }
+  :root.drawn.tour-draw .taper, :root.drawn.tour-draw .chev { animation: tour-in .15s ease calc(var(--d, 0s) * .5) both !important; }
+}
+@keyframes tour-in { from { opacity: 0; } }
 /* Once the drawing has finished, or for the picture of a shared link or a poster view, every
    part shows as it is, at once. */
 :root.drawn svg.timed *, :root.drawn .layer-base, :root.drawn .layer-over, :root.drawn .route, :root.drawn .branch,

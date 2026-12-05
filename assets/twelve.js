@@ -60,7 +60,7 @@
   // or sheet.css that changes how that sheet looks. Set the date part to today, and the last part
   // to the next number for that day (2026.11.30.1, 2026.11.30.2, then 2026.12.1.1 the next day).
   const VERSIONS = {
-    bible: "2026.12.4.2",
+    bible: "2026.12.4.4",
     history: "2026.12.1.1",
     gospels: "2026.12.4.1",
     church: "2026.12.4.1",
@@ -214,22 +214,29 @@
       node.append(...kids);
       return node;
     };
+    const svgIcon = inner => {
+      const s = document.createElementNS(NS, "svg");
+      s.setAttribute("viewBox", "0 0 16 16");
+      s.setAttribute("aria-hidden", "true");
+      s.innerHTML = inner;
+      return s;
+    };
     const opts = (set, label, vals) => html("div", { class: "opts", role: "group", "aria-label": label },
       html("span", { class: "optlab", "aria-hidden": "true" }, label),
       ...vals.map(([val, text]) => html("button", { type: "button", "data-set": set, "data-val": val }, text)));
-    // Print: one button that prints the sheet on letter paper, as shown above it, and beside it a
-    // menu ("printmore") for everything else about the printed copy: the ink, the paper (letter or
-    // a poster size), and for a poster, whether to save it as an image or a PDF.
+    // Print: one button that prints the sheet on letter paper, as shown, and beside it a menu
+    // ("printmore") for the rest of the printed copy: the ink, the paper (letter or a poster size),
+    // and for a poster, whether to save it as an image or a PDF. Ink is in the View menu too (the
+    // two switches are one choice), so someone about to print a dark sheet can change it right there.
     const print = html("button", { type: "button", class: "printbtn" }, "Print");
     print.addEventListener("click", () => window.print());
     const sizeLabel = p => `${p.w} × ${p.h}`;
+    const inkOpts = () => opts("ink", "Ink", [["dark", "Dark"], ["color", "Color"], ["black", "B&W"]]);
     const printMore = html("details", { class: "printmore" },
       html("summary", { "aria-label": "Print options" }),
       html("div", { class: "printmenu" },
-        html("div", { class: "menurow" },
-          html("p", { class: "menulab" }, "Ink"),
-          // B&W is still "black" in links and saved choices (?ink=black), so older links keep working.
-          opts("ink", "Ink", [["color", "Color"], ["black", "B&W"], ["dark", "Dark"]])),
+        // B&W is still "black" in links and saved choices (?ink=black), so older links keep working.
+        html("div", { class: "menurow" }, html("p", { class: "menulab" }, "Ink"), inkOpts()),
         html("p", { class: "menulab" }, "Paper"),
         // Each paper is a row: its page drawn small, its size, and a note on what it is for.
         html("div", { class: "papers", role: "group", "aria-label": "Paper" },
@@ -248,26 +255,48 @@
     // only for a blank sheet past the first level.
     const names = cfg.levels || LEVELS;
     const keep = html("div", { class: "opts keep", role: "group", "aria-label": "Keep filled" },
-      html("span", { class: "optlab", "aria-hidden": "true" }, "Keep filled"),
       ...names.slice(0, -1).map((n, k) => html("button", { type: "button", "data-keep": String(k + 1), "aria-pressed": "false" }, n)));
-    const bar = html("div", { class: "bar" },
-      html("h1", {}, cfg.name),
-      opts("level", "Level", names.map((n, k) => [String(k + 1), n])),
-      opts("view", "Sheet", [["filled", "Filled"], ["blank", "Blank"], ["both", "Both"]]),
-      html("div", { class: "printing" }, print, printMore),
-      keep);
+    // View: one button for how the sheet looks, with the choice made shown on it ("View · All"),
+    // and a menu ("viewmore") with Level, Sheet, Keep filled (only for a blank sheet past the first
+    // level) and Ink. Ink is here and not under Print, since it changes the sheet on screen too.
+    const viewMore = html("details", { class: "viewmore" },
+      html("summary", { "aria-label": "View options" },
+        svgIcon('<path d="M2 4.5h12M2 11.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10.5" cy="4.5" r="1.9" fill="var(--desk)" stroke="currentColor" stroke-width="1.6"/><circle cx="5.5" cy="11.5" r="1.9" fill="var(--desk)" stroke="currentColor" stroke-width="1.6"/>'),
+        html("span", { class: "label" }, "View"), html("span", { class: "viewnow" })),
+      // The levels are called "Detail" here: how much of the sheet to show. "Level" read too much
+      // like the rows. Links and saved choices still say level (?level=1-4).
+      // Reset, at the top right, puts every choice back as a sheet first opens and hides any quiz
+      // answers shown (controls). Under Sheet, a line says Blank is a quiz too, before it is chosen.
+      html("div", { class: "viewmenu" },
+        html("button", { type: "button", class: "viewreset", title: "Put every choice back as it was" }, "Reset"),
+        html("p", { class: "menulab" }, "Detail"),
+        opts("level", "Detail", names.map((n, k) => [String(k + 1), n])),
+        html("p", { class: "menulab" }, "Sheet"),
+        opts("view", "Sheet", [["filled", "Filled"], ["blank", "Blank"], ["both", "Both"]]),
+        html("p", { class: "menunote" }, "Blank is also a quiz: tap or click any blank to see its answer."),
+        html("div", { class: "keeprow" }, html("p", { class: "menulab" }, "Keep filled"), keep),
+        html("p", { class: "menulab" }, "Ink"),
+        inkOpts()));
+    // A click outside the menu, or Esc, closes it.
+    document.addEventListener("click", e => { if (viewMore.open && !viewMore.contains(e.target)) viewMore.open = false; });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && viewMore.open) { viewMore.open = false; viewMore.querySelector("summary").focus(); }
+    });
+    const bar = html("div", { class: "bar" }, html("h1", {}, cfg.name));
     const svg = (attrs) => {
       const s = document.createElementNS(NS, "svg");
       for (const k in attrs) s.setAttribute(k, attrs[k]);
       return s;
     };
-    // Above the sheet, on the right: Replay, which draws the sheet in again (draw). On a phone,
-    // site.js puts its zoom hint beside it.
-    const icon = svg({ viewBox: "0 0 16 16", "aria-hidden": "true" });
-    icon.innerHTML = '<path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
-      '<path d="M3.6 1.4v3.2h3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    // The one row of controls above the sheet: Replay, which draws the sheet in again (draw), with
+    // Tour, Find and Full screen before it (site.js), and at the right View and Print. site.js puts
+    // its hint on a line of its own under the row.
+    const icon = svgIcon('<path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M3.6 1.4v3.2h3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>');
     const tools = html("div", { class: "sheet-tools" },
-      html("button", { type: "button", class: "replay", title: "Draw the sheet again", "aria-label": "Replay the drawing" }, icon, html("span", { class: "label" }, "Replay")));
+      html("button", { type: "button", class: "replay", title: "Draw the sheet again", "aria-label": "Replay the drawing" }, icon, html("span", { class: "label" }, "Replay")),
+      // View and Print stay together at the right, and wrap together where the row is too narrow.
+      html("div", { class: "tools-end" }, viewMore, html("div", { class: "printing" }, print, printMore)));
     const filled = svg({ id: "sheet", viewBox: "0 0 1000 1300", role: "img", "aria-label": cfg.label });
     const blank = svg({ id: "sheetBlank", class: "blank", viewBox: "0 0 1000 1300", role: "img", "aria-label": "The same grid with the words left out, to fill in from memory" });
     // With both sheets shown, the blank sheet comes first, so a stack of printed pairs has the sheet
@@ -643,12 +672,34 @@
       keep();
       document.querySelectorAll(".opts button[data-set]").forEach(btn =>
         btn.setAttribute("aria-pressed", String(settings[btn.dataset.set] === btn.dataset.val)));
+      // The View button shows the level, and the sheet unless it is the filled one ("All, Blank").
+      const now = document.querySelector(".viewnow");
+      if (now) {
+        const lvl = document.querySelector(`.opts button[data-set="level"][data-val="${settings.level}"]`);
+        now.textContent = [lvl && lvl.textContent, { blank: "Blank", both: "Both" }[settings.view]].filter(Boolean).join(", ");
+      }
       if (!card && !posterView && !film) try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch (e) { /* storage is blocked */ }
+      if (typeof resetState === "function") resetState();
     }
     document.querySelectorAll(".opts button[data-set]").forEach(btn => btn.addEventListener("click", () => {
       settings[btn.dataset.set] = btn.dataset.val;
       applySettings();
     }));
+    // Reset (the View menu): every choice back as a sheet first opens, nothing kept filled, and the
+    // quiz answers shown on the blank sheet hidden again. It is greyed out while there is nothing
+    // to reset.
+    const DEFAULTS = { view: "filled", ink: "dark", level: "4" };
+    const reset = document.querySelector(".viewreset");
+    const resetState = () => {
+      if (reset) reset.disabled = Object.keys(DEFAULTS).every(k => settings[k] === DEFAULTS[k]) && !kept.size && !blank.querySelector(".revealed");
+    };
+    if (reset) reset.addEventListener("click", () => {
+      Object.assign(settings, DEFAULTS);
+      kept.clear();
+      blank.querySelectorAll(".revealed").forEach(e => e.classList.remove("revealed"));
+      applySettings();
+    });
+    document.addEventListener("click", resetState);
     applySettings();
   }
 
@@ -774,10 +825,11 @@
       s.appendChild(el("path", { class: "pic-cross", d: `M${cx} ${cy - 4.9} V${cy + 4.9} M${cx - 3} ${cy - 1.8} H${cx + 3}` }));
       return s;
     };
-    // The kinds of small mark a row can put after a name, each with its words in the key.
+    // The kinds of small mark a row can put after a name, each with its words in the key and a
+    // note on what the mark means. The key is kept short, with no counts.
     const MARKS = [
-      ["finds", spade, n => `FOUND OUTSIDE THE BIBLE (${n} FINDS)`],
-      ["pictures", crossMark, n => `POINTS AHEAD TO JESUS (${n})`]
+      ["finds", spade, "Archaeology", "A spade marks a find from archaeology that names that person or event, like an inscription, a seal or a scroll. Tap or click one to read what was found and where it is kept."],
+      ["pictures", crossMark, "Points to Jesus", "A cross marks a person, event or thing the New Testament says points ahead to Jesus. Tap or click one to read the verse that makes the link."]
     ];
     // A covenant is one group with one note, so its star, its name and its sign all show the same
     // note, headed with the covenant's name ("data-name", read by site.js). The group moves as one
@@ -919,11 +971,12 @@
       LV = 3;
       const storyLab = cfg.storyLabel === undefined ? "STORY BOOKS" : cfg.storyLabel;
       if (storyLab) T(base, "shelf-lab", GX0 - 9, top + r.y.story + 13, storyLab);
+      // A label can be a quieter line under the one above it ("sub"): small, light italic, as written.
       (r.shelf || []).forEach(s => {
         LV = s.level || 3;
-        const text = s.text.toUpperCase();
-        const t = titled(T(base, "shelf-lab", GX0 - 9, s.dy != null ? top + s.dy : s.lane != null ? laneTop(s.lane) + 10 : listY(s.line), text), s.tip);
-        if (measure(svg, "shelf-lab", text) > GX0 - 9 - PX) t.classList.add("tight");
+        const cls = s.sub ? "shelf-lab shelf-sub" : "shelf-lab", text = s.sub ? s.text : s.text.toUpperCase();
+        const t = titled(T(base, cls, GX0 - 9, s.dy != null ? top + s.dy : s.lane != null ? laneTop(s.lane) + 10 : listY(s.line), text), s.tip);
+        if (!s.sub && measure(svg, "shelf-lab", text) > GX0 - 9 - PX) t.classList.add("tight");
       });
 
       // ---- The return to the next row, through the gap between the rows ----
@@ -1537,10 +1590,11 @@
     if (keyed.length) {
       const fy = rowTop(rows.length) - GAP + FOOT - 3.5, key = add(svg.querySelector("g.mast") || svg, "g", { class: "find-key sheet-only" });
       let kx = PX;
-      keyed.forEach(([kind, draw, words]) => {
-        const text = words(markCount(kind));
+      // The words are set in capitals, and the note's heading keeps them as written ("data-name").
+      keyed.forEach(([kind, draw, name, note]) => {
+        const text = name.toUpperCase();
         draw(key, kx + 3, fy - 3.4);
-        T(key, "mast-meta", kx + 11, fy, text, "start");
+        titled(T(key, "mast-meta", kx + 11, fy, text, "start"), note).setAttribute("data-name", name);
         kx += 11 + measure(svg, "mast-meta", text) + 20;
       });
     }
@@ -1821,13 +1875,14 @@
       };
       settle();
       // Hurry: a tap, a click or a zoom on the sheet, or Full screen or Find, while the sheet is
-      // still drawing itself in plays the rest of the drawing in under half a second. Then a soft
-      // light rises over the finished sheet and fades ("sheet-glow" in sheet.css), as if it had
-      // just come into being. A visitor who has seen the sheet before need not wait for it. Each
-      // drawing can be hurried once; Replay draws it again, and that can be hurried too.
+      // still drawing itself in plays the rest of the drawing in under half a second. At the same
+      // moment a burst of soft light spreads out from where the sheet was touched and fades as the
+      // drawing finishes ("sheet-glow" in sheet.css), so the sheet seems to come into being all at
+      // once. A visitor who has seen the sheet before need not wait for it. Each drawing can be
+      // hurried once; Replay draws it again, and that can be hurried too.
       const FAST = 450;
       let hurried = false;
-      const hurry = () => {
+      const hurry = point => {
         if (hurried || ["drawn", "film", "card", "posterview"].some(c => root.classList.contains(c))) return false;
         hurried = true;
         document.getAnimations().forEach(a => {
@@ -1836,16 +1891,19 @@
           const left = a.effect.getComputedTiming().endTime - (a.currentTime || 0);
           if (left > FAST) a.playbackRate = left / FAST;
         });
-        setTimeout(() => {
-          clearTimeout(done);
-          root.classList.add("drawn");
-          document.querySelectorAll(".canvas").forEach(c => {
-            const glow = c.appendChild(document.createElement("div"));
-            glow.className = "sheet-glow";
-            glow.addEventListener("animationend", () => glow.remove());
-            setTimeout(() => glow.remove(), 2000);
-          });
-        }, FAST);
+        document.querySelectorAll(".canvas").forEach(c => {
+          const glow = c.appendChild(document.createElement("div"));
+          glow.className = "sheet-glow";
+          // From the touch, as a share of the frame; from the middle for a zoom or a button.
+          const b = c.getBoundingClientRect();
+          if (point && b.width && b.height) {
+            glow.style.setProperty("--gx", ((point.clientX - b.left) / b.width * 100).toFixed(1) + "%");
+            glow.style.setProperty("--gy", ((point.clientY - b.top) / b.height * 100).toFixed(1) + "%");
+          }
+          glow.addEventListener("animationend", () => glow.remove());
+          setTimeout(() => glow.remove(), 2000);
+        });
+        setTimeout(() => { clearTimeout(done); root.classList.add("drawn"); }, FAST);
         return true;
       };
       // A tap or click on the sheet that hurries the drawing does only that: the visitor may not
@@ -1854,7 +1912,8 @@
       // the page that opens full screen still opens it.
       document.addEventListener("pointerdown", e => {
         if (!e.target.closest || !e.target.closest(".canvas, .fullbtn, .findbtn, .explore-find")) return;
-        if (hurry()) { const canvas = e.target.closest(".canvas"); if (canvas) canvas.dataset.hurried = String(Date.now()); }
+        const canvas = e.target.closest(".canvas");
+        if (hurry(canvas ? e : null) && canvas) canvas.dataset.hurried = String(Date.now());
       }, true);
       document.addEventListener("wheel", e => {
         if ((e.ctrlKey || e.metaKey || root.classList.contains("explore")) && e.target.closest && e.target.closest(".canvas")) hurry();

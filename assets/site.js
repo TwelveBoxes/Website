@@ -249,16 +249,18 @@
       const markZoom = () => document.documentElement.classList.toggle("page-zoomed", pageZoomed());
       if (window.visualViewport) visualViewport.addEventListener("resize", markZoom);
       markZoom();
-      hint.append("Tap the sheet to open it full screen.", document.createElement("br"),
-        either("Pinch to zoom, then tap a name for its note.", "Pinch to zoom, then tap a blank to fill it in."));
+      hint.append("Tap the sheet to open it full screen. ", document.createElement("br"),
+        either("Pinch to zoom, then tap a name for its note.", "Quiz: pinch to zoom, then tap a blank to check your answer."));
     } else {
+      // The line break shows only where the hint needs two lines (site.css); a space joins them otherwise.
       const mac = /Mac|iPhone|iPad/.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform);
-      hint.append((mac ? "⌘" : "Ctrl") + " + scroll or double-click to zoom.", document.createElement("br"),
-        either("Click a name to read its note.", "Click a blank to fill it in."));
+      hint.append((mac ? "⌘" : "Ctrl") + " + scroll or double-click to zoom. ", document.createElement("br"),
+        either("Click a name to read its note.", "Quiz: click a blank to check your answer, and again to hide it."));
     }
-    // Beside the Replay button (twelve.js) when the page has one.
+    // In the row of controls (twelve.js) when the page has one, after the sheet's own buttons
+    // (sheet.css places it beside them on a computer, and on its own line above them on a phone).
     const tools = document.querySelector(".sheet-tools");
-    if (tools) tools.prepend(hint);
+    if (tools) (tools.querySelector(".tools-end") ? tools.querySelector(".tools-end").before(hint) : tools.append(hint));
     else canvases[0].before(hint);
     const zooms = canvases.map(zoomable);
     if (tools) fullScreen(tools, hint, canvases, zooms);
@@ -283,7 +285,8 @@
     Object.assign(open, { type: "button", className: "fullbtn", title: "Show the sheet full screen" });
     open.setAttribute("aria-label", "Show the sheet full screen");
     open.append(icon, label);
-    hint.after(open);
+    // At the start of the row of controls, before Replay. Find and Tour go before it (below).
+    tools.prepend(open);
     const close = document.createElement("button");
     Object.assign(close, { type: "button", className: "explore-close", textContent: "×" });
     close.setAttribute("aria-label", "Close full screen");
@@ -298,7 +301,7 @@
       if (!current) return;
       current.exit();
       current = null;
-      root.classList.remove("explore");
+      root.classList.remove("explore", "explore-blank");
       hideNote();
       hideFindBar();
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -308,19 +311,35 @@
       leaving = true;
       history.back();
     };
+    // Which sheet full screen shows: the one asked for ("want": a sheet tapped on a phone, or the
+    // filled one for Find and the tour), or else the one on show. With only one shown, that one.
+    // With both shown, whichever fills more of the screen, and the blank one, on top, if they tie.
+    let want = null;
+    const pick = () => {
+      const asked = typeof want === "string" ? canvases.find(c => c.classList.contains(want)) : want;
+      if (asked) return canvases.indexOf(asked);
+      const view = root.dataset.view;
+      if (view !== "both") return canvases.findIndex(c => c.classList.contains(view === "blank" ? "blank" : "filled"));
+      const seen = c => { const b = c.getBoundingClientRect(); return Math.max(0, Math.min(b.bottom, innerHeight) - Math.max(b.top, 0)); };
+      return canvases.reduce((best, c, k) => seen(c) > seen(canvases[best]) ? k : best, 0);
+    };
     open.addEventListener("click", () => {
-      // The sheet on show: the blank one when only it is shown, and otherwise the filled one.
-      const k = canvases.findIndex(c => c.classList.contains(root.dataset.view === "blank" ? "blank" : "filled"));
+      const k = pick();
+      want = null;
       current = zooms[Math.max(0, k)];
       root.classList.add("explore");
+      // Find and the tour work on the filled sheet, so they step aside while the blank one is open
+      // full screen (site.css).
+      root.classList.toggle("explore-blank", !!canvases[Math.max(0, k)] && canvases[Math.max(0, k)].classList.contains("blank"));
       current.enter();
       history.pushState({ explore: true }, "");
       if (root.requestFullscreen) root.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
       window.twelveTrack("full_screen", { sheet: sheetName });
     });
+    const openSheet = sheet => { want = sheet || null; open.click(); };
     close.addEventListener("click", leave);
-    // On a phone, a tap on the sheet before it is zoomed opens full screen (zoomable).
-    openFull = () => open.click();
+    // On a phone, a tap on a sheet before it is zoomed opens that sheet full screen (zoomable).
+    openFull = openSheet;
     addEventListener("popstate", exit);
     // Leaving the browser's full screen some other way (Esc, a swipe, or the back button on
     // Android) closes the sheet's full screen too.
@@ -356,6 +375,7 @@
     findFull.setAttribute("aria-label", "Find a name");
     findFull.append(lens());
     document.body.append(findFull);
+    setupTour(findBtn, () => openSheet("filled"));
     const bar = document.createElement("form");
     bar.className = "find-bar";
     bar.hidden = true;
@@ -421,7 +441,7 @@
       input.blur();
       // Full screen always shows the filled sheet while Find is on offer.
       const entering = !current;
-      if (entering) open.click();
+      if (entering) openSheet("filled");
       // Going full screen changes the screen's size, which fits the whole sheet to it again
       // (zoomable), so the zoom to the name waits until the size has stopped changing. A phone's
       // keyboard closing changes only the height, which keeps the zoom, so there is no wait for it.
@@ -444,6 +464,195 @@
     function done() { removeEventListener("resize", again); fn(); }
     addEventListener("resize", again);
     arm(wait);
+  }
+
+  // ---- The tour: the sheet a layer at a time ----
+  // A sheet can carry a short tour (window.twelveTour, set by its page): steps that build the sheet
+  // one layer at a time, each with a few words on what the layer is and why it is there, and a last
+  // step with the whole sheet. A layer still to come is hidden and the ones already shown step back
+  // (sheet.css), and in the first step the line draws itself in. The tour runs in full screen, with
+  // its card at the foot of the screen and the sheet fitted above it. "Tour" (before Find) starts
+  // it, and a first-time visitor is offered it once the sheet has drawn itself. Next and Back, the
+  // arrow keys, Esc, the × and closing full screen work it. It shows the filled sheet, so it is
+  // hidden while only the blank sheet is shown (sheet.css).
+  // The layers, in order: the line, from its first big mark (Creation) to its end (the new
+  // creation); the four rows; the three columns (at the top); the twelve boxes, just their frames,
+  // numbers and titles; and then the sheet's own levels, 1 to 4: the big names, the story on the
+  // line (with the rules that divide its shelves), the books, and the details (with the line under
+  // each box's title, which comes in quietly there, so it does not pull the eye away from the
+  // turning points). The title at the top shows all along.
+  const TOUR_LAYERS = 8;
+  const TOUR_SKIP = ".ripple, .slot, .find-hit, title, desc";
+  const TOUR_PARTS = [
+    [1, ".route, .branch, .link, .taper, .chev, .arrow, .end-name, .end-note"],
+    [2, ".row-num, .row-name, .row-range, .row-sub, .gap, .testament, .testament-line"],
+    [4, ".tile, .tilebar, .box-num, .box-title"],
+    [8, ".dwell, .house, .strike"],
+    [6, ".hair"]
+  ];
+  const TOUR_COLUMNS = ".col-word, .col-sub, .house, .strike";
+  function tourParts(svg) {
+    const parts = [], rows = svg.querySelectorAll(":scope > g.row"), first = rows[0] && rows[0].querySelector(".tile");
+    // The first row's big mark at the start of the line, and its name.
+    const startX = first ? +first.getAttribute("x") + 60 : -1;
+    const atStart = e => e.parentNode.parentNode === rows[0] && e.matches(".mark, .mark-halo, .mark-name") && e.getBBox().x < startX;
+    svg.querySelectorAll(":scope > g.row > g > *").forEach(e => {
+      if (e.matches(TOUR_SKIP)) return;
+      const hit = atStart(e) ? [1] : TOUR_PARTS.find(([, sel]) => e.matches(sel));
+      parts.push({ e, step: hit ? hit[0] : (+e.getAttribute("data-lv") || 4) + 4 });
+    });
+    // At the top, the column heads come with the columns and the key to the marks with the details.
+    svg.querySelectorAll(":scope > g.mast > *").forEach(e => {
+      if (e.matches(".find-key")) parts.push({ e, step: TOUR_LAYERS });
+      else if (e.matches(TOUR_COLUMNS)) parts.push({ e, step: 3 });
+      else if (e.matches("g")) [...e.children].forEach(c => { if (c.matches(TOUR_COLUMNS)) parts.push({ e: c, step: 3 }); });
+    });
+    return parts;
+  }
+  function setupTour(findBtn, openFull) {
+    const tour = window.twelveTour, root = document.documentElement;
+    if (!tour || !tour.steps || !tour.steps.length) return;
+    const steps = tour.steps;
+
+    // The button, before Find: steps rising, for a tour in steps.
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 16 16");
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = '<path d="M2 13.5h3.2v-3.4h3.4V6.7h3.4V3.3H14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    const btn = Object.assign(document.createElement("button"), { type: "button", className: "tourbtn", title: "Take a tour of the sheet" });
+    btn.setAttribute("aria-label", "Take a tour of the sheet");
+    btn.append(icon, Object.assign(document.createElement("span"), { className: "label", textContent: "Tour" }));
+    findBtn.before(btn);
+
+    // The card.
+    const card = document.createElement("div");
+    card.className = "tour-card";
+    card.hidden = true;
+    card.setAttribute("role", "dialog");
+    card.setAttribute("aria-label", "Tour of the sheet");
+    card.innerHTML = '<p class="tour-count"></p><b class="tour-title"></b><p class="tour-text"></p><div class="tour-dots"></div>' +
+      '<div class="tour-nav"><button type="button" class="tour-back">Back</button><button type="button" class="tour-next">Next</button></div>' +
+      '<button type="button" class="tour-close" aria-label="Close the tour">×</button>';
+    document.body.append(card);
+    const $ = s => card.querySelector(s);
+    // The dots: one for each step, and a click or tap on one goes straight to it.
+    steps.forEach((s, n) => {
+      const dot = Object.assign(document.createElement("button"), { type: "button", title: s.title });
+      dot.setAttribute("aria-label", `Step ${n + 1}: ${s.title}`);
+      dot.addEventListener("click", () => { step = n + 1; show(); });
+      $(".tour-dots").append(dot);
+    });
+    const fill = n => {
+      $(".tour-count").textContent = `${n} of ${steps.length}`;
+      $(".tour-title").textContent = steps[n - 1].title;
+      $(".tour-text").textContent = steps[n - 1].text;
+    };
+
+    // The offer to a first-time visitor, remembered in this browser once answered.
+    const KEY = "twelve-tour";
+    const seen = () => { try { return localStorage.getItem(KEY); } catch (e) { return "no"; } };
+    const remember = v => { try { localStorage.setItem(KEY, v); } catch (e) { /* this visit only */ } };
+    const offer = document.createElement("div");
+    offer.className = "tour-offer";
+    offer.hidden = true;
+    offer.innerHTML = '<p>New here? Take a one-minute tour of the sheet.</p><div><button type="button" class="tour-yes">Take the tour</button><button type="button" class="tour-no">No thanks</button></div>';
+    document.body.append(offer);
+
+    let step = 0, parts = [], running = false, begun = false, savedLevel = null;
+    const show = () => {
+      const all = step > TOUR_LAYERS;
+      parts.forEach(({ e, step: k }) => {
+        e.classList.toggle("t-hide", !all && k > step);
+        e.classList.toggle("t-dim", !all && k < step);
+      });
+      // The line draws itself in again each time the first step is shown.
+      root.classList.remove("tour-draw");
+      if (step === 1) { root.getBoundingClientRect(); root.classList.add("tour-draw"); }
+      fill(step);
+      [...$(".tour-dots").children].forEach((d, n) => d.classList.toggle("on", n === step - 1));
+      $(".tour-back").disabled = step === 1;
+      $(".tour-next").textContent = step === steps.length ? "Done" : "Next";
+    };
+    const go = d => {
+      const n = step + d;
+      if (n < 1) return;
+      if (n > steps.length) { end(true); return; }
+      step = n;
+      show();
+    };
+    const begin = () => {
+      const svg = document.querySelector(".canvas.exploring svg");
+      if (!svg) { running = false; return; }
+      begun = true;
+      parts = tourParts(svg);
+      parts.forEach(({ e }) => e.classList.add("t-hide"));
+      root.classList.add("touring");
+      card.hidden = false;
+      // The card keeps one height through the tour, its tallest step's, so the sheet above it
+      // stays put. The sheet is fitted again into the space left above the card.
+      card.style.minHeight = "";
+      const tallest = Math.max(...steps.map((s, n) => { fill(n + 1); return card.offsetHeight; }));
+      card.style.minHeight = tallest + "px";
+      root.style.setProperty("--tour-space", tallest + 24 + "px");
+      dispatchEvent(new Event("resize"));
+      root.getBoundingClientRect();
+      step = 1;
+      show();
+      $(".tour-next").focus({ preventScroll: true });
+    };
+    const start = () => {
+      if (running) return;
+      running = true;
+      begun = false;
+      remember("done");
+      offer.hidden = true;
+      hideNote();
+      // The opening drawing, if it is still going, is finished first, and every level is shown.
+      root.classList.add("drawn");
+      savedLevel = root.dataset.level;
+      root.dataset.level = "4";
+      window.twelveTrack("tour_start", { sheet: sheetName });
+      if (root.classList.contains("explore")) begin();
+      else { openFull(); setTimeout(begin, 550); }
+    };
+    function end(finished) {
+      if (!running) return;
+      running = false;
+      parts.forEach(({ e }) => e.classList.remove("t-hide", "t-dim"));
+      parts = [];
+      root.classList.remove("touring", "tour-draw");
+      root.style.removeProperty("--tour-space");
+      if (savedLevel) root.dataset.level = savedLevel;
+      card.hidden = true;
+      dispatchEvent(new Event("resize"));
+      window.twelveTrack(finished ? "tour_finish" : "tour_close", { sheet: sheetName, step });
+    }
+
+    btn.addEventListener("click", start);
+    $(".tour-next").addEventListener("click", () => go(1));
+    $(".tour-back").addEventListener("click", () => go(-1));
+    $(".tour-close").addEventListener("click", () => end(false));
+    offer.querySelector(".tour-yes").addEventListener("click", start);
+    offer.querySelector(".tour-no").addEventListener("click", () => { remember("no"); offer.hidden = true; });
+    document.addEventListener("keydown", e => {
+      if (!running || !begun) return;
+      if (e.key === "ArrowRight") go(1);
+      else if (e.key === "ArrowLeft") go(-1);
+      else if (e.key === "Escape") end(false);
+      else return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }, true);
+    // Closing full screen (the ×, Esc, or a phone's back button) ends the tour. The first-time
+    // offer shows as soon as the page opens, while the sheet draws itself in, so a newcomer sees
+    // straight away that there is a tour. It shows only on the filled sheet.
+    const watch = () => {
+      if (running && begun && !root.classList.contains("explore")) end(false);
+      const offerable = !seen() && !running && root.dataset.view !== "blank" && !root.classList.contains("explore-blank");
+      if (offer.hidden === offerable) offer.hidden = !offerable;
+    };
+    new MutationObserver(watch).observe(root, { attributes: true, attributeFilter: ["class", "data-view"] });
+    watch();
   }
 
   // A ring around a part of the sheet for a moment, to show where a found name is.
@@ -796,7 +1005,7 @@
         // A tap that hurried the drawing still opens full screen, but opens no note and fills in no blank.
         const { clientX, clientY } = touch, hurriedTap = justHurried();
         noteTimer = setTimeout(() => {
-          if (!fit && s <= 1 && openFull) { openFull(); return; }
+          if (!fit && s <= 1 && openFull) { openFull(canvas); return; }
           if (hurriedTap) return;
           if (svg.classList.contains("blank")) { revealAt(clientX, clientY, svg); return; }
           const n = noteAt(clientX, clientY, svg);
