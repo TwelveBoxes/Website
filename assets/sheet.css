@@ -336,6 +336,10 @@ svg { width: 100%; min-width: 820px; height: auto; display: block; }
    a whole sheet on its screen, the words measure a little wider than they draw once zoomed in, and
    anything placed after them, like a check mark, drifts away from them. */
 svg text { font-family: var(--sans); font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; text-rendering: geometricPrecision; }
+/* A word on a line, or with BC or AD, has its edge in a copy drawn just before it ("halo",
+   twelve.js), under all of its letters, so no piece of the word covers the edge of another. */
+svg text.halo { fill: none; pointer-events: none; }
+svg text.halo + text { stroke: none; }
 /* Weights. Ordinary words are a step heavier than regular (500), which holds up in print and
    light on dark. Every display word is Bodoni Moda at 500, with the sturdier shapes the font draws
    for smaller sizes ("opsz" 16), so its thin strokes keep their presence at any size. */
@@ -462,10 +466,15 @@ svg.blank .find, svg.blank .pic, svg.blank .find-key { visibility: hidden; }
 .tick.foretold { stroke: var(--ink3); stroke-dasharray: 2 1.6; stroke-linecap: butt; }
 .date.foretold { font-style: italic; font-weight: 400; fill: var(--ink3); }
 
-/* Places are named in capitals under the line, like a map, with a tick wherever the place changes */
-.place { font-size: 8px; font-weight: 600; letter-spacing: .17em; font-stretch: 82%; fill: var(--ink3); text-anchor: middle; }
+/* Places are named in capitals under the line, like a map, with a tick wherever the place changes.
+   The dashes stop short of a name, so it needs no paper-colored edge. */
+.place { font-size: 8px; font-weight: 600; letter-spacing: .17em; font-stretch: 82%; fill: var(--ink3); text-anchor: middle; stroke: none; }
 .placetick { fill: none; stroke: var(--ink3); stroke-width: .75; }
 .placeline { fill: none; stroke: var(--ink4); stroke-width: .75; stroke-dasharray: 2.5 2; }
+/* Where the Old Testament ends and the New begins: a light dashed line across the left margin,
+   with the names in small, light italic capitals above and below it. */
+.testament { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 7.5px; letter-spacing: .14em; fill: var(--ink4); stroke: none; }
+.testament-line { fill: none; stroke: var(--ink4); stroke-width: .75; stroke-dasharray: 2.5 2; }
 .emp { font-size: 8px; font-weight: 700; letter-spacing: .17em; font-stretch: 82%; fill: var(--ink2); text-anchor: middle; }
 .empline { fill: none; stroke: var(--ink3); stroke-width: .75; }
 .rulers { font-size: 9px; fill: var(--ink3); text-anchor: middle; }
@@ -539,7 +548,7 @@ svg.blank .find, svg.blank .pic, svg.blank .find-key { visibility: hidden; }
 /* The blank sheet keeps the frame, the line and the empty shapes, and leaves out the words.
    What belongs to a level ticked in Keep filled stays filled in (the script marks it "kept"). */
 svg.blank text { visibility: hidden; }
-svg.blank .mast-title, svg.blank .mast-meta, svg.blank .row-num, svg.blank .shelf-lab, svg.blank .legend, svg.blank .field, svg.blank .box-num { visibility: visible; }
+svg.blank .mast-title, svg.blank .mast-meta, svg.blank .row-num, svg.blank .shelf-lab, svg.blank .legend, svg.blank .field, svg.blank .box-num, svg.blank .testament { visibility: visible; }
 svg.blank .kept text, svg.blank text.kept { visibility: visible; }
 svg.blank .book:not(.kept) rect, svg.blank .badge.twelve:not(.kept) rect, svg.blank .badge.trio:not(.kept) rect, svg.blank .badge.tag:not(.kept) rect { fill: var(--paper); stroke: var(--ink4); stroke-width: .75; }
 svg.blank .book rect.lead, svg.blank .book.kept rect.lead { fill: none; }
@@ -591,6 +600,13 @@ svg.blank .kept .slot, svg.blank .slot.kept { display: none; }
    as see-through, which some office printers print unevenly. */
 .ripple { fill: none; stroke-width: 2; opacity: 0; }
 @media print { .ripple { display: none; } }
+/* When a visitor hurries the drawing (twelve.js), a soft warm light rises over the finished sheet
+   and fades, as if it had just come into being. */
+.sheet-glow { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, rgb(255 246 222 / .2), rgb(255 246 222 / .06) 55%, transparent 80%);
+  animation: sheet-glow .9s ease-out both; }
+@keyframes sheet-glow { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
+@media print, (prefers-reduced-motion: reduce) { .sheet-glow { display: none; } }
 /* Once the drawing has finished, or for the picture of a shared link or a poster view, every
    part shows as it is, at once. */
 :root.drawn svg.timed *, :root.drawn .layer-base, :root.drawn .layer-over, :root.drawn .route, :root.drawn .branch,

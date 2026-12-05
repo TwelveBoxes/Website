@@ -706,10 +706,13 @@
     addEventListener("mouseup", () => { drag = null; canvas.classList.remove("dragging"); });
     // A click on a name shows its note in the card, as a tap does on a phone. It waits a moment,
     // since a double-click zooms instead, and a drag is not a click.
+    // A click or tap that hurried the sheet's drawing (twelve.js marks the frame "data-hurried")
+    // only finishes the drawing: the visitor may not have seen what was under it.
+    const justHurried = () => Date.now() - (+canvas.dataset.hurried || 0) < 1000;
     let downAt = null, clickTimer = 0;
     canvas.addEventListener("mousedown", e => { downAt = { x: e.clientX, y: e.clientY }; });
     canvas.addEventListener("click", e => {
-      if (onFitBtn(e) || document.documentElement.classList.contains("touch")) return;
+      if (onFitBtn(e) || document.documentElement.classList.contains("touch") || justHurried()) return;
       if (downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 4) return;
       clearTimeout(clickTimer);
       const { clientX, clientY } = e;
@@ -790,9 +793,11 @@
         // One tap, once it is clear that no second tap is coming: on the page, before the sheet is
         // zoomed, it opens full screen, since the sheet is too small there to tap one name. In full
         // screen, or once zoomed, it shows the note under it, or on the blank sheet fills in a blank.
-        const { clientX, clientY } = touch;
+        // A tap that hurried the drawing still opens full screen, but opens no note and fills in no blank.
+        const { clientX, clientY } = touch, hurriedTap = justHurried();
         noteTimer = setTimeout(() => {
           if (!fit && s <= 1 && openFull) { openFull(); return; }
+          if (hurriedTap) return;
           if (svg.classList.contains("blank")) { revealAt(clientX, clientY, svg); return; }
           const n = noteAt(clientX, clientY, svg);
           if (n) showNote(n); else hideNote();

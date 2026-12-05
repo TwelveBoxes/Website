@@ -60,11 +60,11 @@
   // or sheet.css that changes how that sheet looks. Set the date part to today, and the last part
   // to the next number for that day (2026.11.30.1, 2026.11.30.2, then 2026.12.1.1 the next day).
   const VERSIONS = {
-    bible: "2026.12.4.1",
+    bible: "2026.12.4.2",
     history: "2026.12.1.1",
-    gospels: "2026.12.2.1",
-    church: "2026.12.2.1",
-    revelation: "2026.12.2.1",
+    gospels: "2026.12.4.1",
+    church: "2026.12.4.1",
+    revelation: "2026.12.4.1",
     tribes: "2026.12.1.1",
     disciples: "2026.12.1.1",
     nations: "2026.12.1.1",
@@ -723,9 +723,21 @@
       if (g.hasAttribute("data-layer")) e.setAttribute("data-lv", LV);
       return e;
     };
+    // A word that sits on a line hides the line behind it with an outline in the paper's color
+    // (sheet.css). The browser paints a word in pieces when part of it is set apart, like BC and AD
+    // in small capitals, and zoomed far in on a phone it can paint a word a letter at a time, so a
+    // later piece's outline covered the edge of the letter before it ("931 BC" read "931 EC"). The
+    // words that sit on lines, and any word with BC or AD, carry their outline in a copy of their
+    // own drawn just before them ("halo"), under all of their letters, and the word has none.
+    const HALO = /^(gap|legend|emp)\b/;
+    // A word whose style has no edge at all, like a row's years, needs no copy.
     const T = (g, cls, x, y, text, anchor) => {
       const attrs = { class: cls, x, y };
       if (anchor) attrs.style = "text-anchor:" + anchor;
+      if (HALO.test(cls) || /\b(BC|AD)\b/.test(typo(text))) {
+        const halo = add(g, "text", { ...attrs, class: cls + " halo" }, text);
+        if (getComputedStyle(halo).stroke === "none") halo.remove();
+      }
       return add(g, "text", attrs, text);
     };
     const titled = (node, text) => { if (text) node.appendChild(el("title", {}, text)); return node; };
@@ -869,6 +881,19 @@
       // without one breaks before its last word. The margin is as wide as the labels in it, which
       // end 9 before the grid.
       T(base, "row-num", PX, top + 43, ROMAN[i]);
+      // Where one part of the Bible ends and the next begins ("testaments": the row it begins at,
+      // and the names of the parts above and below), like the Old Testament and the New: a light
+      // dashed line across the margin in the gap above this row, level with the return that comes
+      // into the row through that gap, so the two read as one line across the page. The first
+      // name sits just above the line and the second just below, each with its own hover note
+      // ("aboveTip", "belowTip"). It is the outline (level 1).
+      if (cfg.testaments && cfg.testaments.row === i) {
+        const tm = cfg.testaments, ty = top - GAP / 2;
+        add(base, "path", { class: "testament-line", d: `M${PX} ${ty} H${GX0 - 9}` });
+        // A note's heading is the name as written, not in the sheet's capitals ("data-name").
+        titled(T(base, "testament", PX, ty - 3.5, tm.above.toUpperCase(), "start"), tm.aboveTip).setAttribute("data-name", tm.above);
+        titled(T(base, "testament", PX, ty + 9, tm.below.toUpperCase(), "start"), tm.belowTip).setAttribute("data-name", tm.below);
+      }
       const plain = r.name.replace("|", " ");
       const nameLines = r.name.includes("|") ? r.name.split("|")
         : measure(svg, "row-name", plain) > GX0 - 9 - PX
@@ -1202,12 +1227,15 @@
       const inL = x => x === 110 ? GX0 + 6 : x === 370 || x === 630 ? X(x) + GUT / 2 + 6 : X(x);
       const inR = x => x === 890 ? GX1 - 6 : x === 370 || x === 630 ? X(x) - GUT / 2 - 6 : X(x);
       const placeTicks = new Set(), placeDashes = [];
+      // The dashes stop 5 short of the name, and the name has no paper-colored edge, so a name
+      // that nearly fills its place, like Israel and Judah's in row III, still has a short run of
+      // dashes at each end without running into it. A run too short for one dash is left out.
       (r.places || []).forEach(pl => {
         const x0 = inL(pl.x0), x1 = inR(pl.x1), m = (x0 + x1) / 2, label = pl.label.toUpperCase();
         const w = measure(svg, "place", label);
         titled(T(base, "place", m, py + 9.5, label), pl.tip);
-        if (m - w / 2 - 4 - (x0 + 3) > 1) placeDashes.push(`M${x0 + 3} ${ply} H${m - w / 2 - 4}`);
-        if (x1 - 3 - (m + w / 2 + 4) > 1) placeDashes.push(`M${m + w / 2 + 4} ${ply} H${x1 - 3}`);
+        if (m - w / 2 - 5 - (x0 + 3) >= 4) placeDashes.push(`M${x0 + 3} ${ply} H${m - w / 2 - 5}`);
+        if (x1 - 3 - (m + w / 2 + 5) >= 4) placeDashes.push(`M${m + w / 2 + 5} ${ply} H${x1 - 3}`);
         placeTicks.add(x0.toFixed(2)); placeTicks.add(x1.toFixed(2));
       });
       if (placeDashes.length) add(base, "path", { class: "placeline", d: placeDashes.join(" ") });
@@ -1743,7 +1771,7 @@
     const SHAPES = ".book, .badge, .ndot, .wmark, .lmark";
     svg.querySelectorAll("text").forEach(t => {
       if (getComputedStyle(t).visibility !== "hidden" || t.closest(SHAPES)) return;
-      if (["mark-num", "fact", "keyline"].some(c => t.classList.contains(c)) || !t.textContent.trim()) return;
+      if (["mark-num", "fact", "keyline", "halo"].some(c => t.classList.contains(c)) || !t.textContent.trim()) return;
       const bb = t.getBBox();
       if (!bb.width) return;
       const g = el("g", { class: "slot" });
@@ -1792,12 +1820,52 @@
         done = setTimeout(() => { if (!root.classList.contains("film")) root.classList.add("drawn"); }, ((end || 1.5) + 1.4) * 1000);
       };
       settle();
+      // Hurry: a tap, a click or a zoom on the sheet, or Full screen or Find, while the sheet is
+      // still drawing itself in plays the rest of the drawing in under half a second. Then a soft
+      // light rises over the finished sheet and fades ("sheet-glow" in sheet.css), as if it had
+      // just come into being. A visitor who has seen the sheet before need not wait for it. Each
+      // drawing can be hurried once; Replay draws it again, and that can be hurried too.
+      const FAST = 450;
+      let hurried = false;
+      const hurry = () => {
+        if (hurried || ["drawn", "film", "card", "posterview"].some(c => root.classList.contains(c))) return false;
+        hurried = true;
+        document.getAnimations().forEach(a => {
+          const target = a.effect && a.effect.target;
+          if (!target || !target.closest || !target.closest(".canvas")) return;
+          const left = a.effect.getComputedTiming().endTime - (a.currentTime || 0);
+          if (left > FAST) a.playbackRate = left / FAST;
+        });
+        setTimeout(() => {
+          clearTimeout(done);
+          root.classList.add("drawn");
+          document.querySelectorAll(".canvas").forEach(c => {
+            const glow = c.appendChild(document.createElement("div"));
+            glow.className = "sheet-glow";
+            glow.addEventListener("animationend", () => glow.remove());
+            setTimeout(() => glow.remove(), 2000);
+          });
+        }, FAST);
+        return true;
+      };
+      // A tap or click on the sheet that hurries the drawing does only that: the visitor may not
+      // have seen what was under it, so it opens no note and fills in no blank. The sheet notes
+      // when it was hurried ("data-hurried"), and site.js leaves that tap or click alone. A tap on
+      // the page that opens full screen still opens it.
+      document.addEventListener("pointerdown", e => {
+        if (!e.target.closest || !e.target.closest(".canvas, .fullbtn, .findbtn, .explore-find")) return;
+        if (hurry()) { const canvas = e.target.closest(".canvas"); if (canvas) canvas.dataset.hurried = String(Date.now()); }
+      }, true);
+      document.addEventListener("wheel", e => {
+        if ((e.ctrlKey || e.metaKey || root.classList.contains("explore")) && e.target.closest && e.target.closest(".canvas")) hurry();
+      }, { capture: true, passive: true });
       // Replay: "drawn" goes on, which stops every movement, and straight off again once the page
       // has taken that in, which starts them all again from the beginning.
       const replay = document.querySelector(".replay");
       if (replay) replay.addEventListener("click", () => {
         // Counted in the site's visitor reports (site.js).
         if (window.twelveTrack) window.twelveTrack("replay", { sheet: cfg.path || "" });
+        hurried = false;
         root.classList.add("drawn");
         root.getBoundingClientRect();
         root.classList.remove("drawn");
