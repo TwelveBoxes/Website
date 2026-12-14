@@ -43,7 +43,7 @@
   // disk) every sheet opens as usual, so the unfinished ones can still be worked on. Add ?public to
   // an address here to see that page as a visitor would. When a sheet is ready, add its slug here
   // and its address to sitemap.xml.
-  const LIVE = ["bible"];
+  const LIVE = ["bible", "church-history"];
 
   // The site's root folder, worked out from where this file lives (assets/site.js).
   const root = new URL("..", document.currentScript.src);
