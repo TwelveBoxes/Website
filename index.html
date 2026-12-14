@@ -287,28 +287,41 @@
         outline: 2px solid var(--c2);
         outline-offset: 3px;
       }
-      /* A sheet that is not finished yet (LIVE in assets/site.js): faded, with "Coming soon" in place
-     of its buttons. */
-      .sheet.soon svg {
-        opacity: 0.45;
-        filter: grayscale(1);
+      /* The sheets that are not finished yet (LIVE in assets/site.js), on the public site: a short
+         list of names under "Coming soon", with what each covers, and no cards or links. */
+      .upcoming {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 14px 28px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
       }
-      .sheet.soon .meta,
-      .sheet.soon h3,
-      .sheet.soon .cols,
-      .sheet.soon .about {
-        opacity: 0.55;
+      .upcoming b {
+        display: block;
+        font-family: var(--display);
+        font-weight: 500;
+        font-variation-settings: "opsz" 16;
+        font-size: 17px;
       }
-      .soon-tag {
-        display: inline-block;
-        padding: 7px 16px;
-        border-radius: 999px;
-        border: 1px dashed var(--ink4);
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
+      .upcoming span {
+        display: block;
+        margin-top: 2px;
+        font-size: 12px;
         color: var(--ink3);
+      }
+      /* Two columns on a phone, so the list stays short. */
+      @media (max-width: 520px) {
+        .upcoming {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px 18px;
+        }
+        .upcoming b {
+          font-size: 15px;
+        }
+        .upcoming span {
+          font-size: 11px;
+        }
       }
 
       /* How the sheets work */
@@ -558,6 +571,35 @@
                 >Print blank</a
               >
               <a class="view" href="revelation/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+        <li class="sheet">
+          <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
+          <div>
+            <p class="meta">AD 70 to today &middot; 2,000 years</p>
+            <h3><a href="church-history/">Church History</a></h3>
+            <p class="cols">
+              <span>Presence</span><span class="dot">&middot;</span
+              ><span>Pride</span><span class="dot">&middot;</span
+              ><span>Promise</span>
+            </p>
+            <p class="about">
+              The story after the Bible, from the martyrs and the creeds to the
+              Reformation and the church in every nation.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="church-history/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="church-history/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="church-history/">View &rarr;</a>
             </div>
           </div>
         </li>
@@ -912,19 +954,37 @@
     </footer>
 
     <script>
-      // On the public site, a sheet that is not finished yet keeps its card, with no links and
-      // "Coming soon" in place of its buttons (LIVE in assets/site.js).
-      document.querySelectorAll(".sheet").forEach((card) => {
-        const a = card.querySelector("h3 a"),
-          slug = a.getAttribute("href").split("/")[0];
-        if (!window.twelveSoon || !twelveSoon(slug)) return;
-        card.classList.add("soon");
-        a.replaceWith(a.textContent);
-        const tag = document.createElement("span");
-        tag.className = "soon-tag";
-        tag.textContent = "Coming soon";
-        card.querySelector(".actions").replaceChildren(tag);
-      });
+      // On the public site, while some sheets are not finished yet (LIVE in assets/site.js), the
+      // finished ones come first, together, under "Ready to print". The rest are a short list under
+      // "Coming soon": each sheet's name and what it covers, with no card or link. On this computer
+      // (or once every sheet is finished) the page keeps its groups and every card.
+      (function () {
+        const cards = [...document.querySelectorAll(".sheet")];
+        const slugOf = (card) => card.querySelector("h3 a").getAttribute("href").split("/")[0];
+        const soon = cards.filter((card) => window.twelveSoon && twelveSoon(slugOf(card)));
+        if (!soon.length) return;
+        const make = (tag, cls, text) => {
+          const e = document.createElement(tag);
+          if (cls) e.className = cls;
+          if (text) e.textContent = text;
+          return e;
+        };
+        const ready = make("ul", "sheets");
+        cards.filter((card) => !soon.includes(card)).forEach((card) => ready.append(card));
+        const upcoming = make("ul", "upcoming");
+        soon.forEach((card) => {
+          const li = make("li");
+          li.append(make("b", "", card.querySelector("h3").textContent.trim()),
+            make("span", "", card.querySelector(".meta").textContent.trim()));
+          upcoming.append(li);
+          card.remove();
+        });
+        // The groups' headings and lists, now empty, give way to the two new sections.
+        document.querySelectorAll("main > .group-head, main > ul.sheets").forEach((e) => e.remove());
+        const intro = document.querySelector(".intro");
+        intro.after(make("h2", "group-head", "Ready to print"), ready,
+          make("h2", "group-head", "Coming soon"), upcoming);
+      })();
 
       // The small drawing on each card: twelve boxes in three colored columns, with the line that runs
       // through each row, dips in the middle column, and returns through the gap to the next row.

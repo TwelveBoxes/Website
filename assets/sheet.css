@@ -82,6 +82,10 @@
 :root[data-sheet="revelation"] {
   --night: #1b1828; --night-hair: #302d3a; --night-frame: #4b4851; --night-fill: #2e2b38;
   --poster-paper: #eeedf4; --poster-hair: #d8d7de; --poster-fill: #dcdbe2; --poster-frame: #c0bfc6; }
+/* Church history: deep stone grey, pale stone. */
+:root[data-sheet="church-history"] {
+  --night: #1f1e1b; --night-hair: #33322f; --night-frame: #4d4b47; --night-fill: #31302d;
+  --poster-paper: #f1efea; --poster-hair: #dbd9d4; --poster-fill: #dfddd8; --poster-frame: #c3c1bc; }
 /* People and places. Each of the four differs from the others in its set. */
 /* The tribes: deep olive, pale khaki. */
 :root[data-sheet="tribes"] {
@@ -443,6 +447,11 @@ svg text.halo + text { stroke: none; }
 /* The rows, in the left margin */
 .row-num { font-family: var(--display); font-size: 46px; stroke: none; }
 .row-name { font-family: var(--display); font-style: italic; font-size: 17px; stroke: none; }
+/* On screen a row's name has a wide invisible edge. The italic f of "family" reaches left past the
+   box the browser keeps for the word, and Safari on an iPhone redraws only that box as the zoomed
+   sheet moves, so the tail of the f was left behind on the screen. The edge makes the box wider than
+   the tail. Print leaves it out, since an invisible shape can make some printers print unevenly. */
+@media screen { .row-name { stroke: transparent; stroke-width: 14px; } }
 .row-range { font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; stroke: none; }
 .row-sub { font-size: 9px; fill: var(--ink3); stroke: none; }
 .shelf-lab { font-size: 8px; font-weight: 600; letter-spacing: .17em; font-stretch: 82%; fill: var(--ink3); text-anchor: end; stroke: none; }
@@ -511,6 +520,9 @@ svg.blank .find, svg.blank .pic, svg.blank .find-key { visibility: hidden; }
 /* Places are named in capitals under the line, like a map, with a tick wherever the place changes.
    The dashes stop short of a name, so it needs no paper-colored edge. */
 .place { font-size: 8px; font-weight: 600; letter-spacing: .17em; font-stretch: 82%; fill: var(--ink3); text-anchor: middle; stroke: none; }
+/* A name that nearly fills its place (twelve.js) has less space between its letters, to leave room
+   for its dashes. */
+.place.tight { letter-spacing: .1em; }
 .placetick { fill: none; stroke: var(--ink3); stroke-width: .75; }
 .placeline { fill: none; stroke: var(--ink4); stroke-width: .75; stroke-dasharray: 2.5 2; }
 /* Where the Old Testament ends and the New begins: a light dashed line across the left margin,

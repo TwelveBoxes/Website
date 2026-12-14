@@ -60,11 +60,12 @@
   // or sheet.css that changes how that sheet looks. Set the date part to today, and the last part
   // to the next number for that day (2026.11.30.1, 2026.11.30.2, then 2026.12.1.1 the next day).
   const VERSIONS = {
-    bible: "2026.12.4.4",
+    bible: "2026.12.14.1",
     history: "2026.12.1.1",
-    gospels: "2026.12.4.1",
+    gospels: "2026.12.14.1",
     church: "2026.12.4.1",
     revelation: "2026.12.4.1",
+    "church-history": "2026.12.14.2",
     tribes: "2026.12.1.1",
     disciples: "2026.12.1.1",
     nations: "2026.12.1.1",
@@ -1280,15 +1281,22 @@
       const inL = x => x === 110 ? GX0 + 6 : x === 370 || x === 630 ? X(x) + GUT / 2 + 6 : X(x);
       const inR = x => x === 890 ? GX1 - 6 : x === 370 || x === 630 ? X(x) - GUT / 2 - 6 : X(x);
       const placeTicks = new Set(), placeDashes = [];
-      // The dashes stop 5 short of the name, and the name has no paper-colored edge, so a name
-      // that nearly fills its place, like Israel and Judah's in row III, still has a short run of
-      // dashes at each end without running into it. A run too short for one dash is left out.
+      // The dashes stop 5 short of the name, and the name has no paper-colored edge. A name that
+      // nearly fills a wide place, like Israel and Judah's in row III, is set with less space
+      // between its letters ("tight"), and its dashes are a short run of three at each end, well
+      // clear of it, since a phone can draw the name a little wider than it measures here. A run
+      // too short for one dash is left out.
+      const RUN = 11.5;
       (r.places || []).forEach(pl => {
         const x0 = inL(pl.x0), x1 = inR(pl.x1), m = (x0 + x1) / 2, label = pl.label.toUpperCase();
-        const w = measure(svg, "place", label);
-        titled(T(base, "place", m, py + 9.5, label), pl.tip);
-        if (m - w / 2 - 5 - (x0 + 3) >= 4) placeDashes.push(`M${x0 + 3} ${ply} H${m - w / 2 - 5}`);
-        if (x1 - 3 - (m + w / 2 + 5) >= 4) placeDashes.push(`M${m + w / 2 + 5} ${ply} H${x1 - 3}`);
+        let cls = "place", w = measure(svg, cls, label);
+        const tight = x1 - x0 > 120 && w > x1 - x0 - 50;
+        if (tight) { cls = "place tight"; w = measure(svg, cls, label); }
+        titled(T(base, cls, m, py + 9.5, label), pl.tip);
+        const leftEnd = tight ? Math.min(x0 + 3 + RUN, m - w / 2 - 6) : m - w / 2 - 5;
+        const rightStart = tight ? Math.max(x1 - 3 - RUN, m + w / 2 + 6) : m + w / 2 + 5;
+        if (leftEnd - (x0 + 3) >= 4) placeDashes.push(`M${x0 + 3} ${ply} H${leftEnd}`);
+        if (x1 - 3 - rightStart >= 4) placeDashes.push(`M${rightStart} ${ply} H${x1 - 3}`);
         placeTicks.add(x0.toFixed(2)); placeTicks.add(x1.toFixed(2));
       });
       if (placeDashes.length) add(base, "path", { class: "placeline", d: placeDashes.join(" ") });

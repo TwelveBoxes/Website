@@ -18,7 +18,8 @@
     { slug: "history", name: "History" },
     { slug: "gospels", name: "Gospels" },
     { slug: "church", name: "Church" },
-    { slug: "revelation", name: "Revelation" }
+    { slug: "revelation", name: "Revelation" },
+    { slug: "church-history", name: "Church History" }
   ];
   const MORE = [
     { group: "People and places", pages: [
