@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Church History Timeline Chart, Printable · Twelve Boxes</title>
-<meta name="description" content="A printable church history timeline on one page: from the fall of Jerusalem in AD 70 to today, in twelve boxes, with the people, events, dates, places, writings and creeds of every age.">
+<meta name="description" content="A printable church history timeline on one page: from the fall of Jerusalem in AD 70 to today, in twelve boxes, with the people, events, dates, places, writings and doctrine of every age.">
 <!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Twelve Boxes">
@@ -19,7 +19,7 @@
 <!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
 <link rel="canonical" href="https://twelveboxes.com/church-history/">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "LearningResource", "name": "Church history in twelve boxes", "description": "A printable church history timeline on one page: from the fall of Jerusalem in AD 70 to today, in twelve boxes, with the people, events, dates, places, writings and creeds of every age.", "url": "https://twelveboxes.com/church-history/", "image": "https://twelveboxes.com/assets/share/church-history.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "Church history in twelve boxes", "description": "A printable church history timeline on one page: from the fall of Jerusalem in AD 70 to today, in twelve boxes, with the people, events, dates, places, writings and doctrine of every age.", "url": "https://twelveboxes.com/church-history/", "image": "https://twelveboxes.com/assets/share/church-history.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
 </script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
@@ -31,7 +31,7 @@
   <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
   <div class="sheet-about">
     <h2>On this sheet</h2>
-    <p>The story of the church on one page, from the fall of Jerusalem in AD 70 to today. Four rows tell it in order. Each row has three boxes, under the same columns as the Bible sheet: Presence of God, Pride of man and Promise of Christ. A line runs through all twelve boxes, with the people, events, dates and places of each age, and under it the writings and creeds that shaped the church.</p>
+    <p>The story of the church on one page, from the fall of Jerusalem in AD 70 to today. Four rows tell it in order. Each row has three boxes, under the same columns as the Bible sheet: Presence of God, Pride of man and Promise of Christ. A line runs through all twelve boxes, with the people, events, dates and places of each age. Under it are the writings of each age, and the question about the faith that each age fought over, with the answer it reached.</p>
     <ol>
       <li><b>Witnesses</b><span>The faith handed on · The great persecutions · Creeds and councils</span></li>
       <li><b>Monks and kings</b><span>Monks and missions · Church and power · The Word returns</span></li>
@@ -55,9 +55,14 @@
   // the Middle Ages, the Reformation and the modern church.
   //
   // Under each title, the line ("dwell") follows the Bible itself through the centuries.
-  // The story shelf holds writings that shaped each age, and the shelf under it creeds and
-  // confessions. Dates are the ones most histories give; where a year is uncertain, the hover
-  // note says "about".
+  // The story shelf holds writings that shaped each age, with creeds and confessions in dashed
+  // outline. The shelf under it ("doctrine") gives
+  // each box the question about the faith that its age fought over, the answer it reached, and
+  // where, drawn by rowExtra below. In the Pride boxes the answer is the error. The questions
+  // follow the order James Orr noticed in The Progress of Dogma (1901): the church settled its
+  // teaching about in the order of a book of theology, from God and Christ, to grace, to the
+  // cross, to justification and the work of salvation, to Scripture.
+  // Dates are the ones most histories give; where a year is uncertain, the hover note says "about".
   // ---------------------------------------------------------------
   const { b } = TwelveBoxes;
 
@@ -71,6 +76,9 @@
     const [y0, x0] = pts[n - 1], [y1, x1] = pts[n];
     return Math.round((x0 + (year - y0) * (x1 - x0) / (y1 - y0)) * 10) / 10;
   };
+
+  // The margin label of the doctrine shelf, level with its line ("dy", below the row's top).
+  const DOCTRINE_LABEL = dy => ({ text: "doctrine", dy, tip: "The question about the faith that each age fought over, and the answer it reached." });
 
   const COLS = [
     { word: "Presence", sub: "of God", tip: "Each row begins with God at work in his church by his Word and his Spirit, as Jesus promised: \"I am with you always, to the end of the age\" (Matthew 28:20 ESV). The line under each title follows the Bible itself through the centuries." },
@@ -105,7 +113,12 @@
       tip: "From the fall of Jerusalem in AD 70 to the Council of Chalcedon in 451. For 250 years the church is a hunted minority. Then it becomes the faith of the empire, and it sets down what it believes in the creeds. The Greek word for witness is martys, which gives us the word martyr (Acts 1:8).",
       rh: 288,
       y: { high: 104, low: 118, dates: 142, place: 151, story: 168, writ: 212 },
-      shelf: [{ text: "creeds", dy: 200, tip: "Creeds and confessions: what the church says it believes." }],
+      shelf: [DOCTRINE_LABEL(200)],
+      doctrine: [
+        { q: "What did the apostles teach?", a: "the rule of faith", src: "Irenaeus", tip: "Against the Gnostics, who claim a secret teaching, Irenaeus points to the faith the apostles taught openly in the churches they founded. He sums it up as the rule of faith: one God the Father, the Creator; one Lord Jesus Christ, who became flesh for our salvation; and the Holy Spirit (Against Heresies 1.10.1)." },
+        { q: "One God in three persons?", a: "the Trinity", src: "Tertullian, ~213", tip: "Some teach that the Father, the Son and the Spirit are one person under three names. Against them Tertullian is the first to use the Latin word trinitas, Trinity: one God in three persons (Against Praxeas, about 213)." },
+        { q: "Who is Jesus?", a: "truly God, truly man", src: "Nicene Creed, Chalcedon", tip: "The four great councils answer, from Nicaea (325) to Chalcedon (451). The Son is \"true God from true God\" (the Nicene Creed), one person, \"truly God and truly man\" (the Definition of Chalcedon)." }
+      ],
       heads: ["Sunday worship, ~155 AD", "Faithful unto death", "The 4 great councils"],
       listTop: 16,
       pitch: 14.5,
@@ -169,9 +182,7 @@
         { pin: s1(180), lane: 0, ...b("Against Heresies", "Irenaeus, about 180. It answers the Gnostics, who claimed a secret knowledge, with the Scriptures and the faith the apostles handed on. It names four Gospels and no more.") },
         { pin: s2(245), lane: 0, ...b("Hexapla", "Origen's Old Testament in six columns side by side, about 245: the Hebrew, the Hebrew in Greek letters, and four Greek translations. It is the first great work of Bible scholarship.") },
         { pin: s3(397), lane: 0, ...b("Confessions", "Augustine tells the story of his life as a prayer to God, about 397: \"You have made us for yourself, and our heart is restless until it rests in you\" (Confessions 1.1).") },
-        { pin: s3(426), lane: 0, ...b("City of God", "Augustine, 413 to 426, after the Goths sack Rome. Two cities run through history: the city of man, built on love of self, and the city of God, built on love of God.") },
-        { x0: s3(325), x1: s3(381), lane: 1, side: true, ...b("Nicene Creed", "Written at Nicaea (325) and completed at Constantinople (381). It confesses the Father, the Son \"true God from true God\", and the Holy Spirit \"the Lord, the giver of life\". It is the one creed shared by the Orthodox, Roman Catholic and Protestant churches.") },
-        { pin: s3(451), lane: 1, side: true, ...b("Definition of Chalcedon", "451. The council's statement of who Christ is: one person, truly God and truly man, in two natures.") }
+        { pin: s3(426), lane: 0, ...b("City of God", "Augustine, 413 to 426, after the Goths sack Rome. Two cities run through history: the city of man, built on love of self, and the city of God, built on love of God.") }
       ],
       lists: [
         // Box 1: Sunday worship as Justin Martyr tells it, about 155 (First Apology 67), in order.
@@ -216,7 +227,12 @@
       tip: "From Benedict's monastery in 529 to Erasmus's Greek New Testament in 1516. The gospel spreads through Europe, church and state grow into one Christendom, power corrupts the church, and the Bible begins to come back to the people.",
       rh: 288,
       y: { high: 104, low: 118, dates: 142, place: 151, story: 168, writ: 212 },
-      shelf: [{ text: "creeds", dy: 200, tip: "Creeds and confessions: what the church says it believes." }],
+      shelf: [DOCTRINE_LABEL(200)],
+      doctrine: [
+        { q: "Is grace God's gift?", a: "all of grace", src: "Orange, 529", tip: "Pelagius teaches that people can obey God without his grace. Augustine answers from Scripture that fallen people cannot turn to God unless God changes their hearts, and the church condemns Pelagius (Carthage, 418). In 529 the Council of Orange agrees with Augustine: even the beginning of faith is God's gift (Ephesians 2:8)." },
+        { q: "Who rules the church?", a: "the pope, says Rome", src: "1302", tip: "In 1302 Pope Boniface VIII declares that \"it is altogether necessary to salvation for every human creature to be subject to the Roman Pontiff\" (Unam Sanctam). The East has already refused the pope's claim, in 1054. In 1215 the Fourth Lateran Council also makes transubstantiation the church's teaching: the bread and wine become Christ's body and blood." },
+        { q: "Is Scripture over the pope?", a: "yes, says Wycliffe", src: "1378", tip: "Wycliffe teaches that the Bible is the highest authority, above popes and councils (On the Truth of Holy Scripture, 1378). Hus teaches the same in Prague. The Council of Constance condemns them both, and burns Hus (1415)." }
+      ],
       heads: ["The gospel to the peoples", "The first 4 crusades", "The Bible in print"],
       listTop: 16,
       pitch: 14.5,
@@ -233,7 +249,7 @@
       ],
       dwell: ["Copied in the monasteries", "In Latin, for the clergy", "In English, then in print"],
       dwellTips: [
-        "Monks copy the Bible by hand. The Lindisfarne Gospels are made in northern England about 715. Bede is translating John's Gospel into English when he dies in 735.",
+        "Monks copy the Bible by hand. The Lindisfarne Gospels are made in northern England about 715. Bede, whose Ecclesiastical History (731) makes popular the counting of years from Christ's birth (AD), is translating John's Gospel into English when he dies in 735.",
         "Few people can read, and the Bible is read only in Latin, which most do not understand. In 1229 the Council of Toulouse forbids lay people to have the books of the Old and New Testaments (canon 14).",
         "Wycliffe's followers finish the first whole Bible in English, from the Latin, about 1382. About 1455 Gutenberg prints the Bible at Mainz, and printed Bibles soon spread across Europe."
       ],
@@ -269,8 +285,8 @@
       bars: [
         // Too short for its name, so the name sits just past it ("out").
         { x0: s4(530), x1: s4(547), lane: 0, out: true, ...b("Rule of Benedict", "Benedict's short book of rules for monks, about 540: prayer seven times a day, work, reading, and obedience to the abbot. Most monasteries in the West come to live by it.") },
-        { pin: s4(731), lane: 0, ...b("Bede's History", "Bede's Ecclesiastical History of the English People (731), the story of how the gospel came to England. It makes popular the counting of years from the birth of Christ, AD (anno Domini).") },
-        { pin: s4(710), lane: 1, side: true, ...b("Apostles' Creed", "Its words grow from Rome's old creed for baptism, used by about 200, and reach the form we say today by about 710. It is named for the belief that it sums up what the apostles taught.") },
+        // A creed or confession has a dashed outline ("side"), a writing a solid one.
+        { pin: s4(710), lane: 0, side: true, ...b("Apostles' Creed", "Its words grow from Rome's old creed for baptism, used by about 200, and reach the form we say today by about 710. It is named for the belief that it sums up what the apostles taught.") },
         { pin: s5(1098), lane: 0, ...b("Why God Became Man", "Anselm of Canterbury, 1098 (Cur Deus Homo). Sinners owe God a debt they cannot pay. Only God can pay it, and only man owes it, so the Son of God became man to pay it on the cross.") },
         { pin: s5(1274), lane: 0, ...b("Summa", "Thomas Aquinas's Summa Theologica, 1265 to 1274: the whole of Christian teaching in questions and answers. He leaves it unfinished, saying that all he has written seems like straw beside what he has seen.") },
         { x0: s6(1382), x1: s6(1395), lane: 0, out: true, ...b("Wycliffe Bible", "The first whole Bible in English, translated from the Latin by Wycliffe's followers about 1382 and revised about 1395. Copied by hand, it is banned in England in 1409.") },
@@ -307,14 +323,19 @@
       rh: 304,
       // Box 9 has a second line of dates, for the Thirty Years' War, so the places sit lower.
       y: { high: 104, low: 118, dates: 142, place: 160, story: 177, writ: 221 },
-      shelf: [{ text: "creeds", dy: 209, tip: "Creeds and confessions: what the church says it believes." }],
+      shelf: [DOCTRINE_LABEL(209)],
+      doctrine: [
+        { q: "How is a sinner justified?", a: "faith alone", src: "Augsburg Confession", tip: "The Augsburg Confession (1530), article 4: we are justified freely for Christ's sake, through faith, when we believe that our sins are forgiven for his sake. \"For we hold that one is justified by faith apart from works of the law\" (Romans 3:28 ESV)." },
+        { q: "By faith alone?", a: "no, says Trent", src: "1547", tip: "In 1547 the Council of Trent curses anyone who says a sinner is justified by faith alone (session 6, canon 9). A year earlier it sets tradition beside Scripture, to be received with the same reverence (session 4, 1546)." },
+        { q: "Who does the saving?", a: "God, from first to last", src: "Canons of Dort", tip: "The Canons of Dort (1619) answer the followers of Arminius: God chooses, Christ redeems, the Spirit gives new life, and God keeps his people to the end. The Westminster Confession (1646) teaches the same, and Presbyterian, Congregational and Baptist churches adapt it as their own." }
+      ],
       heads: ["The 5 solas", "Wars of religion", "Shorter Catechism, question 1"],
       listTop: 16,
       pitch: 14.5,
       badges: [
         [{ t: "3 reformers", kind: "trio", tip: "Martin Luther in Wittenberg, Ulrich Zwingli in Zurich and John Calvin in Geneva, the three best known reformers." }],
         [{ t: "3 Oxford martyrs", kind: "trio", tip: "Hugh Latimer and Nicholas Ridley are burned at Oxford in 1555, and Thomas Cranmer, who wrote the Book of Common Prayer, in 1556. Foxe records Latimer's words at the stake: \"We shall this day light such a candle, by God's grace, in England, as I trust shall never be put out.\"" }],
-        [{ t: "3 Forms of Unity", kind: "trio", tip: "The Belgic Confession (1561), the Heidelberg Catechism (1563) and the Canons of Dort (1619). The Synod of Dort adopts all three for the Dutch Reformed churches, which still confess them." }]
+        [{ t: "3 Forms of Unity", kind: "trio", tip: "The Belgic Confession (1561), the Heidelberg Catechism (1563) and the Canons of Dort (1619). The Synod of Dort adopts all three for the Dutch Reformed churches, which still confess them. The Heidelberg Catechism begins: \"What is your only comfort in life and in death? That I am not my own, but belong with body and soul, both in life and in death, to my faithful Savior Jesus Christ.\"" }]
       ],
       titles: ["The gospel recovered", "Fires and wars", "Confessions, Puritans"],
       titleTips: [
@@ -373,11 +394,8 @@
         { x0: s7(1536), x1: 370, lane: 0, ...b("Calvin's Institutes", "Calvin's Institutes of the Christian Religion, first published in 1536 and enlarged until the last edition of 1559. It sets out Reformed teaching for centuries to come.") },
         // The Geneva Bible is the Bible of English Protestants until the King James Bible.
         { x0: s8(1560), x1: s8(1611), lane: 0, ...b("Geneva Bible", "1560, made by English exiles in Geneva: small, cheap, with verse numbers and notes for ordinary readers. It is the Bible of Shakespeare and of the Pilgrims.") },
-        { pin: s9(1678), lane: 0, ...b("Pilgrim's Progress", "John Bunyan, 1678. Christian leaves the City of Destruction for the Celestial City, and his burden falls away at the cross. For centuries it is read in English homes beside the Bible.") },
-        { pin: s7(1530), lane: 1, side: true, ...b("Augsburg Confession", "1530. The Lutheran confession presented to Emperor Charles V, written by Philip Melanchthon. Lutheran churches still confess it.") },
-        { x0: s8(1563), x1: s8(1565), lane: 1, side: true, out: true, ...b("Heidelberg Catechism", "1563, in 129 questions and answers. The first: \"What is your only comfort in life and in death? That I am not my own, but belong with body and soul, both in life and in death, to my faithful Savior Jesus Christ.\"") },
-        { x0: s9(1618), x1: s9(1620), lane: 1, side: true, out: true, ...b("Canons of Dort", "1619. The synod's answer to the followers of Arminius. They teach that salvation is God's work from first to last.") },
-        { x0: s9(1644), x1: s9(1647), lane: 1, side: true, out: true, ...b("Westminster Confession", "1646, with the Larger and Shorter Catechisms in 1647. Presbyterian churches still hold it, and Congregationalists (1658) and Baptists (1689) adapt it for their own confessions.") }
+        { pin: s9(1646), lane: 0, side: true, ...b("Westminster Confession", "1646, with the Larger and Shorter Catechisms in 1647. Presbyterian churches still hold it, and Congregationalists (1658) and Baptists (1689) adapt it for their own confessions.") },
+        { pin: s9(1678), lane: 0, ...b("Pilgrim's Progress", "John Bunyan, 1678. Christian leaves the City of Destruction for the Celestial City, and his burden falls away at the cross. For centuries it is read in English homes beside the Bible.") }
       ],
       lists: [
         // Box 7: the five solas, each with a verse that teaches it.
@@ -415,7 +433,12 @@
       endTip: "The church proclaims the Lord's death \"until he comes\" (1 Corinthians 11:26 ESV). \"This gospel of the kingdom will be proclaimed throughout the whole world as a testimony to all nations, and then the end will come\" (Matthew 24:14 ESV).",
       rh: 288,
       y: { high: 104, low: 118, dates: 142, place: 151, story: 168, writ: 212 },
-      shelf: [{ text: "creeds", dy: 200, tip: "Creeds and confessions: what the church says it believes." }],
+      shelf: [DOCTRINE_LABEL(200)],
+      doctrine: [
+        { q: "Must you be born again?", a: "yes, by the Spirit", src: "John 3:7", tip: "The revival preachers call churchgoers as well as unbelievers to be born again by the Spirit (John 3:3-8). Whitefield preaches again and again on Jesus' words, \"You must be born again\" (John 3:7 ESV)." },
+        { q: "Is the Bible God's Word?", a: "doubted by liberal teaching", src: "~1900", tip: "Liberal teaching treats the Bible as a human book, and many deny the miracles, the virgin birth and the bodily resurrection. In 1910 the Presbyterian church names five truths it will not give up: the Bible without error, the virgin birth, Christ's death in our place, his bodily resurrection, and his miracles. Rome, for its part, declares the pope infallible in 1870." },
+        { q: "Without error?", a: "yes, in all it affirms", src: "Lausanne, Chicago", tip: "The Lausanne Covenant (1974) affirms the Bible \"without error in all that it affirms\". The Chicago Statement on Biblical Inerrancy (1978) sets this out in 19 articles." }
+      ],
       heads: ["Hymns of revival", "Faithful in a doubting age", "Where Christians live, 1910 to 2010"],
       listTop: 16,
       pitch: 14.5,
@@ -451,9 +474,9 @@
         { x: s11(1887), name: "Spurgeon", date: "1887", tip: "Charles Spurgeon preaches to thousands in London from 1854 to 1892. In the Downgrade Controversy of 1887 he warns that churches are giving up the Bible, and he leaves the Baptist Union." },
         { x: s11(1914), name: "World War I", date: "1914", tip: "Christian nations fight each other from 1914 to 1918, and millions die. Many lose their confidence that the world is steadily getting better." },
         { x: s11(1923), raise: true, name: "Machen", date: "1923", tip: "J. Gresham Machen of Princeton writes Christianity and Liberalism (1923): liberal teaching is not another kind of Christianity but another religion. In 1929 he helps found Westminster Theological Seminary." },
-        { x: s11(1939), labelX: 598, name: "World War II", date: "1939", tip: "From 1939 to 1945. In Germany the Confessing Church resists Hitler's church, and across Europe Christians hide Jews, like Corrie ten Boom's family in the Netherlands." },
+        { x: s11(1939), labelX: 598, name: "World War II", date: "1939", tip: "From 1939 to 1945. In Germany the Confessing Church resists Hitler's church, as it declared at Barmen in 1934. Across Europe Christians hide Jews, like Corrie ten Boom's family in the Netherlands." },
         { x: s12(1956), labelX: 662, name: "Jim Elliot", date: "1956", tip: "In 1956 Jim Elliot and four other missionaries are killed by Waorani men in Ecuador. Within a few years Elisabeth Elliot and Rachel Saint live among the Waorani, and many come to Christ, among them some of the men who killed the missionaries." },
-        { x: s12(1974), name: "Lausanne", date: "1974", tip: "In 1974 Billy Graham and John Stott gather about 2,700 evangelical leaders from about 150 countries at Lausanne, Switzerland, to plan how to take the gospel to the whole world." },
+        { x: s12(1974), name: "Lausanne", date: "1974", tip: "In 1974 Billy Graham and John Stott gather about 2,700 evangelical leaders from about 150 countries at Lausanne, Switzerland, to plan how to take the gospel to the whole world. Their Lausanne Covenant, written chiefly by Stott, says: \"World evangelization requires the whole Church to take the whole gospel to the whole world.\"" },
         { x: s12(1989), name: "Berlin Wall", date: "1989", tip: "In 1989 prayer meetings for peace at St. Nicholas Church in Leipzig grow into the protests that help bring down the Berlin Wall. Communism falls across Eastern Europe, and its churches are free again." }
       ],
       dates: [
@@ -468,10 +491,8 @@
         { pin: s10(1792), lane: 0, ...b("Carey's Enquiry", "William Carey, 1792: An Enquiry into the Obligations of Christians to Use Means for the Conversion of the Heathens. Jesus' command to make disciples of all nations still binds the church (Matthew 28:19). The Baptist Missionary Society is founded that year.") },
         // Spurgeon's printed sermons run on from box 10 into box 11.
         { x0: s10(1855), x1: s11(1892), lane: 0, ...b("Spurgeon's sermons", "Spurgeon's sermons, printed each week from 1855 and read around the world, in more than 60 volumes.") },
-        { pin: s11(1937), lane: 0, ...b("The Cost of Discipleship", "Dietrich Bonhoeffer, 1937: \"cheap grace\" is grace without the cross, and costly grace calls a person to follow Jesus. The Nazis hang him in 1945.") },
-        { pin: s11(1934), lane: 1, side: true, ...b("Barmen Declaration", "1934. German pastors of the Confessing Church, against the church the Nazis control: Jesus Christ, as the Bible tells of him, is the one Word of God we are to hear, trust and obey.") },
-        { x0: s12(1952), x1: s12(1954), lane: 0, out: true, ...b("Mere Christianity", "C. S. Lewis, 1952, from his radio talks during the war. It sets out the faith Christians of every age have held in common.") },
-        { x0: s12(1974), x1: s12(1976), lane: 1, side: true, out: true, ...b("Lausanne Covenant", "1974, written chiefly by John Stott: \"World evangelization requires the whole Church to take the whole gospel to the whole world.\"") }
+        { pin: s11(1934), lane: 0, side: true, ...b("Barmen Declaration", "1934. German pastors of the Confessing Church, against the church the Nazis control: Jesus Christ, as the Bible tells of him, is the one Word of God we are to hear, trust and obey.") },
+        { x0: s12(1952), x1: s12(1954), lane: 0, out: true, ...b("Mere Christianity", "C. S. Lewis, 1952, from his radio talks during the war. It sets out the faith Christians of every age have held in common.") }
       ],
       lists: [
         // Box 10: hymns the revival sang. Watts wrote before the Awakening began.
@@ -486,7 +507,7 @@
           { cols: [{ at: 0, lead: "Hudson Taylor", text: "China Inland Mission, 1865", tip: "Hudson Taylor dresses as the Chinese do and sends missionaries into China's inland provinces." }] },
           { cols: [{ at: 0, lead: "Moody", text: "preaches in Britain, 1873", tip: "D. L. Moody, a Chicago shoe salesman turned preacher, holds great meetings in Britain from 1873 and then across America." }] },
           { cols: [{ at: 0, lead: "Amy Carmichael", text: "rescues children in India, 1901", tip: "Amy Carmichael takes in children rescued from temple prostitution in South India, at Dohnavur, from 1901." }] },
-          { cols: [{ at: 0, lead: "Bonhoeffer", text: "hanged by the Nazis, 1945", tip: "Dietrich Bonhoeffer, a pastor of the Confessing Church, is hanged at Flossenbürg on April 9, 1945, weeks before the war in Europe ends." }] }
+          { cols: [{ at: 0, lead: "Bonhoeffer", text: "hanged by the Nazis, 1945", tip: "Dietrich Bonhoeffer, a pastor of the Confessing Church, is hanged at Flossenbürg on April 9, 1945, weeks before the war in Europe ends. In The Cost of Discipleship (1937) he warns against \"cheap grace\", grace without the cross." }] }
         ],
         // Box 12: the share of the world's Christians in each part of the world (Pew Research
         // Center, Global Christianity, 2011).
@@ -508,7 +529,7 @@
     { title: "Twelve boxes", text: "Four chapters, each with those three movements, make twelve boxes, from the apostles' first students to the church in every nation." },
     { title: "The turning points", text: "Each chapter turns on a few great moments: the temple's fall and Constantine, Benedict and Wycliffe, Luther and the King James Bible, Edwards and Billy Graham." },
     { title: "The story on the line", text: "The people and events of each box come next, with their dates and places." },
-    { title: "Writings and creeds", text: "Under the line are writings that shaped each age, and the creeds and confessions the church wrote to say what it believes." },
+    { title: "Writings and doctrine", text: "Under the line are writings that shaped each age. Under them, each box asks the question about the faith that its age fought over, from \"Who is Jesus?\" to \"How is a sinner justified?\", and gives the answer it reached." },
     { title: "Every detail", text: "The lists fill in the picture: Sunday worship in 155, the four councils, the five solas, the hymns of revival. Under each title, a line follows the Bible itself: read, burned, copied, translated, printed, doubted, and now in more than 750 languages." },
     { title: "Now it's yours", text: "Tap or click any name to read its note. To build the sheet up again yourself, open View and step through Detail, from Outline to All. Print it filled in to study, or blank to fill in from memory." }
   ] };
@@ -519,6 +540,18 @@
     title: ["Church history ", "in twelve boxes"],
     meta: ["AD 70 TO TODAY", "2,000 YEARS IN 12 BOXES"],
     storyLabel: "WRITINGS",
+    // The doctrine shelf, on the second line of the story shelf: in each box the question in
+    // italic, then its answer, and at the right where it was answered. One hover note covers all three.
+    rowExtra: ({ r, top, base, T, titled, measure, tileL, tileR, level }) => {
+      level(3);
+      const y = top + r.y.story + 32;
+      (r.doctrine || []).forEach((d, k) => {
+        const x = tileL(k) + 10;
+        titled(T(base, "lead", x, y, d.q), d.tip);
+        titled(T(base, "bname", x + measure("lead", d.q) + 5, y, d.a), d.tip);
+        titled(T(base, "bnote", tileR(k) - 8, y, d.src), d.tip);
+      });
+    },
     // Printed under the grid on a poster only.
     verse: { text: "I will build my church, and the gates of hell shall not prevail against it.", ref: "Matthew 16:18" },
     label: "Church history drawn as a grid of twelve boxes",

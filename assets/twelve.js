@@ -65,7 +65,7 @@
     gospels: "2026.12.14.1",
     church: "2026.12.4.1",
     revelation: "2026.12.4.1",
-    "church-history": "2026.12.14.2",
+    "church-history": "2026.12.14.3",
     tribes: "2026.12.1.1",
     disciples: "2026.12.1.1",
     nations: "2026.12.1.1",
