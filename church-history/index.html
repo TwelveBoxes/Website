@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Church History Timeline Chart, Printable · Twelve Boxes</title>
-<meta name="description" content="A printable church history timeline on one page: from the fall of Jerusalem in AD 70 to today, in twelve boxes, with the people, events, dates, places, writings and doctrine of every age.">
+<meta name="description" content="A printable church history timeline on one page: from the fall of Jerusalem in AD 70 to today, in twelve boxes, with the people, events, dates, places, writings, doctrine and churches of every age.">
 <!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Twelve Boxes">
@@ -19,19 +19,23 @@
 <!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
 <link rel="canonical" href="https://twelveboxes.com/church-history/">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "LearningResource", "name": "Church history in twelve boxes", "description": "A printable church history timeline on one page: from the fall of Jerusalem in AD 70 to today, in twelve boxes, with the people, events, dates, places, writings and doctrine of every age.", "url": "https://twelveboxes.com/church-history/", "image": "https://twelveboxes.com/assets/share/church-history.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "Church history in twelve boxes", "description": "A printable church history timeline on one page: from the fall of Jerusalem in AD 70 to today, in twelve boxes, with the people, events, dates, places, writings, doctrine and churches of every age.", "url": "https://twelveboxes.com/church-history/", "image": "https://twelveboxes.com/assets/share/church-history.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
 </script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/sheet.css">
 <script src="../assets/site.js"></script>
+<style>
+  /* Church history is taller than the others, so it prints a little narrower to fit one page. */
+  :root { --print-width: 7.5in; }
+</style>
 </head>
 <body>
 <main>
   <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
   <div class="sheet-about">
     <h2>On this sheet</h2>
-    <p>The story of the church on one page, from the fall of Jerusalem in AD 70 to today. Four rows tell it in order. Each row has three boxes, under the same columns as the Bible sheet: Presence of God, Pride of man and Promise of Christ. A line runs through all twelve boxes, with the people, events, dates and places of each age. Under it are the writings of each age, and the question about the faith that each age fought over, with the answer it reached.</p>
+    <p>The story of the church on one page, from the fall of Jerusalem in AD 70 to today. Four rows tell it in order. Each row has three boxes, under the same columns as the Bible sheet: Presence of God, Pride of man and Promise of Christ. A line runs through all twelve boxes, with the people, events, dates and places of each age. Under it are the writings of each age, the question about the faith that each age fought over, with the answer it reached, and the churches that began in it, from the Orthodox and Catholic split of 1054 to the Lutherans, Baptists, Methodists and Pentecostals.</p>
     <ol>
       <li><b>Witnesses</b><span>The faith handed on · The great persecutions · Creeds and councils</span></li>
       <li><b>Monks and kings</b><span>Monks and missions · Church and power · The Word returns</span></li>
@@ -62,6 +66,9 @@
   // follow the order James Orr noticed in The Progress of Dogma (1901): the church settled its
   // teaching about in the order of a book of theology, from God and Christ, to grace, to the
   // cross, to justification and the work of salvation, to Scripture.
+  // Under that, the churches shelf ("churches") names the church families that begin in each
+  // box's years, each with the year most histories give for its start. A box where none begins
+  // says so in italic. It leaves out groups that deny the Trinity.
   // Dates are the ones most histories give; where a year is uncertain, the hover note says "about".
   // ---------------------------------------------------------------
   const { b } = TwelveBoxes;
@@ -79,6 +86,8 @@
 
   // The margin label of the doctrine shelf, level with its line ("dy", below the row's top).
   const DOCTRINE_LABEL = dy => ({ text: "doctrine", dy, tip: "The question about the faith that each age fought over, and the answer it reached." });
+  // The margin label of the churches shelf, one line under the doctrine shelf.
+  const CHURCHES_LABEL = dy => ({ text: "churches", dy, tip: "The church families that begin in each age, with the year most histories give for each one's start." });
 
   const COLS = [
     { word: "Presence", sub: "of God", tip: "Each row begins with God at work in his church by his Word and his Spirit, as Jesus promised: \"I am with you always, to the end of the age\" (Matthew 28:20 ESV). The line under each title follows the Bible itself through the centuries." },
@@ -111,9 +120,17 @@
       name: "Witnesses",
       range: ["70-451 AD", "~380 years"],
       tip: "From the fall of Jerusalem in AD 70 to the Council of Chalcedon in 451. For 250 years the church is a hunted minority. Then it becomes the faith of the empire, and it sets down what it believes in the creeds. The Greek word for witness is martys, which gives us the word martyr (Acts 1:8).",
-      rh: 288,
-      y: { high: 104, low: 118, dates: 142, place: 151, story: 168, writ: 212 },
-      shelf: [DOCTRINE_LABEL(200)],
+      rh: 301,
+      y: { high: 104, low: 118, dates: 142, place: 151, story: 168, writ: 225 },
+      shelf: [DOCTRINE_LABEL(200), CHURCHES_LABEL(213)],
+      churches: [
+        [{ lead: "one church, many cities", tip: "In these years there is one church, in cities across the empire, held together by the faith the apostles handed on. Groups that break away from it, like the Gnostics, do not last." }],
+        [{ lead: "splits, but none last", tip: "Novatian sets himself up as a rival bishop of Rome (251), and the Donatists of North Africa break away (311), both over whether to take back Christians who gave in under persecution. Neither church survives today." }],
+        [
+          { name: "Church of the East", year: "431", tip: "The churches of Persia, outside the Roman Empire, do not accept the Council of Ephesus (431) and go their own way. Their missionaries reach China by 635. The Assyrian Church of the East continues today." },
+          { name: "Coptic and Armenian", year: "451", tip: "The churches of Egypt, Armenia, Ethiopia and much of Syria do not accept Chalcedon's words about Christ's two natures (451). They are the Oriental Orthodox churches, and they continue today." }
+        ]
+      ],
       doctrine: [
         { q: "What did the apostles teach?", a: "the rule of faith", src: "Irenaeus", tip: "Against the Gnostics, who claim a secret teaching, Irenaeus points to the faith the apostles taught openly in the churches they founded. He sums it up as the rule of faith: one God the Father, the Creator; one Lord Jesus Christ, who became flesh for our salvation; and the Holy Spirit (Against Heresies 1.10.1)." },
         { q: "One God in three persons?", a: "the Trinity", src: "Tertullian, ~213", tip: "Some teach that the Father, the Son and the Spirit are one person under three names. Against them Tertullian is the first to use the Latin word trinitas, Trinity: one God in three persons (Against Praxeas, about 213)." },
@@ -225,9 +242,17 @@
       name: "Monks and kings",
       range: ["529-1516", "~1,000 years"],
       tip: "From Benedict's monastery in 529 to Erasmus's Greek New Testament in 1516. The gospel spreads through Europe, church and state grow into one Christendom, power corrupts the church, and the Bible begins to come back to the people.",
-      rh: 288,
-      y: { high: 104, low: 118, dates: 142, place: 151, story: 168, writ: 212 },
-      shelf: [DOCTRINE_LABEL(200)],
+      rh: 301,
+      y: { high: 104, low: 118, dates: 142, place: 151, story: 168, writ: 225 },
+      shelf: [DOCTRINE_LABEL(200), CHURCHES_LABEL(213)],
+      churches: [
+        [{ lead: "East and West drift apart", tip: "The East speaks Greek and looks to Constantinople. The West speaks Latin and looks to Rome. In 589 a council at Toledo, in Spain, adds \"and the Son\" to the Nicene Creed, which the East never accepts." }],
+        [
+          { name: "Orthodox and Catholic", year: "1054", tip: "In 1054 the churches of the East and the West excommunicate each other. The East becomes the Eastern Orthodox Church, and the West the Roman Catholic Church." },
+          { name: "Waldensians", year: "1173", tip: "The followers of Peter Waldo, who preach the Gospels in the people's own language. Long hunted as heretics, they join the Reformation in 1532, and the Waldensian Church in Italy continues today." }
+        ],
+        [{ name: "Moravians", year: "1457", tip: "The Unity of the Brethren, founded in Bohemia in 1457 by followers of Jan Hus, one of the oldest Protestant churches. Renewed at Herrnhut in 1727, it sends missionaries around the world." }]
+      ],
       doctrine: [
         { q: "Is grace God's gift?", a: "all of grace", src: "Orange, 529", tip: "Pelagius teaches that people can obey God without his grace. Augustine answers from Scripture that fallen people cannot turn to God unless God changes their hearts, and the church condemns Pelagius (Carthage, 418). In 529 the Council of Orange agrees with Augustine: even the beginning of faith is God's gift (Ephesians 2:8)." },
         { q: "Who rules the church?", a: "the pope, says Rome", src: "1302", tip: "In 1302 Pope Boniface VIII declares that \"it is altogether necessary to salvation for every human creature to be subject to the Roman Pontiff\" (Unam Sanctam). The East has already refused the pope's claim, in 1054. In 1215 the Fourth Lateran Council also makes transubstantiation the church's teaching: the bread and wine become Christ's body and blood." },
@@ -320,10 +345,24 @@
       name: "Reformers",
       range: ["1517-1689", "~170 years"],
       tip: "From Luther's 95 Theses in 1517 to 1689. The gospel is recovered from Scripture, fought over in councils, fires and wars, and handed on in Bibles, confessions and the books of the Puritans.",
-      rh: 304,
+      rh: 317,
       // Box 9 has a second line of dates, for the Thirty Years' War, so the places sit lower.
-      y: { high: 104, low: 118, dates: 142, place: 160, story: 177, writ: 221 },
-      shelf: [DOCTRINE_LABEL(209)],
+      y: { high: 104, low: 118, dates: 142, place: 160, story: 177, writ: 234 },
+      shelf: [DOCTRINE_LABEL(209), CHURCHES_LABEL(222)],
+      churches: [
+        [
+          { name: "Lutheran", year: "1517", tip: "The churches that follow Luther. They set out their faith in the Augsburg Confession (1530), and Luther's Small Catechism (1529) teaches it to their children." },
+          { name: "Reformed", year: "1523", tip: "The churches that follow Zwingli in Zurich, which takes up the Reformation in 1523, and Calvin in Geneva. The Dutch Reformed, the Hungarian Reformed and the Presbyterians grow from them." },
+          { name: "Anabaptist", year: "1525", tip: "In Zurich in 1525 some of Zwingli's students baptize each other as believers. Hunted by Catholics and Protestants alike, they become the Mennonites (after Menno Simons), the Hutterites and later the Amish." },
+          { name: "Anglican", year: "1534", tip: "In 1534 the Act of Supremacy makes Henry VIII head of the Church of England in place of the pope. Cranmer's Book of Common Prayer (1549) shapes its worship. The Episcopal Church in America comes from it." }
+        ],
+        [
+          { name: "Presbyterian", year: "1560", tip: "In 1560 Scotland's parliament adopts the Scots Confession, written by John Knox and others. The church is ruled by elders (presbyters) rather than bishops, which gives it its name." },
+          { name: "Congregational", year: "~1581", tip: "Robert Browne gathers a church at Norwich about 1581, ruled by its own members under Christ. The Pilgrims and Puritans carry these churches to New England." },
+          { name: "Baptist", year: "1609", tip: "John Smyth, an English exile in Amsterdam, baptizes himself and others as believers in 1609. In 1612 Thomas Helwys starts the first Baptist church in England. The Baptist Confession of 1689 follows Westminster." }
+        ],
+        [{ name: "Quakers", year: "1652", tip: "George Fox begins preaching in the north of England in 1652 that Christ speaks to each person by an inner light. The Society of Friends meets in silence, with no ministers, and is among the first to oppose slavery." }]
+      ],
       doctrine: [
         { q: "How is a sinner justified?", a: "faith alone", src: "Augsburg Confession", tip: "The Augsburg Confession (1530), article 4: we are justified freely for Christ's sake, through faith, when we believe that our sins are forgiven for his sake. \"For we hold that one is justified by faith apart from works of the law\" (Romans 3:28 ESV)." },
         { q: "By faith alone?", a: "no, says Trent", src: "1547", tip: "In 1547 the Council of Trent curses anyone who says a sinner is justified by faith alone (session 6, canon 9). A year earlier it sets tradition beside Scripture, to be received with the same reverence (session 4, 1546)." },
@@ -431,9 +470,24 @@
       endName: "Until he comes",
       endNote: "the gospel to all nations",
       endTip: "The church proclaims the Lord's death \"until he comes\" (1 Corinthians 11:26 ESV). \"This gospel of the kingdom will be proclaimed throughout the whole world as a testimony to all nations, and then the end will come\" (Matthew 24:14 ESV).",
-      rh: 288,
-      y: { high: 104, low: 118, dates: 142, place: 151, story: 168, writ: 212 },
-      shelf: [DOCTRINE_LABEL(200)],
+      rh: 301,
+      y: { high: 104, low: 118, dates: 142, place: 151, story: 168, writ: 225 },
+      shelf: [DOCTRINE_LABEL(200), CHURCHES_LABEL(213)],
+      churches: [
+        [
+          { name: "Methodist", year: "1739", tip: "John Wesley's societies, from 1739, meet in small classes inside the Church of England. In America they become the Methodist Episcopal Church in 1784." },
+          { name: "African Methodist", year: "1816", tip: "Richard Allen and other Black Methodists in Philadelphia, pulled from their knees at prayer in a white church, found the African Methodist Episcopal Church in 1816, the first independent Black denomination in America." },
+          { name: "Churches of Christ", year: "1832", tip: "The followers of Barton Stone and Alexander Campbell join in 1832, to restore the church of the New Testament with no creed but the Bible. The Churches of Christ and the Disciples of Christ grow from them." }
+        ],
+        [
+          { name: "Salvation Army", year: "1865", tip: "William Booth starts a mission in London's East End in 1865, preaching to the poor and feeding them. In 1878 it takes the name the Salvation Army, with uniforms and ranks." },
+          { name: "Pentecostal", year: "1906", tip: "A revival on Azusa Street in Los Angeles, from 1906, led by William Seymour, teaches a baptism in the Spirit with speaking in tongues. The Assemblies of God (1914) and many others grow from it. Pentecostal and charismatic Christians are now about a quarter of all Christians (Pew Research Center, 2011)." }
+        ],
+        [
+          { name: "Charismatic", year: "1960", tip: "In 1960 Dennis Bennett, an Episcopal priest in California, tells his church he has spoken in tongues. The charismatic renewal carries Pentecostal teaching into the older churches, Catholic ones too." },
+          { name: "non-denominational", tip: "Churches that belong to no denomination, many of them started since the 1960s, like Calvary Chapel (1965). Their numbers in America have grown quickly since the 1970s." }
+        ]
+      ],
       doctrine: [
         { q: "Must you be born again?", a: "yes, by the Spirit", src: "John 3:7", tip: "The revival preachers call churchgoers as well as unbelievers to be born again by the Spirit (John 3:3-8). Whitefield preaches again and again on Jesus' words, \"You must be born again\" (John 3:7 ESV)." },
         { q: "Is the Bible God's Word?", a: "doubted by liberal teaching", src: "~1900", tip: "Liberal teaching treats the Bible as a human book, and many deny the miracles, the virgin birth and the bodily resurrection. In 1910 the Presbyterian church names five truths it will not give up: the Bible without error, the virgin birth, Christ's death in our place, his bodily resurrection, and his miracles. Rome, for its part, declares the pope infallible in 1870." },
@@ -529,7 +583,7 @@
     { title: "Twelve boxes", text: "Four chapters, each with those three movements, make twelve boxes, from the apostles' first students to the church in every nation." },
     { title: "The turning points", text: "Each chapter turns on a few great moments: the temple's fall and Constantine, Benedict and Wycliffe, Luther and the King James Bible, Edwards and Billy Graham." },
     { title: "The story on the line", text: "The people and events of each box come next, with their dates and places." },
-    { title: "Writings and doctrine", text: "Under the line are writings that shaped each age. Under them, each box asks the question about the faith that its age fought over, from \"Who is Jesus?\" to \"How is a sinner justified?\", and gives the answer it reached." },
+    { title: "Writings, doctrine, churches", text: "Under the line are writings that shaped each age. Under them, each box asks the question about the faith that its age fought over, from \"Who is Jesus?\" to \"How is a sinner justified?\", and gives the answer it reached. The last line names the churches that began in each age, so you can find where your own church comes from." },
     { title: "Every detail", text: "The lists fill in the picture: Sunday worship in 155, the four councils, the five solas, the hymns of revival. Under each title, a line follows the Bible itself: read, burned, copied, translated, printed, doubted, and now in more than 750 languages." },
     { title: "Now it's yours", text: "Tap or click any name to read its note. To build the sheet up again yourself, open View and step through Detail, from Outline to All. Print it filled in to study, or blank to fill in from memory." }
   ] };
@@ -540,7 +594,8 @@
     title: ["Church history ", "in twelve boxes"],
     meta: ["AD 70 TO TODAY", "2,000 YEARS IN 12 BOXES"],
     storyLabel: "WRITINGS",
-    // The doctrine shelf, on the second line of the story shelf: in each box the question in
+    // The doctrine shelf, on the second line of the story shelf, and the churches shelf on the
+    // third (see "churches" at the top). In the doctrine shelf, each box has the question in
     // italic, then its answer, and at the right where it was answered. One hover note covers all three.
     rowExtra: ({ r, top, base, T, titled, measure, tileL, tileR, level }) => {
       level(3);
@@ -550,6 +605,25 @@
         titled(T(base, "lead", x, y, d.q), d.tip);
         titled(T(base, "bname", x + measure("lead", d.q) + 5, y, d.a), d.tip);
         titled(T(base, "bnote", tileR(k) - 8, y, d.src), d.tip);
+      });
+      // The churches shelf, one line lower: each church's name, then its year. A box where no
+      // church begins says why in italic ("lead"). Each entry's hover note covers its name and year.
+      (r.churches || []).forEach((list, k) => {
+        let x = tileL(k) + 10;
+        list.forEach(c => {
+          if (c.lead) {
+            titled(T(base, "lead", x, y + 13, c.lead), c.tip);
+            x += measure("lead", c.lead) + 9;
+            return;
+          }
+          titled(T(base, "bname", x, y + 13, c.name), c.tip);
+          x += measure("bname", c.name);
+          if (c.year) {
+            titled(T(base, "pyr", x + 3, y + 13, c.year), c.tip);
+            x += 3 + measure("pyr", c.year);
+          }
+          x += 9;
+        });
       });
     },
     // Printed under the grid on a poster only.

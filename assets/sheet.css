@@ -9,7 +9,8 @@
    sans, for every label, set in capitals where it names a place or a shelf. All three are
    served from assets/fonts (see site.css).
 
-   Color. Each column has one color: gold, crimson, blue. The line changes color as it
+   Color. Each column has one color: gold, crimson, blue (green, violet, copper on church history,
+   so it reads as its own sheet). The line changes color as it
    passes through the columns. The color is also on the rule under each box's heading (on a
    roster sheet, the bar at the top of each box), the
    box number, the badges and the houses. Everything else is black and grey, and nothing
@@ -60,7 +61,7 @@
    ("night"). A Color poster is printed on its own pale paper tone ("poster-paper"); a letter page
    stays white, to save ink, and B&W stays white. The hairlines, frames and fills of each are the
    paper made a fixed step lighter or darker, so they sit the same way on every tone. Gold, red and
-   blue are the same on every sheet. A new sheet needs an entry here; without one it keeps the warm
+   blue are the same on every Bible sheet; church history has its own three. A new sheet needs an entry here; without one it keeps the warm
    near-black and white paper. */
 :root { --poster-paper: #fff; --poster-hair: #ebe7e0; --poster-fill: #efece6; --poster-frame: #d6d1c7; }
 /* The Bible: warm black, warm ivory. */
@@ -82,10 +83,16 @@
 :root[data-sheet="revelation"] {
   --night: #1b1828; --night-hair: #302d3a; --night-frame: #4b4851; --night-fill: #2e2b38;
   --poster-paper: #eeedf4; --poster-hair: #d8d7de; --poster-fill: #dcdbe2; --poster-frame: #c0bfc6; }
-/* Church history: deep stone grey, pale stone. */
+/* Church history: deep slate, pale slate. It is the one sheet with its own column colors, so it
+   never reads as a Bible sheet: green, violet and copper in place of gold, red and blue. The Bible
+   sheets are warm, and this one is cool. B&W still turns all three black. */
 :root[data-sheet="church-history"] {
-  --night: #1f1e1b; --night-hair: #33322f; --night-frame: #4d4b47; --night-fill: #31302d;
-  --poster-paper: #f1efea; --poster-hair: #dbd9d4; --poster-fill: #dfddd8; --poster-frame: #c3c1bc; }
+  --night: #161b21; --night-hair: #2b3033; --night-frame: #464b51; --night-fill: #292e34;
+  --poster-paper: #edf0f2; --poster-hair: #d7dadc; --poster-fill: #dbdee0; --poster-frame: #bfc2c4; }
+:root[data-sheet="church-history"]:not([data-ink="black"]) {
+  --c1: #2f8559; --c1d: #1f6842; --c2: #7e4aa8; --c2d: #653889; --c3: #c2611d; --c3d: #9c4a12; }
+:root[data-sheet="church-history"][data-ink="dark"] .canvas, svg:root[data-sheet="church-history"][data-ink="dark"] {
+  --c1: #4bae7c; --c1d: #79c99e; --c2: #a57fd3; --c2d: #c0a3e6; --c3: #e07f38; --c3d: #eda068; }
 /* People and places. Each of the four differs from the others in its set. */
 /* The tribes: deep olive, pale khaki. */
 :root[data-sheet="tribes"] {

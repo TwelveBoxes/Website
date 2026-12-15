@@ -239,6 +239,12 @@
       .cols .dot {
         color: var(--ink4);
       }
+      /* Church history has its own column colors (see assets/sheet.css), so its card does too. */
+      .sheet.theme-church-history {
+        --c1: #2f8559; --c1d: #1f6842;
+        --c2: #7e4aa8; --c2d: #653889;
+        --c3: #c2611d; --c3d: #9c4a12;
+      }
       .about {
         margin: 10px 0 16px;
         font-family: var(--serif);
@@ -575,7 +581,7 @@
             </div>
           </div>
         </li>
-        <li class="sheet">
+        <li class="sheet theme-church-history">
           <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
           <div>
             <p class="meta">AD 70 to today &middot; 2,000 years</p>
