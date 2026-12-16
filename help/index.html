@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible Verses for Hard Times Chart, Printable · Twelve Boxes</title>
+<meta name="description" content="Bible verses for hard times on one printable page: twelve troubles, from guilt and grief to loneliness and worry, each with a verse to pray, a promise to remember, a step to take, and a verse to hold on to.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="Help in trouble, in twelve boxes">
+<meta property="og:description" content="Bible verses for hard times on one printable page: twelve troubles, each with a verse to pray, a promise, a step to take, and a verse to hold on to.">
+<meta property="og:url" content="https://twelveboxes.com/help/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/help.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/help/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "Help in trouble, in twelve boxes", "description": "Bible verses for hard times on one printable page: twelve troubles, from guilt and grief to loneliness and worry, each with a verse to pray, a promise to remember, a step to take, and a verse to hold on to.", "url": "https://twelveboxes.com/help/", "image": "https://twelveboxes.com/assets/share/help.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>Twelve hard times, with the Bible's help for each, for yourself or for someone you are helping. Each box gives a verse to pray, a promise to remember, a step to take, and a verse to hold on to. The columns are where the trouble sits: behind you, in what has happened; around you, in what you face now; or ahead of you, in what may come. The rows are parts of life: with God, the body and loss, with people, and daily life.</p>
+    <ol>
+      <li><b>With God</b><span>Guilty · Tempted · Doubting</span></li>
+      <li><b>Body and loss</b><span>Grieving · Sick · Facing death</span></li>
+      <li><b>With people</b><span>Hurt · Lonely · A prodigal</span></li>
+      <li><b>Daily life</b><span>Discouraged · A decision · Anxious</span></li>
+    </ol>
+    <p>The sheet is a place to start, not a replacement for a pastor, a counselor or a doctor. If you, or someone you are helping, is thinking about suicide, call or text 988 in the United States, or your local emergency number.</p>
+    <p>Print it on letter paper at 100% scale, filled to keep or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // Help in trouble, in twelve boxes: the data. assets/twelve.js draws it as a
+  // roster, one hard time to a box.
+  //
+  // The columns are where the trouble sits in time, like the columns of the New Testament
+  // teaching sheet: behind you (what has happened, met by what Christ has done), around you
+  // (what you face now, met by his help now), and ahead of you (what may come, met by his
+  // promises). The rows are parts of life: with God, the body and loss, with people, and daily
+  // life. Four more troubles are folded into the closest boxes: afraid into Anxious, angry into
+  // Hurt, weary into Discouraged, and needs into Anxious.
+  //
+  // Every box gives the same three lines, and a verse at the foot:
+  //   Pray      a verse to pray, most often from the Psalms
+  //   Remember  a promise of God
+  //   Do        a step to take
+  // The words on each line are short forms. The full verse is in its hover note, in ESV
+  // wording. The verse at the foot of each box is printed in full, in ESV wording.
+  // ---------------------------------------------------------------
+
+  const COLS = [
+    { word: "Behind", sub: "what has happened", tip: "Trouble from the past: what you did, what was done to you, or what you lost. Here the answer is what Christ has already done." },
+    { word: "Around", sub: "what you face now", tip: "Trouble you are in today. Here the answer is God's help now: \"God is our refuge and strength, a very present help in trouble\" (Psalm 46:1 ESV)." },
+    { word: "Ahead", sub: "what may come", tip: "Trouble you see coming, or fear might come. Here the answer is God's promises, which he keeps." }
+  ];
+
+  const FIELDS = ["Pray", "Remember", "Do"];
+
+  const rows = [
+    {
+      name: "With|God",
+      range: ["guilt, sin", "and doubt"],
+      gap: "Behind you, what Christ has done. Around you, his help now. Ahead of you, his promises.",
+      boxes: [
+        { name: "Guilty", sub: "or ashamed",
+          tip: "When you know you have sinned, or the past still accuses you. See also Forgiven and adopted, on the New Testament teaching sheet.",
+          facts: [
+            { text: "create in me a clean heart", ref: "Psalm 51:10", tip: "\"Create in me a clean heart, O God, and renew a right spirit within me\" (Psalm 51:10 ESV). David prays it after his sin with Bathsheba." },
+            { text: "he is faithful to forgive", ref: "1 John 1:9", tip: "\"If we confess our sins, he is faithful and just to forgive us our sins and to cleanse us from all unrighteousness\" (1 John 1:9 ESV)." },
+            { text: "confess, and turn from it", ref: "Proverbs 28:13", tip: "\"Whoever conceals his transgressions will not prosper, but he who confesses and forsakes them will obtain mercy\" (Proverbs 28:13 ESV)." }
+          ],
+          key: { lines: ["There is therefore now no condemnation", "for those who are in Christ Jesus."], ref: "Romans 8:1", tip: "Romans 8:1 ESV. God's verdict on everyone who is in Christ, and it does not change." } },
+        { name: "Tempted", sub: "pulled toward sin",
+          tip: "When something pulls at you that you know is wrong. See also Be holy, on the New Testament teaching sheet.",
+          facts: [
+            { text: "lead us not into temptation", ref: "Matthew 6:13", tip: "From the Lord's Prayer: \"And lead us not into temptation, but deliver us from evil\" (Matthew 6:13 ESV)." },
+            { text: "Jesus was tempted too", ref: "Hebrews 4:15", tip: "\"We do not have a high priest who is unable to sympathize with our weaknesses, but one who in every respect has been tempted as we are, yet without sin\" (Hebrews 4:15 ESV)." },
+            { text: "flee, and pursue the good", ref: "2 Timothy 2:22", tip: "\"So flee youthful passions and pursue righteousness, faith, love, and peace, along with those who call on the Lord from a pure heart\" (2 Timothy 2:22 ESV)." }
+          ],
+          key: { lines: ["God is faithful, and he will not let", "you be tempted beyond your ability."], ref: "1 Corinthians 10:13", tip: "\"God is faithful, and he will not let you be tempted beyond your ability, but with the temptation he will also provide the way of escape\" (1 Corinthians 10:13 ESV)." } },
+        { name: "Doubting", sub: "will God come through?",
+          tip: "When you wonder whether it is all true, or whether God will keep his word.",
+          facts: [
+            { text: "help my unbelief", ref: "Mark 9:24", tip: "A father whose son is suffering cries to Jesus, \"I believe; help my unbelief!\" (Mark 9:24 ESV). Jesus heals the boy." },
+            { text: "he keeps his promises", ref: "Hebrews 10:23", tip: "\"Let us hold fast the confession of our hope without wavering, for he who promised is faithful\" (Hebrews 10:23 ESV)." },
+            { text: "take your doubts to God", ref: "Psalm 73:17", tip: "Asaph nearly loses his faith watching the wicked prosper, \"until I went into the sanctuary of God; then I discerned their end\" (Psalm 73:17 ESV). For those helping: \"have mercy on those who doubt\" (Jude 22 ESV)." }
+          ],
+          key: { lines: ["Blessed are those who have not seen", "and yet have believed."], ref: "John 20:29", tip: "Jesus, to Thomas, who would not believe until he saw (John 20:29 ESV)." } }
+      ]
+    },
+    {
+      name: "Body and|loss",
+      range: ["grief, sickness", "and death"],
+      boxes: [
+        { name: "Grieving", sub: "someone you love is gone",
+          tip: "When death has taken someone you love. See also Face to face, on the New Testament teaching sheet.",
+          facts: [
+            { text: "How long, O LORD?", ref: "Psalm 13:1", tip: "\"How long, O LORD? Will you forget me forever?\" (Psalm 13:1 ESV). The Psalms give words for grief, and Psalm 13 ends in trust (13:5)." },
+            { text: "Jesus wept", ref: "John 11:35", tip: "At Lazarus's tomb, though he is about to raise him, \"Jesus wept\" (John 11:35 ESV). Grief is not a lack of faith." },
+            { text: "grieve, but with hope", ref: "1 Thessalonians 4:13", tip: "\"We do not want you to be uninformed, brothers, about those who are asleep, that you may not grieve as others do who have no hope\" (1 Thessalonians 4:13 ESV)." }
+          ],
+          key: { lines: ["The LORD is near to the brokenhearted", "and saves the crushed in spirit."], ref: "Psalm 34:18", tip: "Psalm 34:18 ESV." } },
+        { name: "Sick", sub: "or in pain",
+          tip: "When your body is failing, or pain will not go away.",
+          facts: [
+            { text: "heal me, O LORD", ref: "Jeremiah 17:14", tip: "\"Heal me, O LORD, and I shall be healed; save me, and I shall be saved, for you are my praise\" (Jeremiah 17:14 ESV)." },
+            { text: "my grace is sufficient", ref: "2 Corinthians 12:9", tip: "Paul asks three times for his thorn in the flesh to be taken away. The Lord answers, \"My grace is sufficient for you, for my power is made perfect in weakness\" (2 Corinthians 12:9 ESV)." },
+            { text: "ask the elders to pray", ref: "James 5:14", tip: "\"Is anyone among you sick? Let him call for the elders of the church, and let them pray over him, anointing him with oil in the name of the Lord\" (James 5:14 ESV)." }
+          ],
+          key: { lines: ["My flesh and my heart may fail, but God", "is the strength of my heart."], ref: "Psalm 73:26", tip: "\"My flesh and my heart may fail, but God is the strength of my heart and my portion forever\" (Psalm 73:26 ESV)." } },
+        { name: "Facing death", sub: "your own, or a loved one's",
+          tip: "When death is near, for you or for someone you love. See also Like him, on the New Testament teaching sheet.",
+          facts: [
+            { text: "I commit my spirit", ref: "Psalm 31:5", tip: "\"Into your hand I commit my spirit; you have redeemed me, O LORD, faithful God\" (Psalm 31:5 ESV). Jesus prays it on the cross (Luke 23:46)." },
+            { text: "to die is gain", ref: "Philippians 1:21", tip: "\"For to me to live is Christ, and to die is gain\" (Philippians 1:21 ESV)." },
+            { text: "look to what is unseen", ref: "2 Corinthians 4:18", tip: "\"We look not to the things that are seen but to the things that are unseen. For the things that are seen are transient, but the things that are unseen are eternal\" (2 Corinthians 4:18 ESV)." }
+          ],
+          key: { lines: ["Whoever believes in me, though he die,", "yet shall he live."], ref: "John 11:25", tip: "\"I am the resurrection and the life. Whoever believes in me, though he die, yet shall he live\" (John 11:25 ESV). Jesus, to Martha, before he raises her brother." } }
+      ]
+    },
+    {
+      name: "With|people",
+      range: ["hurt, alone", "and praying"],
+      boxes: [
+        { name: "Hurt", sub: "and angry at who did it",
+          tip: "When someone has wronged you, and the anger stays. See also Love one another, on the New Testament teaching sheet.",
+          facts: [
+            { text: "Father, forgive them", ref: "Luke 23:34", tip: "Jesus prays for the men crucifying him: \"Father, forgive them, for they know not what they do\" (Luke 23:34 ESV)." },
+            { text: "God will repay", ref: "Romans 12:19", tip: "\"Beloved, never avenge yourselves, but leave it to the wrath of God, for it is written, 'Vengeance is mine, I will repay, says the Lord'\" (Romans 12:19 ESV). God will do justice, so you do not have to." },
+            { text: "forgive, as God forgave you", ref: "Ephesians 4:32", tip: "\"Be angry and do not sin\" (Ephesians 4:26 ESV), and \"be kind to one another, tenderhearted, forgiving one another, as God in Christ forgave you\" (Ephesians 4:32 ESV). Forgiving does not say that what they did was right." }
+          ],
+          key: { lines: ["Do not be overcome by evil,", "but overcome evil with good."], ref: "Romans 12:21", tip: "Romans 12:21 ESV." } },
+        { name: "Lonely", sub: "or left out",
+          tip: "When you feel alone, unseen, or left out. See also One body, on the New Testament teaching sheet.",
+          facts: [
+            { text: "turn to me, for I am lonely", ref: "Psalm 25:16", tip: "\"Turn to me and be gracious to me, for I am lonely and afflicted\" (Psalm 25:16 ESV)." },
+            { text: "I am with you always", ref: "Matthew 28:20", tip: "Jesus: \"Behold, I am with you always, to the end of the age\" (Matthew 28:20 ESV)." },
+            { text: "meet with God's people", ref: "Hebrews 10:25", tip: "\"Not neglecting to meet together, as is the habit of some, but encouraging one another\" (Hebrews 10:25 ESV). \"God settles the solitary in a home\" (Psalm 68:6 ESV)." }
+          ],
+          key: { lines: ["I will never leave you", "nor forsake you."], ref: "Hebrews 13:5", tip: "Hebrews 13:5 ESV, from God's promise to Joshua (Joshua 1:5)." } },
+        { name: "A prodigal", sub: "someone you love, far from God",
+          tip: "When someone you love has turned away from God, or never come to him.",
+          facts: [
+            { text: "that they may be saved", ref: "Romans 10:1", tip: "\"Brothers, my heart's desire and prayer to God for them is that they may be saved\" (Romans 10:1 ESV). Paul, praying for his own people." },
+            { text: "he is patient with them", ref: "2 Peter 3:9", tip: "\"The Lord is not slow to fulfill his promise as some count slowness, but is patient toward you, not wishing that any should perish, but that all should reach repentance\" (2 Peter 3:9 ESV)." },
+            { text: "keep loving, keep watching", ref: "Luke 15:20", tip: "In Jesus' story, the father sees his son \"while he was still a long way off\" and runs to him (Luke 15:20 ESV)." }
+          ],
+          key: { lines: ["For this my son was dead, and is alive", "again; he was lost, and is found."], ref: "Luke 15:24", tip: "The father in Jesus' story of the lost son (Luke 15:24 ESV)." } }
+      ]
+    },
+    {
+      name: "Daily|life",
+      range: ["letdowns,", "choices, worry"],
+      boxes: [
+        { name: "Discouraged", sub: "weary, or let down",
+          tip: "When things have gone wrong, or you are worn out from trying.",
+          facts: [
+            { text: "why are you cast down?", ref: "Psalm 42:5", tip: "\"Why are you cast down, O my soul, and why are you in turmoil within me? Hope in God; for I shall again praise him\" (Psalm 42:5 ESV)." },
+            { text: "God works all for good", ref: "Romans 8:28", tip: "\"And we know that for those who love God all things work together for good, for those who are called according to his purpose\" (Romans 8:28 ESV)." },
+            { text: "come to Jesus for rest", ref: "Matthew 11:28", tip: "Jesus: \"Come to me, all who labor and are heavy laden, and I will give you rest\" (Matthew 11:28 ESV)." }
+          ],
+          key: { lines: ["Let us not grow weary of doing good,", "for in due season we will reap."], ref: "Galatians 6:9", tip: "\"And let us not grow weary of doing good, for in due season we will reap, if we do not give up\" (Galatians 6:9 ESV)." } },
+        { name: "A decision", sub: "unsure which way to go",
+          tip: "When a choice is in front of you, and the way is not clear.",
+          facts: [
+            { text: "make me to know your ways", ref: "Psalm 25:4", tip: "\"Make me to know your ways, O LORD; teach me your paths\" (Psalm 25:4 ESV)." },
+            { text: "he makes your paths straight", ref: "Proverbs 3:6", tip: "\"Trust in the LORD with all your heart, and do not lean on your own understanding. In all your ways acknowledge him, and he will make straight your paths\" (Proverbs 3:5-6 ESV)." },
+            { text: "ask God for wisdom", ref: "James 1:5", tip: "\"If any of you lacks wisdom, let him ask God, who gives generously to all without reproach, and it will be given him\" (James 1:5 ESV). Ask others too: \"in an abundance of counselors there is safety\" (Proverbs 11:14 ESV)." }
+          ],
+          key: { lines: ["Your word is a lamp to my feet", "and a light to my path."], ref: "Psalm 119:105", tip: "Psalm 119:105 ESV." } },
+        { name: "Anxious", sub: "or afraid of what may come",
+          tip: "When worry about tomorrow, or about what you need, will not let go. See also Pray and trust, on the New Testament teaching sheet.",
+          facts: [
+            { text: "cast your burden on the LORD", ref: "Psalm 55:22", tip: "\"Cast your burden on the LORD, and he will sustain you\" (Psalm 55:22 ESV)." },
+            { text: "your Father knows your needs", ref: "Matthew 6:32", tip: "Jesus: \"Your heavenly Father knows that you need them all. But seek first the kingdom of God and his righteousness, and all these things will be added to you\" (Matthew 6:32-33 ESV). \"Do not be anxious about tomorrow\" (6:34)." },
+            { text: "pray about everything", ref: "Philippians 4:6", tip: "\"Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God\" (Philippians 4:6 ESV)." }
+          ],
+          key: { lines: ["Fear not, for I am with you;", "be not dismayed, for I am your God."], ref: "Isaiah 41:10", tip: "\"Fear not, for I am with you; be not dismayed, for I am your God; I will strengthen you, I will help you, I will uphold you with my righteous right hand\" (Isaiah 41:10 ESV)." } }
+      ]
+    }
+  ];
+
+  TwelveBoxes.draw({
+    path: "help",
+    layout: "roster",
+    name: "Help in trouble, in twelve boxes",
+    title: ["Help in trouble ", "in twelve boxes"],
+    meta: ["A VERY PRESENT HELP", "12 HARD TIMES IN 12 BOXES"],
+    label: "Twelve hard times, by when the trouble comes and part of life, each with verses to pray, remember and do, drawn as a grid of twelve boxes",
+    verse: { text: "God is our refuge and strength, a very present help in trouble.", ref: "Psalm 46:1" },
+    cols: COLS,
+    fields: FIELDS,
+    keyLabel: "Hold on",
+    // The four levels: the troubles, then the line under each, then what to pray, remember and
+    // do, then the verse to hold on to.
+    levels: ["Troubles", "When", "Help", "All"],
+    pitch: 24,
+    // As tall as the timeline sheets, so every sheet has the same shape (twelve.js, renderRoster).
+    height: 1340,
+    rows
+  });
+</script>
+</body>
+</html>

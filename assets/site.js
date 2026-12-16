@@ -33,17 +33,24 @@
       { slug: "temple", name: "Temple" },
       { slug: "breastpiece", name: "Breastpiece" },
       { slug: "parables", name: "Parables" },
-      { slug: "prophecies", name: "Prophecies" }
+      { slug: "prophecies", name: "Prophecies" },
+      { slug: "teachings", name: "Teachings" },
+      { slug: "help", name: "Help" },
+      { slug: "worship", name: "Worship" }
     ] }
   ];
   const PAGES = MAIN.concat(...MORE.map(g => g.pages));
 
   // The sheets that are finished. On the public site the others show as "Coming soon", and their
-  // own pages send a visitor to the home page. On this computer (localhost, or a file opened from
-  // disk) every sheet opens as usual, so the unfinished ones can still be worked on. Add ?public to
-  // an address here to see that page as a visitor would. When a sheet is ready, add its slug here
-  // and its address to sitemap.xml.
-  const LIVE = ["bible", "church-history"];
+  // own pages send a visitor to the home page. When a sheet is ready, add its slug here and its
+  // address to sitemap.xml.
+  //
+  // This computer (localhost, or a file opened from disk) shows the site as a visitor sees it: the
+  // same home page and menus. The unfinished sheets look the same but can still be clicked, and
+  // their pages open with a note that visitors cannot see them, so they can be worked on. The
+  // all/ page (or ?all on the home page) shows every sheet, as the home page did before any were
+  // finished. Add ?public to an address to see exactly what a visitor gets, redirects included.
+  const LIVE = ["bible", "church-history", "teachings", "help", "worship"];
 
   // The site's root folder, worked out from where this file lives (assets/site.js).
   const root = new URL("..", document.currentScript.src);
@@ -59,11 +66,15 @@
   const params = new URLSearchParams(location.search);
 
   const onThisComputer = local || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  const soon = p => !LIVE.includes(p.slug) && (!onThisComputer || params.has("public"));
-  // The home page asks this for each of its cards.
+  const showAll = onThisComputer && params.has("all") && !params.has("public");
+  const soon = p => !LIVE.includes(p.slug) && !showAll;
+  // The home page asks these: whether a card's sheet is unfinished, whether this is the view of
+  // every sheet, and whether an unfinished sheet can still be opened here.
   window.twelveSoon = slug => soon({ slug });
+  window.twelveShowAll = showAll;
+  window.twelveOpenSoon = onThisComputer && !params.has("public");
   const here = PAGES.find(p => location.pathname.includes("/" + p.slug + "/"));
-  if (here && soon(here)) {
+  if (here && soon(here) && !window.twelveOpenSoon) {
     location.replace(link("./"));
     return;
   }
@@ -125,11 +136,19 @@
       node.append(...kids);
       return node;
     };
-    // A sheet that is not finished yet is a name with no link.
-    const pageLink = p => soon(p) ? make("span", { class: "soon" }, p.name)
-      : make("a", p === here ? { href: link(p.slug + "/"), "aria-current": "page" } : { href: link(p.slug + "/") }, p.name);
-    // The bar shows the finished sheets of the story. The unfinished ones move into the menu.
-    const bar = MAIN.filter(p => !soon(p)), later = MAIN.filter(soon);
+    // A sheet that is not finished yet is a grey name with no link. On this computer it looks the
+    // same, but it is a link, so the sheet can still be opened and worked on.
+    const pageLink = p => {
+      const attrs = { href: link(p.slug + "/") };
+      if (p === here) attrs["aria-current"] = "page";
+      if (!soon(p)) return make("a", attrs, p.name);
+      return window.twelveOpenSoon ? make("a", Object.assign(attrs, { class: "soon" }), p.name) : make("span", { class: "soon" }, p.name);
+    };
+    // The bar shows the finished sheets of the story. The unfinished ones move into the menu. As a
+    // visitor sees it, the bar also shows the finished sheets from the menu's groups, after the
+    // story, so every finished sheet is in view without opening the menu.
+    const bar = MAIN.filter(p => !soon(p)).concat(showAll ? [] : MORE.flatMap(g => g.pages).filter(p => LIVE.includes(p.slug)));
+    const later = MAIN.filter(soon);
     const groups = (later.length ? [{ group: "The story, in order", pages: later }] : []).concat(MORE);
     const anySoon = groups.some(g => g.pages.some(soon));
     // "More" opens a small menu. On a sheet from the menu, the button shows that sheet's name.
@@ -139,6 +158,8 @@
       make("div", { class: "menu" },
         ...(anySoon ? [make("p", { class: "menu-note" }, "More sheets are coming soon.")] : []),
         ...groups.map(g => make("div", { class: "group" }, make("p", {}, g.group), ...g.pages.map(pageLink))),
+        // On this computer only, a link to the page of every sheet, finished or not.
+        ...(window.twelveOpenSoon ? [make("a", { class: "menu-foot", href: link("all/") }, "All sheets, on this computer")] : []),
         // Under the sheets, a link to the page about the site, its sources and corrections.
         make("a", location.pathname.includes("/about/") ? { class: "menu-foot", href: link("about/"), "aria-current": "page" } : { class: "menu-foot", href: link("about/") },
           "About, sources and corrections")));
@@ -146,6 +167,12 @@
       make("a", { class: "brand", href: link("./") }, "Twelve ", make("i", {}, "Boxes")),
       make("div", { class: "right" }, make("div", { class: "links" }, ...bar.map(pageLink)), more));
     document.body.prepend(nav);
+    // On this computer, an unfinished sheet's own page says that visitors cannot see it. Not in the
+    // still views other tools take (a shared-link picture, a poster view, a film), nor in print.
+    if (here && soon(here) && window.twelveOpenSoon && !["card", "poster", "film"].some(k => params.has(k))) {
+      const main = document.querySelector("main");
+      if (main) main.prepend(make("p", { class: "local-note" }, "Not public yet. Only this computer shows this sheet."));
+    }
     // The menu closes on a click anywhere else, or on Escape.
     document.addEventListener("click", e => { if (more.open && !more.contains(e.target)) more.open = false; });
     document.addEventListener("keydown", e => {

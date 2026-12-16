@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worship in the Bible Chart, Printable · Twelve Boxes</title>
+<meta name="description" content="Worship through the whole Bible on one printable page, in twelve boxes: the Word, fellowship, the table, and prayer and song, each traced from Israel, to Christ, to the church today, with the heart God looks for.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="Worship in twelve boxes">
+<meta property="og:description" content="Worship through the whole Bible on one printable page: the Word, fellowship, the table, and prayer and song, from Israel, to Christ, to the church today.">
+<meta property="og:url" content="https://twelveboxes.com/worship/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/worship.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/worship/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "Worship in twelve boxes", "description": "Worship through the whole Bible on one printable page, in twelve boxes: the Word, fellowship, the table, and prayer and song, each traced from Israel, to Christ, to the church today, with the heart God looks for.", "url": "https://twelveboxes.com/worship/", "image": "https://twelveboxes.com/assets/share/worship.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>Worship through the whole Bible, on one page. The four rows are what the first church devoted itself to: "the apostles' teaching and the fellowship, the breaking of bread and the prayers" (Acts 2:42). The three columns follow each one through the Bible: its shadow in Israel's worship, its substance in Christ, and how the church worships now, in spirit and truth (Colossians 2:17; John 4:23).</p>
+    <p>On the line are examples with a verse for each. Under them are chapters to read, and the heart God looks for, since worship is more than what we do with our mouths (Matthew 15:8). The lists add details, from the Passover meal to the kinds of psalms. The worship of heaven, the new song to the Lamb, ends the line.</p>
+    <ol>
+      <li><b>The Word</b><span>The Law read aloud · The Word made flesh · Preach the word</span></li>
+      <li><b>Sharing</b><span>Tithes and firstfruits · Treasure in heaven · All things in common</span></li>
+      <li><b>The table</b><span>The Passover · The Last Supper · The Lord's Supper</span></li>
+      <li><b>Prayer and song</b><span>The Psalms · Jesus prays · With one voice</span></li>
+    </ol>
+    <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // Worship in twelve boxes: the data. assets/twelve.js draws it, and explains
+  // each kind of thing a row can hold.
+  //
+  // The rows are the four things the first church devoted itself to (Acts 2:42): the apostles'
+  // teaching, the fellowship, the breaking of bread, and the prayers, with songs under prayer,
+  // since the Psalms were sung prayers. The columns follow each through the Bible: Shadow, how
+  // Israel worshiped; Substance, how Christ fulfills it (Colossians 2:17: "a shadow of the things
+  // to come, but the substance belongs to Christ"); and Spirit, how the church worships now
+  // (John 4:23: "in spirit and truth"). The places and feast days of worship are left to the Temple
+  // and Feasts sheets.
+  //
+  // Each row's big marks are an event where its part of worship begins in Israel, and one where
+  // the church first does it. The dots on the line are examples, with a verse under each. Under
+  // them, drawn by rowExtra below: chapters to read, and the heart God looks for in each, in the
+  // Bible's words. The lines between the rows are worship with the whole life (Romans 12:1). The
+  // last row ends at the worship of heaven. Quotations are from the ESV.
+  // ---------------------------------------------------------------
+
+  // The dots on one box's stretch of the line, from "from" to "to" on the older grid (110 to 890).
+  // Each dot gets room in proportion to the length of its name, or of its verse if that is longer,
+  // so neither crowds. Each entry is [name, verse, hover note]; the verse is written under the dot.
+  const dots = ([from, to], list) => {
+    const w = list.map(([name, date]) => Math.max(name.length * 4.7, date.length * 4.6) + 10);
+    const spare = (to - from - w.reduce((a, c) => a + c, 0)) / list.length;
+    let x = from;
+    return list.map(([name, date, tip], n) => {
+      const cx = x + (w[n] + spare) / 2;
+      x += w[n] + spare;
+      return { x: Math.round(cx), name, date, tip };
+    });
+  };
+  // Each column's stretch for its dots: the Shadow box after its big mark, the Substance box along
+  // the low part of the line, and the Spirit box after its big mark and before the line turns
+  // down. In the last row the Spirit box stops sooner, before the name at the arrow.
+  const SHADOW = [122, 362], SUBSTANCE = [380, 620], SPIRIT = [655, 878], SPIRIT_LAST = [655, 845];
+
+  // A line of a box's list: a word in italic, a few words, and the verse at the right.
+  const item = (lead, text, ref, tip) => ({ cols: [{ at: 0, lead, text, ref, tip }] });
+  // A chapter to read, on the chapters shelf.
+  const ch = (name, tip) => ({ name, tip });
+
+  // The margin label of the line that gives the heart God looks for, level with it.
+  const HEART = { text: "heart", dy: 184, tip: "The heart God looks for behind each part of worship. \"This people honors me with their lips, but their heart is far from me\" (Matthew 15:8 ESV, from Isaiah 29:13)." };
+
+  const COLS = [
+    { word: "Shadow", sub: "in Israel", tip: "How Israel worshiped. \"These are a shadow of the things to come, but the substance belongs to Christ\" (Colossians 2:17 ESV). The shadow was real worship, given by God, and it pointed ahead." },
+    { word: "Substance", sub: "in Christ", tip: "How Jesus fulfills it. He is what the shadow pointed to: the Word made flesh, the giver who gave himself, the Passover lamb, and the one who prays for us." },
+    { word: "Spirit", sub: "in the church", tip: "How the church worships now. \"The hour is coming, and is now here, when the true worshipers will worship the Father in spirit and truth\" (John 4:23 ESV)." }
+  ];
+
+  const rows = [
+    {
+      name: "The|Word",
+      range: ["the apostles'", "teaching"],
+      tip: "\"They devoted themselves to the apostles' teaching\" (Acts 2:42 ESV). God speaks first, and his people listen. From Sinai to the church, worship gathers around God's Word, read aloud and explained.",
+      rh: 272,
+      y: { high: 104, low: 118, dates: 142, story: 152, writ: 196 },
+      shelf: [HEART],
+      titles: ["The Law read aloud", "The Word made flesh", "Preach the word"],
+      titleTips: [
+        "Israel heard God's Word together. Moses read the covenant to the people, the Law was read to all Israel every seven years, and after the exile Ezra read it from morning until midday (Exodus 24:7; Deuteronomy 31:10-11; Nehemiah 8:3).",
+        "Jesus is the Word himself (John 1:1, 14). He reads the Scriptures, teaches them, and shows that they are about him.",
+        "The church gathers to hear the Scriptures read and preached, with Christ at the center: \"we preach Christ crucified\" (1 Corinthians 1:23 ESV)."
+      ],
+      dwell: ["So that the people understood", "Today this Scripture has been fulfilled", "Ready in season and out of season"],
+      dwellTips: [
+        "\"They read from the book, from the Law of God, clearly, and they gave the sense, so that the people understood the reading\" (Nehemiah 8:8 ESV).",
+        "Jesus, in the synagogue at Nazareth, after reading Isaiah 61: \"Today this Scripture has been fulfilled in your hearing\" (Luke 4:21 ESV).",
+        "\"Preach the word; be ready in season and out of season; reprove, rebuke, and exhort, with complete patience and teaching\" (2 Timothy 4:2 ESV)."
+      ],
+      badges: [[{ t: "10 words", kind: "trio", tip: "The Ten Commandments, which the Bible calls the ten words (Exodus 34:28; Deuteronomy 4:13). God speaks them to all Israel from the mountain (Exodus 20:1-17)." }], null, null],
+      marks: [
+        { x: 110, name: "Sinai", tip: "At Mount Sinai God speaks the Ten Commandments to all Israel. Then Moses reads the Book of the Covenant to the people, and they answer, \"All that the LORD has spoken we will do\" (Exodus 24:7 ESV)." },
+        { x: 630, name: "Pentecost", tip: "On the day of Pentecost Peter stands up and preaches Christ from Joel and the Psalms, and about 3,000 believe (Acts 2:14-41). Then \"they devoted themselves to the apostles' teaching\" (Acts 2:42 ESV)." }
+      ],
+      people: [
+        ...dots(SHADOW, [
+          ["Ten Words", "Ex 20:1", "\"And God spoke all these words\" (Exodus 20:1 ESV): the Ten Commandments, spoken by God to all Israel from the mountain."],
+          ["the Shema", "Dt 6:4", "\"Hear, O Israel: The LORD our God, the LORD is one\" (Deuteronomy 6:4 ESV). Israel's confession of faith, prayed every morning and evening."],
+          ["read to all", "Dt 31:11", "Every seven years, at the Feast of Booths, \"you shall read this law before all Israel in their hearing\" (Deuteronomy 31:11 ESV)."],
+          ["Ezra reads", "Neh 8:3", "After the exile, Ezra reads the Law to the men, the women and all who could understand, from early morning until midday (Nehemiah 8:3)."]
+        ]),
+        ...dots(SUBSTANCE, [
+          ["made flesh", "Jn 1:14", "\"And the Word became flesh and dwelt among us, and we have seen his glory\" (John 1:14 ESV)."],
+          ["at Nazareth", "Lk 4:21", "Jesus stands up in the synagogue, reads Isaiah 61, and says it is about him (Luke 4:16-21)."],
+          ["on the mountain", "Mt 5:1", "\"He went up on the mountain, and when he sat down, his disciples came to him. And he opened his mouth and taught them\" (Matthew 5:1-2 ESV): the Sermon on the Mount."],
+          ["all about him", "Lk 24:27", "On the road to Emmaus, \"beginning with Moses and all the Prophets, he interpreted to them in all the Scriptures the things concerning himself\" (Luke 24:27 ESV)."]
+        ]),
+        ...dots(SPIRIT, [
+          ["read aloud", "1 Tim 4:13", "\"Devote yourself to the public reading of Scripture, to exhortation, to teaching\" (1 Timothy 4:13 ESV)."],
+          ["examine it", "Acts 17:11", "The Bereans \"received the word with all eagerness, examining the Scriptures daily to see if these things were so\" (Acts 17:11 ESV)."],
+          ["all Scripture", "2 Tim 3:16", "\"All Scripture is breathed out by God and profitable for teaching, for reproof, for correction, and for training in righteousness\" (2 Timothy 3:16 ESV)."]
+        ])
+      ],
+      chapters: [
+        [ch("Exodus 20", "The Ten Commandments, spoken by God from Mount Sinai."), ch("Nehemiah 8", "Ezra reads the Law, the people stand and say \"Amen\", and they weep, then rejoice.")],
+        [ch("Luke 4", "Jesus is tempted and answers from Scripture, then reads Isaiah in the synagogue at Nazareth."), ch("Luke 24", "The risen Jesus opens the Scriptures to his disciples, from Moses to the Psalms.")],
+        [ch("Acts 2", "Peter's sermon at Pentecost, and the first church devoted to the apostles' teaching."), ch("2 Timothy 4", "\"Preach the word\": Paul's last charge to Timothy.")]
+      ],
+      respond: [
+        { verb: "Tremble", words: "who trembles at my word", ref: "Isa 66:2", tip: "\"But this is the one to whom I will look: he who is humble and contrite in spirit and trembles at my word\" (Isaiah 66:2 ESV)." },
+        { verb: "Abide", words: "if you abide in my word", ref: "Jn 8:31", tip: "Jesus: \"If you abide in my word, you are truly my disciples\" (John 8:31 ESV)." },
+        { verb: "Do it", words: "be doers of the word", ref: "Jas 1:22", tip: "\"But be doers of the word, and not hearers only, deceiving yourselves\" (James 1:22 ESV)." }
+      ],
+      heads: ["How Israel heard", "Jesus and Scripture", "The Word in church"],
+      listTop: 16,
+      pitch: 14.5,
+      lists: [
+        [
+          item("Stood", "as he opened the book", "Neh 8:5", "\"And Ezra opened the book in the sight of all the people... and as he opened it all the people stood\" (Nehemiah 8:5 ESV)."),
+          item("Amen", "lifting up their hands", "Neh 8:6", "\"All the people answered, 'Amen, Amen,' lifting up their hands. And they bowed their heads and worshiped the LORD with their faces to the ground\" (Nehemiah 8:6 ESV)."),
+          item("Explained", "they gave the sense", "Neh 8:8", "The Levites \"read from the book, from the Law of God, clearly, and they gave the sense, so that the people understood the reading\" (Nehemiah 8:8 ESV)."),
+          item("Rejoiced", "they had understood", "Neh 8:12", "The people weep when they hear the Law (8:9), then make \"great rejoicing, because they had understood the words that were declared to them\" (Nehemiah 8:12 ESV).")
+        ],
+        [
+          item("It is written", "against the devil", "Mt 4:4", "Jesus answers each temptation from Deuteronomy: \"It is written, 'Man shall not live by bread alone, but by every word that comes from the mouth of God'\" (Matthew 4:4 ESV)."),
+          item("Not a dot", "will pass from the Law", "Mt 5:18", "\"Until heaven and earth pass away, not an iota, not a dot, will pass from the Law until all is accomplished\" (Matthew 5:18 ESV)."),
+          item("About me", "they bear witness", "Jn 5:39", "\"You search the Scriptures because you think that in them you have eternal life; and it is they that bear witness about me\" (John 5:39 ESV)."),
+          item("Opened", "their minds to understand", "Lk 24:45", "\"Then he opened their minds to understand the Scriptures\" (Luke 24:45 ESV).")
+        ],
+        [
+          item("Preaching", "Christ crucified", "1 Cor 1:23", "\"But we preach Christ crucified, a stumbling block to Jews and folly to Gentiles\" (1 Corinthians 1:23 ESV)."),
+          item("Teaching", "the whole counsel of God", "Acts 20:27", "Paul to the elders of Ephesus: \"I did not shrink from declaring to you the whole counsel of God\" (Acts 20:27 ESV)."),
+          item("Reading", "read to all the brothers", "1 Th 5:27", "\"I put you under oath before the Lord to have this letter read to all the brothers\" (1 Thessalonians 5:27 ESV). The apostles' letters were read aloud in church."),
+          item("Hearing", "faith comes from hearing", "Rom 10:17", "\"So faith comes from hearing, and hearing through the word of Christ\" (Romans 10:17 ESV).")
+        ]
+      ],
+      gap: "Present your bodies as a living sacrifice, Romans 12:1",
+      gapTip: "\"I appeal to you therefore, brothers, by the mercies of God, to present your bodies as a living sacrifice, holy and acceptable to God, which is your spiritual worship\" (Romans 12:1 ESV). Worship is the whole of life, not only the gathering."
+    },
+    {
+      // "Fellowship" is too wide for the margin, so the row is named for what the word means.
+      name: "Sharing",
+      range: ["the fellowship", "and giving"],
+      tip: "\"And the fellowship\" (Acts 2:42 ESV). The Greek word, koinonia, means sharing: sharing in Christ, and sharing what we have. From the first tithe to the first church, God's people give back to him and share with each other.",
+      rh: 272,
+      y: { high: 104, low: 118, dates: 142, story: 152, writ: 196 },
+      shelf: [HEART],
+      titles: ["Tithes and firstfruits", "Treasure in heaven", "All things in common"],
+      titleTips: [
+        "Israel gave God the first and the tenth of what he gave them, and the tithe fed the Levites, the poor, the widow and the stranger (Deuteronomy 14:28-29).",
+        "Jesus teaches that giving shows where the heart is, and he gives himself: \"For you know the grace of our Lord Jesus Christ, that though he was rich, yet for your sake he became poor\" (2 Corinthians 8:9 ESV).",
+        "The first church shares so freely that no one goes without, and the churches give to one another across the world (Acts 2:44-45; Romans 15:26)."
+      ],
+      dwell: ["Honor the LORD with your wealth", "For your sake he became poor", "God loves a cheerful giver"],
+      dwellTips: [
+        "\"Honor the LORD with your wealth and with the firstfruits of all your produce\" (Proverbs 3:9 ESV).",
+        "\"Though he was rich, yet for your sake he became poor, so that you by his poverty might become rich\" (2 Corinthians 8:9 ESV).",
+        "\"Each one must give as he has decided in his heart, not reluctantly or under compulsion, for God loves a cheerful giver\" (2 Corinthians 9:7 ESV)."
+      ],
+      marks: [
+        { x: 110, name: "Melchizedek", tip: "Abram gives a tenth of everything to Melchizedek, king of Salem and priest of God Most High (Genesis 14:18-20). It is the first tithe in the Bible, and Hebrews says Melchizedek resembles the Son of God (Hebrews 7:1-10)." },
+        { x: 630, name: "The collection", tip: "Paul gathers gifts from the Gentile churches for the poor believers in Jerusalem: \"On the first day of every week, each of you is to put something aside\" (1 Corinthians 16:2 ESV; Romans 15:26)." }
+      ],
+      people: [
+        ...dots(SHADOW, [
+          ["more than enough", "Ex 36:5", "Israel gives so freely for the tabernacle that the workers tell Moses, \"The people bring much more than enough\" (Exodus 36:5 ESV), and he tells them to stop."],
+          ["the tithe", "Lev 27:30", "\"Every tithe of the land... is the LORD's; it is holy to the LORD\" (Leviticus 27:30 ESV)."],
+          ["for the poor", "Dt 14:29", "The tithe of the third year feeds \"the Levite... and the sojourner, the fatherless, and the widow\" (Deuteronomy 14:29 ESV)."],
+          ["firstfruits", "Dt 26:2", "Israel brings the first of the harvest in a basket, and tells how God brought them out of Egypt (Deuteronomy 26:1-11)."]
+        ]),
+        ...dots(SUBSTANCE, [
+          ["in secret", "Mt 6:3", "Jesus: \"When you give to the needy, do not let your left hand know what your right hand is doing\" (Matthew 6:3 ESV)."],
+          ["two coins", "Mk 12:42", "A poor widow puts in two small coins, and Jesus says she has given more than all the rich, \"for she out of her poverty has put in everything she had\" (Mark 12:42-44 ESV)."],
+          ["for the least", "Mt 25:40", "Jesus: \"As you did it to one of the least of these my brothers, you did it to me\" (Matthew 25:40 ESV)."],
+          ["his life", "Mk 10:45", "\"For even the Son of Man came not to be served but to serve, and to give his life as a ransom for many\" (Mark 10:45 ESV)."]
+        ]),
+        ...dots(SPIRIT, [
+          ["in common", "Acts 2:44", "\"All who believed were together and had all things in common. And they were selling their possessions and belongings and distributing the proceeds to all, as any had need\" (Acts 2:44-45 ESV)."],
+          ["none in need", "Acts 4:34", "\"There was not a needy person among them\" (Acts 4:34 ESV)."],
+          ["beyond means", "2 Cor 8:3", "The churches of Macedonia gave \"according to their means... and beyond their means, of their own accord\" (2 Corinthians 8:3 ESV)."],
+          ["do good", "Heb 13:16", "\"Do not neglect to do good and to share what you have, for such sacrifices are pleasing to God\" (Hebrews 13:16 ESV)."]
+        ])
+      ],
+      chapters: [
+        [ch("Exodus 35-36", "The people give gold, linen and their skill for the tabernacle, more than enough."), ch("Deuteronomy 26", "Firstfruits in a basket, and the tithe for the Levite, the stranger, the fatherless and the widow.")],
+        [ch("Matthew 6", "Give in secret, treasure in heaven, and you cannot serve God and money."), ch("Mark 12", "The widow's two coins.")],
+        [ch("Acts 4", "One heart and soul: no one in need, and Barnabas sells a field."), ch("2 Corinthians 8-9", "The grace of giving: Macedonia's generosity, and God loves a cheerful giver.")]
+      ],
+      respond: [
+        { verb: "Remember", words: "he gives you power", ref: "Dt 8:18", tip: "\"You shall remember the LORD your God, for it is he who gives you power to get wealth\" (Deuteronomy 8:18 ESV). Everything we give was his first." },
+        { verb: "Treasure", words: "where your treasure is", ref: "Mt 6:21", tip: "Jesus: \"For where your treasure is, there your heart will be also\" (Matthew 6:21 ESV)." },
+        { verb: "Be glad", words: "more blessed to give", ref: "Acts 20:35", tip: "\"Remembering the words of the Lord Jesus, how he himself said, 'It is more blessed to give than to receive'\" (Acts 20:35 ESV)." }
+      ],
+      heads: ["Israel's giving", "Jesus on money", "The church's giving"],
+      listTop: 16,
+      pitch: 14.5,
+      lists: [
+        [
+          item("Gleaning", "leave some for the poor", "Lev 19:10", "\"You shall not reap your field right up to its edge... You shall leave them for the poor and for the sojourner\" (Leviticus 19:9-10 ESV)."),
+          item("As able", "as he is able", "Dt 16:17", "\"Every man shall give as he is able, according to the blessing of the LORD your God that he has given you\" (Deuteronomy 16:17 ESV)."),
+          item("The full tithe", "into the storehouse", "Mal 3:10", "\"Bring the full tithe into the storehouse, that there may be food in my house\" (Malachi 3:10 ESV)."),
+          item("Jubilee", "proclaim liberty", "Lev 25:10", "Every fiftieth year, \"proclaim liberty throughout the land to all its inhabitants\" (Leviticus 25:10 ESV): debts and land returned.")
+        ],
+        [
+          item("Two masters", "God and money", "Mt 6:24", "Jesus: \"No one can serve two masters... You cannot serve God and money\" (Matthew 6:24 ESV)."),
+          item("The rich man", "sell all, and follow me", "Mk 10:21", "\"Go, sell all that you have and give to the poor, and you will have treasure in heaven; and come, follow me\" (Mark 10:21 ESV)."),
+          item("Zacchaeus", "half of my goods", "Lk 19:8", "\"Behold, Lord, the half of my goods I give to the poor\" (Luke 19:8 ESV), the day Jesus comes to his house."),
+          item("Caesar", "to God what is God's", "Mt 22:21", "\"Render to Caesar the things that are Caesar's, and to God the things that are God's\" (Matthew 22:21 ESV).")
+        ],
+        [
+          item("Macedonia", "out of extreme poverty", "2 Cor 8:2", "\"Their abundance of joy and their extreme poverty have overflowed in a wealth of generosity on their part\" (2 Corinthians 8:2 ESV)."),
+          item("Teachers", "share all good things", "Gal 6:6", "\"Let the one who is taught the word share all good things with the one who teaches\" (Galatians 6:6 ESV)."),
+          item("Widows", "honor widows", "1 Tim 5:3", "\"Honor widows who are truly widows\" (1 Timothy 5:3 ESV): the church cares for them."),
+          item("The rich", "rich in good works", "1 Tim 6:18", "\"They are to do good, to be rich in good works, to be generous and ready to share\" (1 Timothy 6:18 ESV).")
+        ]
+      ],
+      gap: "Whatever you do, do all to the glory of God, 1 Corinthians 10:31",
+      gapTip: "\"So, whether you eat or drink, or whatever you do, do all to the glory of God\" (1 Corinthians 10:31 ESV)."
+    },
+    {
+      name: "The|table",
+      range: ["the breaking", "of bread"],
+      tip: "\"The breaking of bread\" (Acts 2:42 ESV). God's people remember his rescue at a meal: the Passover, then the Lord's Supper, and one day the marriage supper of the Lamb (Revelation 19:9).",
+      rh: 272,
+      y: { high: 104, low: 118, dates: 142, story: 152, writ: 196 },
+      shelf: [HEART],
+      titles: ["The Passover", "The Last Supper", "The Lord's Supper"],
+      titleTips: [
+        "The meal of the night God brought Israel out of Egypt, kept every year to remember it (Exodus 12:14).",
+        "On the night he is betrayed, Jesus eats the Passover with his disciples and gives it a new meaning: the bread is his body, and the cup is the new covenant in his blood (Luke 22:14-20).",
+        "The church eats the bread and drinks the cup together, to remember Christ and to proclaim his death until he comes (1 Corinthians 11:23-26)."
+      ],
+      dwell: ["When I see the blood, I will pass over", "Do this in remembrance of me", "The Lord's death until he comes"],
+      dwellTips: [
+        "\"The blood shall be a sign for you, on the houses where you are. And when I see the blood, I will pass over you\" (Exodus 12:13 ESV).",
+        "\"And he took bread, and when he had given thanks, he broke it and gave it to them, saying, 'This is my body, which is given for you. Do this in remembrance of me'\" (Luke 22:19 ESV).",
+        "\"For as often as you eat this bread and drink the cup, you proclaim the Lord's death until he comes\" (1 Corinthians 11:26 ESV)."
+      ],
+      marks: [
+        { x: 110, name: "Exodus", tip: "On the night God brings Israel out of Egypt, each household kills a lamb and puts its blood on the doorposts, and the LORD passes over them (Exodus 12). Israel keeps the Passover every year after." },
+        { x: 630, name: "First day", tip: "\"On the first day of the week, when we were gathered together to break bread, Paul talked with them\" (Acts 20:7 ESV). The church meets on the day Jesus rose." }
+      ],
+      people: [
+        ...dots(SHADOW, [
+          ["a lamb", "Ex 12:3", "\"Every man shall take a lamb according to their fathers' houses, a lamb for a household\" (Exodus 12:3 ESV)."],
+          ["the blood", "Ex 12:7", "\"They shall take some of the blood and put it on the two doorposts and the lintel of the houses in which they eat it\" (Exodus 12:7 ESV)."],
+          ["a memorial", "Ex 12:14", "\"This day shall be for you a memorial day, and you shall keep it as a feast to the LORD\" (Exodus 12:14 ESV)."],
+          ["ate with God", "Ex 24:11", "At Sinai, Moses and the elders of Israel go up the mountain: \"they beheld God, and ate and drank\" (Exodus 24:11 ESV)."]
+        ]),
+        ...dots(SUBSTANCE, [
+          ["bread of life", "Jn 6:35", "Jesus: \"I am the bread of life; whoever comes to me shall not hunger\" (John 6:35 ESV)."],
+          ["feet washed", "Jn 13:5", "At the supper Jesus \"poured water into a basin and began to wash the disciples' feet\" (John 13:5 ESV)."],
+          ["new covenant", "Lk 22:20", "\"This cup that is poured out for you is the new covenant in my blood\" (Luke 22:20 ESV)."],
+          ["Emmaus", "Lk 24:35", "The risen Jesus breaks bread with two disciples at Emmaus, and \"he was known to them in the breaking of the bread\" (Luke 24:35 ESV)."]
+        ]),
+        ...dots(SPIRIT, [
+          ["glad hearts", "Acts 2:46", "\"Breaking bread in their homes, they received their food with glad and generous hearts\" (Acts 2:46 ESV)."],
+          ["a sharing", "1 Cor 10:16", "\"The cup of blessing that we bless, is it not a participation in the blood of Christ? The bread that we break, is it not a participation in the body of Christ?\" (1 Corinthians 10:16 ESV)."],
+          ["one body", "1 Cor 10:17", "\"Because there is one bread, we who are many are one body, for we all partake of the one bread\" (1 Corinthians 10:17 ESV)."]
+        ])
+      ],
+      chapters: [
+        [ch("Exodus 12", "The first Passover: the lamb, the blood on the doorposts, and the night of the exodus."), ch("Exodus 24", "The blood of the covenant, and the elders eat and drink before God on the mountain.")],
+        [ch("John 6", "Jesus feeds the 5,000 and says, \"I am the bread of life.\""), ch("Luke 22", "The Last Supper: \"Do this in remembrance of me.\"")],
+        [ch("1 Corinthians 11", "Paul hands on what he received from the Lord about the Supper, and warns against eating it carelessly."), ch("Acts 20", "The church at Troas gathers to break bread on the first day of the week.")]
+      ],
+      respond: [
+        { verb: "Teach", words: "what do you mean by this?", ref: "Ex 12:26", tip: "\"When your children say to you, 'What do you mean by this service?' you shall say, 'It is the sacrifice of the LORD's Passover'\" (Exodus 12:26-27 ESV). The meal was meant to be explained." },
+        { verb: "Receive", words: "take, eat; this is my body", ref: "Mt 26:26", tip: "\"Jesus took bread, and after blessing it broke it and gave it to the disciples, and said, 'Take, eat; this is my body'\" (Matthew 26:26 ESV). It is his gift to receive, not a work to perform." },
+        { verb: "Examine", words: "let a person examine himself", ref: "1 Cor 11:28", tip: "\"Let a person examine himself, then, and so eat of the bread and drink of the cup\" (1 Corinthians 11:28 ESV)." }
+      ],
+      heads: ["The Passover meal", "That night", "At the table"],
+      listTop: 16,
+      pitch: 14.5,
+      lists: [
+        [
+          item("The lamb", "without blemish", "Ex 12:5", "\"Your lamb shall be without blemish, a male a year old\" (Exodus 12:5 ESV)."),
+          item("Bread and herbs", "unleavened, and bitter", "Ex 12:8", "\"They shall eat it, roasted on the fire; with unleavened bread and bitter herbs they shall eat it\" (Exodus 12:8 ESV)."),
+          item("No bone broken", "not break its bones", "Ex 12:46", "\"You shall not break any of its bones\" (Exodus 12:46 ESV). John says it is fulfilled at the cross (John 19:36)."),
+          item("Our Passover", "Christ, our Passover lamb", "1 Cor 5:7", "\"For Christ, our Passover lamb, has been sacrificed\" (1 Corinthians 5:7 ESV).")
+        ],
+        [
+          item("Desire", "I have earnestly desired", "Lk 22:15", "\"I have earnestly desired to eat this Passover with you before I suffer\" (Luke 22:15 ESV)."),
+          item("Betrayed", "on the night he was betrayed", "1 Cor 11:23", "\"The Lord Jesus on the night when he was betrayed took bread\" (1 Corinthians 11:23 ESV)."),
+          item("The cup", "poured out for many", "Mt 26:28", "\"This is my blood of the covenant, which is poured out for many for the forgiveness of sins\" (Matthew 26:28 ESV)."),
+          item("Peace", "my peace I give to you", "Jn 14:27", "At the table: \"Peace I leave with you; my peace I give to you\" (John 14:27 ESV).")
+        ],
+        [
+          item("Thanks", "when he had given thanks", "1 Cor 11:24", "\"And when he had given thanks, he broke it\" (1 Corinthians 11:24 ESV). Many churches call the Supper the Eucharist, from the Greek word for giving thanks."),
+          item("Together", "wait for one another", "1 Cor 11:33", "\"When you come together to eat, wait for one another\" (1 Corinthians 11:33 ESV)."),
+          item("Unworthy", "in an unworthy manner", "1 Cor 11:27", "\"Whoever, therefore, eats the bread or drinks the cup of the Lord in an unworthy manner will be guilty concerning the body and blood of the Lord\" (1 Corinthians 11:27 ESV)."),
+          item("Discerning", "the body", "1 Cor 11:29", "\"Anyone who eats and drinks without discerning the body eats and drinks judgment on himself\" (1 Corinthians 11:29 ESV).")
+        ]
+      ],
+      gap: "Let us continually offer up a sacrifice of praise, Hebrews 13:15",
+      gapTip: "\"Through him then let us continually offer up a sacrifice of praise to God, that is, the fruit of lips that acknowledge his name\" (Hebrews 13:15 ESV)."
+    },
+    {
+      name: "Prayer|and song",
+      range: ["the prayers", "and songs"],
+      tip: "\"And the prayers\" (Acts 2:42 ESV). God's people speak and sing to him. The Psalms were Israel's prayer book and songbook, and the church still prays and sings them (Ephesians 5:19).",
+      rh: 272,
+      y: { high: 104, low: 118, dates: 142, story: 152, writ: 196 },
+      shelf: [HEART],
+      titles: ["The Psalms", "Jesus prays", "With one voice"],
+      titleTips: [
+        "Israel's book of prayers and songs: praise, thanks, lament and confession, for every part of life. David appoints singers and musicians for worship (1 Chronicles 25:1).",
+        "Jesus prays often, alone and with his disciples, teaches them to pray, and sings with them. He still prays for his people (Hebrews 7:25).",
+        "The church prays and sings together: \"that together you may with one voice glorify the God and Father of our Lord Jesus Christ\" (Romans 15:6 ESV)."
+      ],
+      dwell: ["Come into his presence with singing", "Father, hallowed be your name", "Singing and making melody to the Lord"],
+      dwellTips: [
+        "\"Serve the LORD with gladness! Come into his presence with singing!\" (Psalm 100:2 ESV).",
+        "Jesus, teaching his disciples to pray: \"Father, hallowed be your name. Your kingdom come\" (Luke 11:2 ESV).",
+        "\"Addressing one another in psalms and hymns and spiritual songs, singing and making melody to the Lord with your heart\" (Ephesians 5:19 ESV)."
+      ],
+      badges: [[{ t: "150 psalms", kind: "trio", tip: "The book of Psalms has 150 psalms in five books, each ending in praise. The last one ends, \"Let everything that has breath praise the LORD!\" (Psalm 150:6 ESV)." }], null, null],
+      marks: [
+        { x: 110, name: "Red Sea", tip: "After God brings Israel through the sea, Moses and the people sing, \"I will sing to the LORD, for he has triumphed gloriously\" (Exodus 15:1 ESV), and Miriam leads the women with tambourines (15:20-21). It is the first song of praise in the Bible." },
+        { x: 630, name: "Philippi", tip: "Beaten and locked in the stocks, \"about midnight Paul and Silas were praying and singing hymns to God, and the prisoners were listening to them\" (Acts 16:25 ESV)." }
+      ],
+      people: [
+        ...dots(SHADOW, [
+          ["Hannah", "1 Sam 2:1", "Hannah, given a son after years of tears, prays, \"My heart exults in the LORD\" (1 Samuel 2:1 ESV)."],
+          ["temple singers", "1 Chr 25:1", "David sets apart singers \"who prophesied with lyres, with harps, and with cymbals\" (1 Chronicles 25:1 ESV)."],
+          ["as incense", "Ps 141:2", "\"Let my prayer be counted as incense before you, and the lifting up of my hands as the evening sacrifice!\" (Psalm 141:2 ESV)."],
+          ["Daniel", "Dan 6:10", "Though it could cost his life, Daniel kneels \"three times a day and prayed and gave thanks before his God\", with his windows open toward Jerusalem (Daniel 6:10 ESV)."]
+        ]),
+        ...dots(SUBSTANCE, [
+          ["early morning", "Mk 1:35", "\"Rising very early in the morning, while it was still dark, he departed and went out to a desolate place, and there he prayed\" (Mark 1:35 ESV)."],
+          ["teach us", "Lk 11:1", "His disciples ask, \"Lord, teach us to pray\" (Luke 11:1 ESV), and he gives them the Lord's Prayer."],
+          ["a hymn", "Mt 26:30", "\"And when they had sung a hymn, they went out to the Mount of Olives\" (Matthew 26:30 ESV), probably from Psalms 113 to 118, sung at Passover."],
+          ["not my will", "Mt 26:39", "In Gethsemane: \"My Father, if it be possible, let this cup pass from me; nevertheless, not as I will, but as you will\" (Matthew 26:39 ESV)."]
+        ]),
+        ...dots(SPIRIT_LAST, [
+          ["together", "Acts 4:24", "When Peter and John are threatened, the church \"lifted their voices together to God\" (Acts 4:24 ESV)."],
+          ["with the mind", "1 Cor 14:15", "\"I will sing praise with my spirit, but I will sing with my mind also\" (1 Corinthians 14:15 ESV)."],
+          ["for kings", "1 Tim 2:2", "Prayers and thanksgivings \"for all people, for kings and all who are in high positions\" (1 Timothy 2:1-2 ESV)."]
+        ])
+      ],
+      arrow: true,
+      nameRise: 32,
+      // The name at the arrow sits a little higher than usual, clear of the names on the line.
+      endRise: 30,
+      endName: "A new song",
+      endNote: "Rev 5:9",
+      endTip: "In heaven \"they sang a new song, saying, 'Worthy are you to take the scroll and to open its seals, for you were slain, and by your blood you ransomed people for God from every tribe and language and people and nation'\" (Revelation 5:9 ESV). Day and night they never stop saying, \"Holy, holy, holy, is the Lord God Almighty\" (Revelation 4:8 ESV).",
+      chapters: [
+        [ch("Exodus 15", "The song of Moses and Miriam by the sea."), ch("Psalms 146-150", "The last five psalms, each beginning and ending with \"Praise the LORD!\"")],
+        [ch("Luke 11", "\"Lord, teach us to pray\": the Lord's Prayer, and ask, seek, knock."), ch("John 17", "Jesus prays for himself, for his disciples, and for all who will believe through them.")],
+        [ch("Acts 16", "Paul and Silas pray and sing in prison at midnight."), ch("Ephesians 5", "Be filled with the Spirit, singing and giving thanks always.")]
+      ],
+      respond: [
+        { verb: "Pour out", words: "pour out your heart before him", ref: "Ps 62:8", tip: "\"Trust in him at all times, O people; pour out your heart before him; God is a refuge for us\" (Psalm 62:8 ESV)." },
+        { verb: "Go in", words: "pray to your Father in secret", ref: "Mt 6:6", tip: "Jesus: \"When you pray, go into your room and shut the door and pray to your Father who is in secret\" (Matthew 6:6 ESV)." },
+        { verb: "Sing", words: "with thankfulness in your hearts", ref: "Col 3:16", tip: "\"Let the word of Christ dwell in you richly... singing psalms and hymns and spiritual songs, with thankfulness in your hearts to God\" (Colossians 3:16 ESV)." }
+      ],
+      heads: ["Kinds of psalms", "Jesus at prayer", "The church at prayer"],
+      listTop: 16,
+      pitch: 14.5,
+      lists: [
+        [
+          item("Praise", "Praise the LORD!", "Ps 150:1", "\"Praise the LORD! Praise God in his sanctuary\" (Psalm 150:1 ESV)."),
+          item("Lament", "How long, O LORD?", "Ps 13:1", "\"How long, O LORD? Will you forget me forever?\" (Psalm 13:1 ESV). About a third of the psalms are laments."),
+          item("Thanks", "his steadfast love endures", "Ps 136:1", "\"Give thanks to the LORD, for he is good, for his steadfast love endures forever\" (Psalm 136:1 ESV)."),
+          item("Confession", "have mercy on me, O God", "Ps 51:1", "\"Have mercy on me, O God, according to your steadfast love\" (Psalm 51:1 ESV).")
+        ],
+        [
+          item("All night", "before choosing the Twelve", "Lk 6:12", "\"He went out to the mountain to pray, and all night he continued in prayer to God\" (Luke 6:12 ESV), then chose the twelve apostles."),
+          item("Thanks", "I thank you, Father", "Mt 11:25", "\"I thank you, Father, Lord of heaven and earth\" (Matthew 11:25 ESV)."),
+          item("On the cross", "Father, forgive them", "Lk 23:34", "\"Father, forgive them, for they know not what they do\" (Luke 23:34 ESV)."),
+          item("Now", "he lives to intercede", "Heb 7:25", "\"He always lives to make intercession for them\" (Hebrews 7:25 ESV).")
+        ],
+        [
+          item("Boldness", "with all boldness", "Acts 4:29", "\"Grant to your servants to continue to speak your word with all boldness\" (Acts 4:29 ESV)."),
+          item("For Peter", "earnest prayer", "Acts 12:5", "While Peter is in prison, \"earnest prayer for him was made to God by the church\" (Acts 12:5 ESV), and an angel sets him free."),
+          item("The sick", "the prayer of faith", "Jas 5:15", "\"And the prayer of faith will save the one who is sick, and the Lord will raise him up\" (James 5:15 ESV)."),
+          item("Hands", "lifting holy hands", "1 Tim 2:8", "\"I desire then that in every place the men should pray, lifting holy hands without anger or quarreling\" (1 Timothy 2:8 ESV).")
+        ]
+      ]
+    }
+  ];
+
+  // The tour (site.js): the sheet built a layer at a time, as on the other sheets.
+  window.twelveTour = { steps: [
+    { title: "One story", text: "Worship through the whole Bible, from Israel to Christ to the church. This line runs through it all, and ends in the worship of heaven." },
+    { title: "Four rows", text: "The rows are what the first church devoted itself to: the apostles' teaching, the fellowship, the breaking of bread and the prayers (Acts 2:42). Between them, worship spills into the whole of life." },
+    { title: "Three columns", text: "Each row starts as a shadow in Israel's worship, finds its substance in Christ, and is lived now by the church in spirit and truth (Colossians 2:17; John 4:23)." },
+    { title: "Twelve boxes", text: "Four parts of worship, each followed through the Bible, make twelve boxes, from the Law read aloud at Sinai to the church singing with one voice." },
+    { title: "Where it begins", text: "Each row begins with an event in Israel, like Sinai or the Passover night, and comes to the church in another, like Pentecost or a midnight hymn in prison." },
+    { title: "Examples", text: "On the line are examples of each, with a verse under each one." },
+    { title: "Read, and the heart", text: "Under them are chapters to read, and the heart God looks for in each: tremble at his word, give gladly, examine yourself, pour out your heart." },
+    { title: "Every detail", text: "The lines under the titles are key verses. The lists add details, from the Passover meal to the kinds of psalms, each with its verse." },
+    { title: "Now it's yours", text: "Tap or click any name to read its note. To build the sheet up again yourself, open View and step through Detail, from Outline to All. Print it filled in to study, or blank to fill in from memory." }
+  ] };
+
+  TwelveBoxes.draw({
+    path: "worship",
+    name: "Worship in twelve boxes",
+    title: ["Worship ", "in twelve boxes"],
+    meta: ["ACTS 2:42", "GENESIS TO REVELATION"],
+    levels: ["Outline", "Practice", "Heart", "All"],
+    datesLabel: "VERSES",
+    storyLabel: "CHAPTERS",
+    // The chapters shelf and the line under it. Each chapter is a grey box as wide as its name, on
+    // the story shelf. On the shelf's second line, each box gives the heart God looks for: a word in
+    // italic, the Bible's words, and the verse at the right. One hover note covers all three.
+    rowExtra: ({ r, top, base, add, el, T, titled, measure, tileL, tileR, level }) => {
+      level(3);
+      (r.chapters || []).forEach((list, k) => {
+        const y = top + r.y.story + 3;
+        let x = tileL(k) + 10;
+        list.forEach(c => {
+          const w = measure("chip", c.name) + 14;
+          const g = titled(add(base, "g", { class: "book bar" }), c.tip);
+          g.appendChild(el("rect", { x, y, width: w, height: 15, rx: 2 }));
+          g.appendChild(el("text", { x: x + w / 2, y: y + 11 }, c.name));
+          x += w + 6;
+        });
+      });
+      const y = top + r.y.story + 32;
+      (r.respond || []).forEach((d, k) => {
+        const x = tileL(k) + 10;
+        titled(T(base, "lead", x, y, d.verb), d.tip);
+        titled(T(base, "bname", x + measure("lead", d.verb) + 5, y, d.words), d.tip);
+        titled(T(base, "bnote", tileR(k) - 8, y, d.ref), d.tip);
+      });
+    },
+    // Printed under the grid on a poster only.
+    verse: { text: "The true worshipers will worship the Father in spirit and truth.", ref: "John 4:23" },
+    label: "Worship through the Bible drawn as a grid of twelve boxes",
+    cols: COLS,
+    rows
+  });
+</script>
+</body>
+</html>

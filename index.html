@@ -6,7 +6,7 @@
     <title>Twelve Boxes · Printable Bible Charts, Timelines and Posters</title>
     <meta
       name="description"
-      content="Free printable Bible and church history timelines, each on one page in twelve boxes: the whole story of Scripture with every book in its place, and the church from AD 70 to today. More sheets are coming soon."
+      content="Free printable Bible and church history charts, each on one page in twelve boxes: the whole story of Scripture with every book in its place, what the New Testament teaches, worship from Israel to the church, verses for hard times, and the church from AD 70 to today. More sheets are coming soon."
     />
     <!-- What shows when a link to this page is shared. The picture is the Bible sheet's
      (assets/share/bible.png) -->
@@ -18,7 +18,7 @@
     />
     <meta
       property="og:description"
-      content="The whole Bible on one printable page, in twelve boxes, from creation to new creation, and the story of the church from AD 70 to today. More sheets are coming soon."
+      content="The whole Bible on one printable page, in twelve boxes, from creation to new creation, with what the New Testament teaches and the story of the church from AD 70 to today. More sheets are coming soon."
     />
     <meta property="og:url" content="https://twelveboxes.com/" />
     <meta
@@ -245,6 +245,84 @@
         --c2: #7e4aa8; --c2d: #653889;
         --c3: #c2611d; --c3d: #9c4a12;
       }
+      /* So do New Testament teaching and Help in trouble. */
+      .sheet.theme-teachings {
+        --c1: #13807e; --c1d: #0c615f;
+        --c2: #c0407a; --c2d: #9c2f61;
+        --c3: #4b4fb4; --c3d: #3a3d92;
+      }
+      .sheet.theme-help {
+        --c1: #8a3f86; --c1d: #6c2f69;
+        --c2: #66771c; --c2d: #4f5c12;
+        --c3: #2a86b8; --c3d: #1f6a93;
+      }
+      .sheet.theme-worship {
+        --c1: #5d7085; --c1d: #445466;
+        --c2: #9b2448; --c2d: #7a1a37;
+        --c3: #d9601e; --c3d: #a84714;
+      }
+      /* The small drawing's frames, dots and lines (drawn by the script at the end of the page). */
+      .sheet {
+        --mini-frame: #d6d1c7;
+        --mini-ink: #171614;
+        --mini-text: #c9c3b8;
+      }
+      /* In dark mode the cards are dark too. Each takes its sheet's own dark tone, as the sheet has
+         in Dark (assets/sheet.css), a step lighter than the page so the card still stands out. The
+         column words and the small drawing use the sheets' brighter Dark colors. */
+      @media (prefers-color-scheme: dark) {
+        body {
+          background:
+            radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / 0.04), transparent 70%),
+            var(--desk);
+        }
+        .sheet {
+          --paper: #24221f;
+          --ink: #f1ebdf; --ink2: #d8d1c4; --ink3: #aca598; --ink4: #7d776e; --hair: #3a3733;
+          --c1: #d4a02a; --c1d: #e3b650;
+          --c2: #d6574b; --c2d: #e87b70;
+          --c3: #4f86d8; --c3d: #85abea;
+          --mini-frame: #4b4741; --mini-ink: #f1ebdf; --mini-text: #5f5a53;
+          box-shadow:
+            0 0 0 1px rgb(255 255 255 / 0.06),
+            0 18px 44px rgb(0 0 0 / 0.35);
+        }
+        .sheet:has(h3 a):hover {
+          box-shadow:
+            0 0 0 1px rgb(255 255 255 / 0.1),
+            0 24px 52px rgb(0 0 0 / 0.45);
+        }
+        .sheet.theme-church-history {
+          --paper: #1b2533; --mini-frame: #444c56;
+          --c1: #4bae7c; --c1d: #79c99e;
+          --c2: #a57fd3; --c2d: #c0a3e6;
+          --c3: #e07f38; --c3d: #eda068;
+        }
+        .sheet.theme-teachings {
+          --paper: #12292d; --mini-frame: #3d5154;
+          --c1: #3cb3ae; --c1d: #74ccc8;
+          --c2: #e26a9e; --c2d: #ee96bc;
+          --c3: #8a8ef0; --c3d: #aeb1f6;
+        }
+        .sheet.theme-help {
+          --paper: #291b35; --mini-frame: #50445a;
+          --c1: #c97fc4; --c1d: #ddaad9;
+          --c2: #a5bb4a; --c2d: #c0d273;
+          --c3: #5fb3e3; --c3d: #8fcbee;
+        }
+        .sheet.theme-worship {
+          --paper: #33162b; --mini-frame: #5a4052;
+          --c1: #8fa3b8; --c1d: #b3c2d1;
+          --c2: #e0607f; --c2d: #ec8ea4;
+          --c3: #f08a4b; --c3d: #f5aa79;
+        }
+        /* The list of sheets coming soon sits on the page itself, so its small lines use the
+           page's light ink. */
+        ul.upcoming span {
+          color: var(--desk-ink);
+          opacity: 0.6;
+        }
+      }
       .about {
         margin: 10px 0 16px;
         font-family: var(--serif);
@@ -315,6 +393,25 @@
         margin-top: 2px;
         font-size: 12px;
         color: var(--ink3);
+      }
+      /* On this computer each name is a link that looks the same, so the sheet can be opened. */
+      .upcoming a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .upcoming a:hover b {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+      }
+      /* On this computer, the note over the view of every sheet (all/). */
+      .all-note {
+        margin: 14px 0 0;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        opacity: 0.6;
       }
       /* Two columns on a phone, so the list stays short. */
       @media (max-width: 520px) {
@@ -424,10 +521,10 @@
         <p class="kicker">Printable one-page sheets</p>
         <h1>The story of Scripture, <i>in twelve boxes</i></h1>
         <p class="lede">
-          Each sheet draws part of the Bible, or the story of the church after
-          it, on a single page. Four rows tell
-          the story in order, and three columns repeat in every row. Print it
-          filled to study, or blank to fill in from memory.
+          Each sheet draws part of the Bible, what it teaches, or the story of
+          the church after it, on a single page, in four rows with three
+          columns that repeat in every row. Print it filled to study, or blank
+          to fill in from memory.
         </p>
       </section>
 
@@ -919,6 +1016,99 @@
             </div>
           </div>
         </li>
+        <li class="sheet theme-teachings">
+          <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
+          <div>
+            <p class="meta">Matthew to Revelation &middot; 12 places</p>
+            <h3><a href="teachings/">New Testament Teaching</a></h3>
+            <p class="cols">
+              <span>Faith</span><span class="dot">&middot;</span
+              ><span>Love</span><span class="dot">&middot;</span
+              ><span>Hope</span>
+            </p>
+            <p class="about">
+              A place for each teaching, from forgiveness and prayer to purity,
+              marriage, work and the new creation, with Jesus' own words and a
+              verse for each.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="teachings/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="teachings/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="teachings/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+        <li class="sheet theme-help">
+          <svg
+            class="mini roster"
+            viewBox="0 0 116 150"
+            aria-hidden="true"
+          ></svg>
+          <div>
+            <p class="meta">Psalm 46:1 &middot; 12 hard times</p>
+            <h3><a href="help/">Help in Trouble</a></h3>
+            <p class="cols">
+              <span>Behind</span><span class="dot">&middot;</span
+              ><span>Around</span><span class="dot">&middot;</span
+              ><span>Ahead</span>
+            </p>
+            <p class="about">
+              Twelve hard times, from guilt and grief to loneliness and worry,
+              each with a verse to pray, a promise, a step to take, and a verse
+              to hold on to.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="help/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="help/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="help/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+        <li class="sheet theme-worship">
+          <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
+          <div>
+            <p class="meta">Acts 2:42 &middot; Genesis to Revelation</p>
+            <h3><a href="worship/">Worship</a></h3>
+            <p class="cols">
+              <span>Shadow</span><span class="dot">&middot;</span
+              ><span>Substance</span><span class="dot">&middot;</span
+              ><span>Spirit</span>
+            </p>
+            <p class="about">
+              The Word, giving, the table, and prayer and song, each followed from
+              Israel, to Christ, to the church today, with the heart God looks for.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="worship/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="worship/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="worship/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
       </ul>
 
       <section class="how">
@@ -961,28 +1151,39 @@
     </footer>
 
     <script>
-      // On the public site, while some sheets are not finished yet (LIVE in assets/site.js), the
-      // finished ones come first, together, under "Ready to print". The rest are a short list under
-      // "Coming soon": each sheet's name and what it covers, with no card or link. On this computer
-      // (or once every sheet is finished) the page keeps its groups and every card.
+      // While some sheets are not finished yet (LIVE in assets/site.js), the finished ones come
+      // first, together, under "Ready to print". The rest are a short list under "Coming soon":
+      // each sheet's name and what it covers, with no card or link. This computer shows the page
+      // the same way, except that each name there is a link, so the sheet can still be opened. The
+      // view of every sheet (all/, or ?all, on this computer only), and the page once every sheet
+      // is finished, keep the groups and every card.
       (function () {
         const cards = [...document.querySelectorAll(".sheet")];
         const slugOf = (card) => card.querySelector("h3 a").getAttribute("href").split("/")[0];
         const soon = cards.filter((card) => window.twelveSoon && twelveSoon(slugOf(card)));
-        if (!soon.length) return;
         const make = (tag, cls, text) => {
           const e = document.createElement(tag);
           if (cls) e.className = cls;
           if (text) e.textContent = text;
           return e;
         };
+        if (window.twelveShowAll) {
+          document.querySelector(".intro").append(make("p", "all-note", "Every sheet, finished or not. Only this computer shows this view."));
+        }
+        if (!soon.length) return;
         const ready = make("ul", "sheets");
         cards.filter((card) => !soon.includes(card)).forEach((card) => ready.append(card));
         const upcoming = make("ul", "upcoming");
         soon.forEach((card) => {
           const li = make("li");
-          li.append(make("b", "", card.querySelector("h3").textContent.trim()),
-            make("span", "", card.querySelector(".meta").textContent.trim()));
+          const name = make("b", "", card.querySelector("h3").textContent.trim());
+          if (window.twelveOpenSoon) {
+            const a = make("a", "");
+            a.href = card.querySelector("h3 a").href;
+            a.append(name);
+            li.append(a);
+          } else li.append(name);
+          li.append(make("span", "", card.querySelector(".meta").textContent.trim()));
           upcoming.append(li);
           card.remove();
         });
@@ -1046,7 +1247,7 @@
                   width: COLW - 1,
                   height: ROWH - 1,
                   fill: "none",
-                  stroke: "#d6d1c7",
+                  stroke: "var(--mini-frame)",
                   "stroke-width": 0.75,
                 }),
               );
@@ -1069,7 +1270,7 @@
                     width: 18,
                     height: 4,
                     rx: 1,
-                    fill: "#171614",
+                    fill: "var(--mini-ink)",
                   }),
                 );
                 [16, 20.5, 25].forEach((dy) =>
@@ -1079,7 +1280,7 @@
                       y: y + dy,
                       width: 28,
                       height: 1.6,
-                      fill: "#c9c3b8",
+                      fill: "var(--mini-text)",
                     }),
                   ),
                 );
@@ -1118,7 +1319,7 @@
               );
             }
             svg.appendChild(
-              el("circle", { cx: 3, cy: h, r: 3, fill: "#171614" }),
+              el("circle", { cx: 3, cy: h, r: 3, fill: "var(--mini-ink)" }),
             );
           }
         });

@@ -18,6 +18,8 @@
 //   books     every book the sheet should place; window.missingBooks() lists any left out
 //   storyLabel  the margin label of the story shelf, "STORY BOOKS" unless set; false leaves it out
 //   lineLabel   a margin label for the line itself, { text, dy }, dy below the line
+//   datesLabel  the margin label of the line of dates, "DATES" unless set, for a sheet whose line
+//               carries something else under its dots, like verse references
 //   squareBadges  the kinds of tag drawn with square corners, like ["seven"]
 //   placed    books the page shows some other way, counted as placed by missingBooks()
 //   rowExtra  a function that draws what only this page has, called once per row after the
@@ -65,7 +67,10 @@
     gospels: "2026.12.14.1",
     church: "2026.12.4.1",
     revelation: "2026.12.4.1",
-    "church-history": "2026.12.15.2",
+    "church-history": "2026.12.16.1",
+    teachings: "2026.12.16.1",
+    help: "2026.12.16.1",
+    worship: "2026.12.16.1",
     tribes: "2026.12.1.1",
     disciples: "2026.12.1.1",
     nations: "2026.12.1.1",
@@ -967,7 +972,7 @@
       // space between its letters. A label shows with the level of what it names ("level").
       LV = 2;
       if (cfg.lineLabel) T(base, "shelf-lab", GX0 - 9, h + cfg.lineLabel.dy, cfg.lineLabel.text);
-      if (hasDates) T(base, "shelf-lab", GX0 - 9, top + r.y.dates, "DATES");
+      if (hasDates) T(base, "shelf-lab", GX0 - 9, top + r.y.dates, cfg.datesLabel || "DATES");
       if (r.places && r.places.length) T(base, "shelf-lab", GX0 - 9, top + r.y.place + 9, "PLACES");
       LV = 3;
       const storyLab = cfg.storyLabel === undefined ? "STORY BOOKS" : cfg.storyLabel;

@@ -10,7 +10,8 @@
    served from assets/fonts (see site.css).
 
    Color. Each column has one color: gold, crimson, blue (green, violet, copper on church history,
-   so it reads as its own sheet). The line changes color as it
+   teal, rose, indigo on New Testament teaching, plum, olive, sky on Help in trouble, and slate,
+   wine, flame on Worship, so each reads as its own sheet). The line changes color as it
    passes through the columns. The color is also on the rule under each box's heading (on a
    roster sheet, the bar at the top of each box), the
    box number, the badges and the houses. Everything else is black and grey, and nothing
@@ -61,8 +62,9 @@
    ("night"). A Color poster is printed on its own pale paper tone ("poster-paper"); a letter page
    stays white, to save ink, and B&W stays white. The hairlines, frames and fills of each are the
    paper made a fixed step lighter or darker, so they sit the same way on every tone. Gold, red and
-   blue are the same on every Bible sheet; church history has its own three. A new sheet needs an entry here; without one it keeps the warm
-   near-black and white paper. */
+   blue are the same on every Bible sheet; church history, New Testament teaching, Help in
+   trouble and Worship have their own three. A new sheet needs an entry here; without one it keeps
+   the warm near-black and white paper. */
 :root { --poster-paper: #fff; --poster-hair: #ebe7e0; --poster-fill: #efece6; --poster-frame: #d6d1c7; }
 /* The Bible: warm black, warm ivory. */
 :root[data-sheet="bible"] {
@@ -83,16 +85,48 @@
 :root[data-sheet="revelation"] {
   --night: #1b1828; --night-hair: #302d3a; --night-frame: #4b4851; --night-fill: #2e2b38;
   --poster-paper: #eeedf4; --poster-hair: #d8d7de; --poster-fill: #dcdbe2; --poster-frame: #c0bfc6; }
-/* Church history: deep slate, pale slate. It is the one sheet with its own column colors, so it
-   never reads as a Bible sheet: green, violet and copper in place of gold, red and blue. The Bible
-   sheets are warm, and this one is cool. B&W still turns all three black. */
+/* Church history: deep slate blue, pale slate. It has its own column colors, so it never reads as
+   a Bible sheet: green, violet and copper in place of gold, red and blue. The Bible sheets are
+   warm, and this one is cool. B&W still turns all three black.
+   The public sheets' nights are tinted a little more than the others, so each can be told apart
+   in Dark: the Bible's warm black, church history's slate blue, New Testament teaching's teal,
+   Help in trouble's aubergine and Worship's mulberry. */
 :root[data-sheet="church-history"] {
-  --night: #161b21; --night-hair: #2b3033; --night-frame: #464b51; --night-fill: #292e34;
+  --night: #141c26; --night-hair: #293138; --night-frame: #444c56; --night-fill: #272f36;
   --poster-paper: #edf0f2; --poster-hair: #d7dadc; --poster-fill: #dbdee0; --poster-frame: #bfc2c4; }
 :root[data-sheet="church-history"]:not([data-ink="black"]) {
   --c1: #2f8559; --c1d: #1f6842; --c2: #7e4aa8; --c2d: #653889; --c3: #c2611d; --c3d: #9c4a12; }
 :root[data-sheet="church-history"][data-ink="dark"] .canvas, svg:root[data-sheet="church-history"][data-ink="dark"] {
   --c1: #4bae7c; --c1d: #79c99e; --c2: #a57fd3; --c2d: #c0a3e6; --c3: #e07f38; --c3d: #eda068; }
+/* New Testament teaching: deep teal, pale sea glass. It also has its own column colors, teal,
+   rose and indigo for faith, love and hope, and Jesus' words under each title in red, as in a
+   red-letter Bible. B&W turns them all black. */
+:root[data-sheet="teachings"] {
+  --night: #0d2124; --night-hair: #223636; --night-frame: #3d5154; --night-fill: #203434;
+  --poster-paper: #eaf1f1; --poster-hair: #d4dbdb; --poster-fill: #d8dfdf; --poster-frame: #bcc3c3; }
+:root[data-sheet="teachings"]:not([data-ink="black"]) {
+  --c1: #13807e; --c1d: #0c615f; --c2: #c0407a; --c2d: #9c2f61; --c3: #4b4fb4; --c3d: #3a3d92; --red-letter: #b3261e; }
+:root[data-sheet="teachings"][data-ink="dark"] .canvas, svg:root[data-sheet="teachings"][data-ink="dark"] {
+  --c1: #3cb3ae; --c1d: #74ccc8; --c2: #e26a9e; --c2d: #ee96bc; --c3: #8a8ef0; --c3d: #aeb1f6; --red-letter: #ec6d64; }
+:root[data-sheet="teachings"]:not([data-ink="black"]) .dwell { fill: var(--red-letter); }
+/* Help in trouble: deep aubergine, pale rose grey. Its own column colors too: plum for what is behind,
+   olive for what is around, and sky blue for what is ahead. */
+:root[data-sheet="help"] {
+  --night: #20142a; --night-hair: #35293c; --night-frame: #50445a; --night-fill: #33273a;
+  --poster-paper: #f4eff0; --poster-hair: #ded9da; --poster-fill: #e2ddde; --poster-frame: #c6c1c2; }
+:root[data-sheet="help"]:not([data-ink="black"]) {
+  --c1: #8a3f86; --c1d: #6c2f69; --c2: #66771c; --c2d: #4f5c12; --c3: #2a86b8; --c3d: #1f6a93; }
+:root[data-sheet="help"][data-ink="dark"] .canvas, svg:root[data-sheet="help"][data-ink="dark"] {
+  --c1: #c97fc4; --c1d: #ddaad9; --c2: #a5bb4a; --c2d: #c0d273; --c3: #5fb3e3; --c3d: #8fcbee; }
+/* Worship: deep mulberry, linen. Its own column colors: slate grey for the shadow, wine for Christ
+   (the cup), and flame for the Spirit (Acts 2:3), so the line turns from grey to color. */
+:root[data-sheet="worship"] {
+  --night: #2a1022; --night-hair: #3f2534; --night-frame: #5a4052; --night-fill: #3d2332;
+  --poster-paper: #f3f1ea; --poster-hair: #dddbd4; --poster-fill: #e1dfd8; --poster-frame: #c5c3bc; }
+:root[data-sheet="worship"]:not([data-ink="black"]) {
+  --c1: #5d7085; --c1d: #445466; --c2: #9b2448; --c2d: #7a1a37; --c3: #d9601e; --c3d: #a84714; }
+:root[data-sheet="worship"][data-ink="dark"] .canvas, svg:root[data-sheet="worship"][data-ink="dark"] {
+  --c1: #8fa3b8; --c1d: #b3c2d1; --c2: #e0607f; --c2d: #ec8ea4; --c3: #f08a4b; --c3d: #f5aa79; }
 /* People and places. Each of the four differs from the others in its set. */
 /* The tribes: deep olive, pale khaki. */
 :root[data-sheet="tribes"] {

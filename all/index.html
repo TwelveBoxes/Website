@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>All sheets · Twelve Boxes</title>
+<!-- Every sheet, finished or not, for working on the site. On this computer (localhost, or a file
+     opened from disk) it opens the home page's view of every sheet (?all, assets/site.js). Anywhere
+     else it goes to the home page, so visitors never see the unfinished sheets. -->
+<script>
+  (function () {
+    const local = location.protocol === "file:";
+    const here = local || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    location.replace(here ? (local ? "../index.html?all" : "../?all") : "../");
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=../"></noscript>
+</head>
+<body></body>
+</html>

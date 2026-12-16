@@ -15,7 +15,7 @@ CHROME="/c/Program Files/Google/Chrome/Application/chrome.exe"
 PROFILE="$(cygpath -w "$TEMP")\\twelve-shot"
 # Start from an empty profile each time, so Chrome cannot reuse an old copy of a page or stylesheet.
 rm -rf "$TEMP/twelve-shot"
-for p in bible history gospels church revelation church-history tribes disciples nations gates feasts temple breastpiece parables prophecies home; do
+for p in bible history gospels church revelation church-history teachings help worship tribes disciples nations gates feasts temple breastpiece parables prophecies home; do
   if [ "$p" = home ]; then url="http://localhost:8123/?public"; else url="http://localhost:8123/$p/?card"; fi
   out="$(cygpath -w "$PWD/assets/share/$p.png")"
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \

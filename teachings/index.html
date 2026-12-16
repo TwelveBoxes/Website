@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Testament Teachings Chart, Printable · Twelve Boxes</title>
+<meta name="description" content="A printable chart of what the New Testament teaches, on one page, in twelve boxes: faith, love and hope, from you and God out to the world, with Jesus' own words, a verse for each teaching, chapters to read and how to respond.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="New Testament teaching in twelve boxes">
+<meta property="og:description" content="What the New Testament teaches, on one printable page: faith, love and hope, from you and God out to the world, in twelve boxes.">
+<meta property="og:url" content="https://twelveboxes.com/teachings/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/teachings.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/teachings/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "New Testament teaching in twelve boxes", "description": "A printable chart of what the New Testament teaches, on one page, in twelve boxes: faith, love and hope, from you and God out to the world, with Jesus' own words, a verse for each teaching, chapters to read and how to respond.", "url": "https://twelveboxes.com/teachings/", "image": "https://twelveboxes.com/assets/share/teachings.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>What the New Testament teaches, on one page, with a place for each teaching. The three columns are faith, love and hope, which Paul names together (Colossians 1:4-5). Faith looks back to what Christ has done, love lives it out now, and hope looks ahead to what he will do. The four rows move outward: from you and God, to your own heart, to the church and the home, to the world. To place a teaching, ask who it is about, and whether it is done, lived now, or still to come.</p>
+    <p>Each box opens with Jesus' own words, in red. On the line are its teachings, with a verse for each. Under them are chapters to read, how to respond, and a list of related topics with their verses.</p>
+    <ol>
+      <li><b>Before God</b><span>Forgiven and adopted · Pray and trust · Face to face</span></li>
+      <li><b>The new self</b><span>Born again · Be holy · Like him</span></li>
+      <li><b>One another</b><span>One body · Love one another · The bride</span></li>
+      <li><b>In the world</b><span>Sent · Salt and light · New creation</span></li>
+    </ol>
+    <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // New Testament teaching in twelve boxes: the data. assets/twelve.js draws it,
+  // and explains each kind of thing a row can hold.
+  //
+  // This sheet is not a timeline. It gives each teaching of the New Testament a place, so a
+  // reader can remember where to find it. The columns are faith, love and hope, which Paul names
+  // together (Colossians 1:4-5; 1 Thessalonians 1:3). Left to right they run in time, like the
+  // three tenses of salvation: faith rests on what Christ has done ("you have been saved",
+  // Ephesians 2:8), love is how we live now ("us who are being saved", 1 Corinthians 1:18), and
+  // hope waits for what he will do ("we shall be saved", Romans 5:9). The rows move outward: you
+  // and God, the new self, one another, and the world.
+  //
+  // Each row's big marks are what its Faith box rests on and what its Hope box waits for. The
+  // first four run in order down the rows: the cross, the empty tomb, the ascension, Pentecost.
+  // The line under each title ("dwell") is Jesus' own words, printed in red (sheet.css). The dots
+  // on the line are the box's teachings, with a verse under each where other sheets have years.
+  // Under them, drawn by rowExtra below: chapters to read, and how to respond, in the New
+  // Testament's words. The lists hold related topics, each with its verse.
+  // Quotations are from the ESV.
+  // ---------------------------------------------------------------
+  const { b } = TwelveBoxes;
+
+  // The dots on one box's stretch of the line, from "from" to "to" on the older grid (110 to 890).
+  // Each dot gets room in proportion to the length of its name, or of its verse if that is longer,
+  // so neither crowds. Each entry is [name, verse, hover note]; the verse is written under the dot.
+  const dots = ([from, to], list) => {
+    const w = list.map(([name, date]) => Math.max(name.length * 4.7, date.length * 4.6) + 10);
+    const spare = (to - from - w.reduce((a, c) => a + c, 0)) / list.length;
+    let x = from;
+    return list.map(([name, date, tip], n) => {
+      const cx = x + (w[n] + spare) / 2;
+      x += w[n] + spare;
+      return { x: Math.round(cx), name, date, tip };
+    });
+  };
+  // Each column's stretch for its dots: the Faith box after its big mark, the Love box along the
+  // low part of the line, and the Hope box after its big mark and before the line turns down. In
+  // the last row the Hope box stops sooner, before the name at the arrow.
+  const FAITH = [122, 362], LOVE = [380, 620], HOPE = [655, 878], HOPE_LAST = [655, 845];
+
+  // A line of a box's list: a topic in italic, a few words, and the verse at the right.
+  const item = (lead, text, ref, tip) => ({ cols: [{ at: 0, lead, text, ref, tip }] });
+  // A chapter to read, on the chapters shelf.
+  const ch = (name, tip) => ({ name, tip });
+
+  // The margin label of the line that says how to respond, level with it.
+  const RESPOND = { text: "respond", dy: 184, tip: "How to take each truth to heart: what to do, or how to feel, in the New Testament's own words." };
+
+  const COLS = [
+    { word: "Faith", sub: "looks back", tip: "Faith rests on what Christ has already done: \"By grace you have been saved through faith\" (Ephesians 2:8 ESV). These boxes are for resting and giving thanks." },
+    { word: "Love", sub: "lives now", tip: "Love is how faith lives now, toward God and toward people: \"to us who are being saved it is the power of God\" (1 Corinthians 1:18 ESV). These boxes are for obeying, serving and fighting sin." },
+    { word: "Hope", sub: "looks ahead", tip: "Hope waits for what Christ will do when he comes: \"much more shall we be saved by him\" (Romans 5:9 ESV). These boxes are for waiting, enduring and longing for him." }
+  ];
+
+  const rows = [
+    {
+      name: "Before|God",
+      range: ["Romans 8", "you and God"],
+      tip: "You and God. Romans 8 runs through this whole row: no condemnation (8:1), the Spirit who helps us pray (8:26), and the glory to come (8:18).",
+      rh: 272,
+      y: { high: 104, low: 118, dates: 142, story: 152, writ: 196 },
+      shelf: [RESPOND],
+      titles: ["Forgiven and adopted", "Pray and trust", "Face to face"],
+      titleTips: [
+        "What God has done for us in Christ, once for all. We are forgiven, and more: God makes us his children. \"You have received the Spirit of adoption as sons, by whom we cry, 'Abba! Father!'\" (Romans 8:15 ESV).",
+        "How we live with God now: talking to him, listening to him, and trusting him with everything. Jesus calls it the great commandment: \"You shall love the Lord your God with all your heart and with all your soul and with all your mind\" (Matthew 22:37 ESV).",
+        "What is coming between us and God: no more distance. \"For now we see in a mirror dimly, but then face to face\" (1 Corinthians 13:12 ESV)."
+      ],
+      dwell: ["Your sins are forgiven", "Ask, and it will be given to you", "With me where I am, to see my glory"],
+      dwellTips: [
+        "Jesus, to a woman who washed his feet with her tears (Luke 7:48 ESV). He says the same to a paralyzed man let down through a roof (Mark 2:5).",
+        "Jesus, in the Sermon on the Mount: \"Ask, and it will be given to you; seek, and you will find; knock, and it will be opened to you\" (Matthew 7:7 ESV).",
+        "Jesus prays for all who will believe in him, the night before he dies: \"Father, I desire that they also, whom you have given me, may be with me where I am, to see my glory\" (John 17:24 ESV)."
+      ],
+      marks: [
+        { x: 110, name: "The cross", tip: "\"Christ also suffered once for sins, the righteous for the unrighteous, that he might bring us to God\" (1 Peter 3:18 ESV). Every truth in the Forgiven box rests on what he finished there (John 19:30)." },
+        { x: 630, name: "He comes", tip: "Jesus will come back for his people: \"I will come again and will take you to myself, that where I am you may be also\" (John 14:3 ESV)." }
+      ],
+      people: [
+        ...dots(FAITH, [
+          ["redeemed", "Eph 1:7", "Bought back at a price, like a slave set free: \"In him we have redemption through his blood, the forgiveness of our trespasses\" (Ephesians 1:7 ESV)."],
+          ["justified", "Rom 3:24", "Declared righteous by God the judge, as a gift and not for our works: \"justified by his grace as a gift, through the redemption that is in Christ Jesus\" (Romans 3:24 ESV)."],
+          ["reconciled", "2 Cor 5:18", "Once his enemies, now at peace with him: \"God, who through Christ reconciled us to himself\" (2 Corinthians 5:18 ESV)."],
+          ["no condemnation", "Rom 8:1", "\"There is therefore now no condemnation for those who are in Christ Jesus\" (Romans 8:1 ESV). The verdict is in, and it will not change."]
+        ]),
+        ...dots(LOVE, [
+          ["worship", "Jn 4:24", "Jesus, to the Samaritan woman at the well: \"God is spirit, and those who worship him must worship in spirit and truth\" (John 4:24 ESV)."],
+          ["draw near", "Heb 4:16", "\"Let us then with confidence draw near to the throne of grace, that we may receive mercy and find grace to help in time of need\" (Hebrews 4:16 ESV)."],
+          ["without ceasing", "1 Th 5:17", "\"Pray without ceasing\" (1 Thessalonians 5:17 ESV): a life that keeps turning to God, all day long."],
+          ["give thanks", "1 Th 5:18", "\"Give thanks in all circumstances; for this is the will of God in Christ Jesus for you\" (1 Thessalonians 5:18 ESV)."]
+        ]),
+        ...dots(HOPE, [
+          ["far better", "Phil 1:23", "A Christian who dies goes to be with Christ: \"My desire is to depart and be with Christ, for that is far better\" (Philippians 1:23 ESV)."],
+          ["with the Lord", "1 Th 4:17", "When he comes, the living and the dead in Christ meet him, \"and so we will always be with the Lord\" (1 Thessalonians 4:17 ESV)."],
+          ["no more tears", "Rev 21:4", "\"He will wipe away every tear from their eyes, and death shall be no more\" (Revelation 21:4 ESV)."],
+          ["see his face", "Rev 22:4", "\"They will see his face, and his name will be on their foreheads\" (Revelation 22:4 ESV). Moses was told that no one could see God's face and live (Exodus 33:20)."]
+        ])
+      ],
+      chapters: [
+        [ch("Romans 5", "Justified by faith, peace with God, and the love of God poured into our hearts."), ch("Ephesians 1", "Chosen, adopted, redeemed and sealed: every blessing in Christ, in one long sentence of praise (1:3-14).")],
+        [ch("Matthew 6", "The Lord's Prayer, giving and fasting in secret, and do not be anxious."), ch("Philippians 4", "Rejoice in the Lord always, pray about everything, and learn to be content.")],
+        [ch("John 14", "\"Let not your hearts be troubled.\" \"In my Father's house are many rooms.\" \"I am the way, and the truth, and the life\" (John 14:1, 2, 6 ESV)."), ch("Revelation 22", "The river of the water of life, the throne of God and of the Lamb, and \"Surely I am coming soon\" (22:20 ESV).")]
+      ],
+      respond: [
+        { verb: "Rest", words: "we have peace with God", ref: "Rom 5:1", tip: "\"Since we have been justified by faith, we have peace with God through our Lord Jesus Christ\" (Romans 5:1 ESV). The war between you and God is over. Rest in it, and give thanks." },
+        { verb: "Trust", words: "do not be anxious about anything", ref: "Phil 4:6", tip: "\"Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God\" (Philippians 4:6 ESV). The peace of God will guard your heart (4:7)." },
+        { verb: "Wait", words: "our blessed hope", ref: "Titus 2:13", tip: "\"Waiting for our blessed hope, the appearing of the glory of our great God and Savior Jesus Christ\" (Titus 2:13 ESV)." }
+      ],
+      heads: ["Grace and assurance", "Life with God", "Death and heaven"],
+      listTop: 16,
+      pitch: 14.5,
+      lists: [
+        [
+          item("Grace", "not your own doing", "Eph 2:8", "\"For by grace you have been saved through faith. And this is not your own doing; it is the gift of God\" (Ephesians 2:8 ESV)."),
+          item("Assurance", "that you may know", "1 Jn 5:13", "\"I write these things to you who believe in the name of the Son of God, that you may know that you have eternal life\" (1 John 5:13 ESV)."),
+          item("Kept", "no one will snatch them", "Jn 10:28", "Jesus: \"I give them eternal life, and they will never perish, and no one will snatch them out of my hand\" (John 10:28 ESV)."),
+          item("Secure", "nothing can separate us", "Rom 8:39", "Neither death nor life, nor anything else in all creation, \"will be able to separate us from the love of God in Christ Jesus our Lord\" (Romans 8:38-39 ESV).")
+        ],
+        [
+          item("The Lord's Prayer", "pray then like this", "Mt 6:9", "Jesus teaches his disciples to pray: \"Our Father in heaven, hallowed be your name\" (Matthew 6:9-13 ESV)."),
+          item("Worry", "he cares for you", "1 Pet 5:7", "\"Casting all your anxieties on him, because he cares for you\" (1 Peter 5:7 ESV)."),
+          item("Scripture", "breathed out by God", "2 Tim 3:16", "\"All Scripture is breathed out by God and profitable for teaching, for reproof, for correction, and for training in righteousness\" (2 Timothy 3:16 ESV)."),
+          item("Obeying", "if you love me", "Jn 14:15", "Jesus: \"If you love me, you will keep my commandments\" (John 14:15 ESV).")
+        ],
+        [
+          item("Today", "with me in paradise", "Lk 23:43", "Jesus, to the thief on the cross: \"Truly, I say to you, today you will be with me in paradise\" (Luke 23:43 ESV)."),
+          item("Asleep", "not as those without hope", "1 Th 4:13", "Paul calls the dead in Christ those who are asleep, \"that you may not grieve as others do who have no hope\" (1 Thessalonians 4:13 ESV)."),
+          item("Treasure", "laid up in heaven", "Mt 6:20", "Jesus: \"Lay up for yourselves treasures in heaven, where neither moth nor rust destroys\" (Matthew 6:20 ESV)."),
+          item("Rest", "a Sabbath rest remains", "Heb 4:9", "\"So then, there remains a Sabbath rest for the people of God\" (Hebrews 4:9 ESV).")
+        ]
+      ],
+      gap: "God's love has been poured into our hearts, Romans 5:5",
+      gapTip: "\"God's love has been poured into our hearts through the Holy Spirit who has been given to us\" (Romans 5:5 ESV). The rows move outward: from God, into the heart."
+    },
+    {
+      name: "The new|self",
+      range: ["Colossians 3", "heart and body"],
+      tip: "What God makes of a person in Christ: \"the new self, which is being renewed in knowledge after the image of its creator\" (Colossians 3:10 ESV). Colossians 3 runs through this row: you have been raised with Christ (3:1), put to death what is earthly (3:5), and when Christ appears you will appear with him in glory (3:4).",
+      rh: 272,
+      y: { high: 104, low: 118, dates: 142, story: 152, writ: 196 },
+      shelf: [RESPOND],
+      titles: ["Born again", "Be holy", "Like him"],
+      titleTips: [
+        "What God has done inside us. We do not only get a clean record. We get a new heart and a new life, made alive by the Spirit (Ephesians 2:4-5).",
+        "How the new self lives now: putting sin to death and growing in what is good, by the Spirit. \"As he who called you is holy, you also be holy in all your conduct\" (1 Peter 1:15 ESV).",
+        "What is coming for the new self: a body like Christ's, and no more sin. \"We know that when he appears we shall be like him, because we shall see him as he is\" (1 John 3:2 ESV)."
+      ],
+      dwell: ["You must be born again", "Blessed are the pure in heart", "I am the resurrection and the life"],
+      dwellTips: [
+        "Jesus, to Nicodemus, a teacher of Israel who came to him by night: unless one is born of water and the Spirit, he cannot enter the kingdom of God (John 3:5-7 ESV).",
+        "Jesus, in the Beatitudes that open the Sermon on the Mount: \"Blessed are the pure in heart, for they shall see God\" (Matthew 5:8 ESV).",
+        "Jesus, to Martha at her brother Lazarus's tomb, before he raises him: \"Whoever believes in me, though he die, yet shall he live\" (John 11:25 ESV)."
+      ],
+      badges: [null, [{ t: "9 fruit", kind: "trio", tip: "The fruit of the Spirit: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control (Galatians 5:22-23 ESV)." }], null],
+      marks: [
+        { x: 110, name: "Empty tomb", tip: "Jesus rises from the dead on the third day (1 Corinthians 15:4), and all who are joined to him by faith rise with him to a new life: \"just as Christ was raised from the dead by the glory of the Father, we too might walk in newness of life\" (Romans 6:4 ESV)." },
+        { x: 630, name: "Resurrection", tip: "Our own resurrection, following his. When the Lord comes, \"the dead in Christ will rise first\", and the living are changed to meet him (1 Thessalonians 4:16-17 ESV)." }
+      ],
+      people: [
+        ...dots(FAITH, [
+          ["crucified", "Rom 6:6", "\"We know that our old self was crucified with him in order that the body of sin might be brought to nothing, so that we would no longer be enslaved to sin\" (Romans 6:6 ESV)."],
+          ["raised", "Col 3:1", "\"If then you have been raised with Christ, seek the things that are above, where Christ is\" (Colossians 3:1 ESV)."],
+          ["new creation", "2 Cor 5:17", "\"If anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come\" (2 Corinthians 5:17 ESV)."],
+          ["sealed", "Eph 1:13", "When you believed, you \"were sealed with the promised Holy Spirit\" (Ephesians 1:13 ESV): God's mark that you are his."]
+        ]),
+        ...dots(LOVE, [
+          ["purity", "1 Th 4:3", "\"For this is the will of God, your sanctification: that you abstain from sexual immorality\" (1 Thessalonians 4:3 ESV)."],
+          ["temptation", "1 Cor 10:13", "\"God is faithful, and he will not let you be tempted beyond your ability, but with the temptation he will also provide the way of escape\" (1 Corinthians 10:13 ESV)."],
+          ["the tongue", "Jas 3:5", "\"The tongue is a small member, yet it boasts of great things. How great a forest is set ablaze by such a small fire!\" (James 3:5 ESV)."],
+          ["fruit of the Spirit", "Gal 5:22", "What the Spirit grows in a Christian: \"love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control\" (Galatians 5:22-23 ESV)."]
+        ]),
+        ...dots(HOPE, [
+          ["glorified", "Rom 8:30", "\"Those whom he justified he also glorified\" (Romans 8:30 ESV). Paul writes it as if it had already happened, because it is that sure."],
+          ["a body like his", "Phil 3:21", "Christ \"will transform our lowly body to be like his glorious body\" (Philippians 3:21 ESV). \"The dead will be raised imperishable, and we shall be changed\" (1 Corinthians 15:52 ESV)."],
+          ["death destroyed", "1 Cor 15:26", "\"The last enemy to be destroyed is death\" (1 Corinthians 15:26 ESV)."]
+        ])
+      ],
+      chapters: [
+        [ch("John 3", "Born again, and \"For God so loved the world, that he gave his only Son\" (3:16 ESV)."), ch("Romans 6", "Dead to sin and alive to God, joined to Christ in his death and his resurrection.")],
+        [ch("Galatians 5", "Walk by the Spirit: the works of the flesh, and the fruit of the Spirit."), ch("1 Thessalonians 4", "Your sanctification: control your own body in holiness and honor (4:3-8).")],
+        [ch("1 Corinthians 15", "The resurrection chapter: Christ raised as the firstfruits, and our bodies raised imperishable."), ch("2 Corinthians 5", "Our earthly tent and a building from God, \"for we walk by faith, not by sight\" (5:7 ESV).")]
+      ],
+      respond: [
+        { verb: "Count it true", words: "consider yourselves dead to sin", ref: "Rom 6:11", tip: "\"So you also must consider yourselves dead to sin and alive to God in Christ Jesus\" (Romans 6:11 ESV). Believe what God says is true of you, before you feel it." },
+        { verb: "Fight", words: "put to death what is earthly", ref: "Col 3:5", tip: "\"Put to death therefore what is earthly in you: sexual immorality, impurity, passion, evil desire, and covetousness, which is idolatry\" (Colossians 3:5 ESV)." },
+        { verb: "Take heart", words: "we do not lose heart", ref: "2 Cor 4:16", tip: "\"So we do not lose heart. Though our outer self is wasting away, our inner self is being renewed day by day\" (2 Corinthians 4:16 ESV)." }
+      ],
+      heads: ["Becoming a Christian", "The fight with sin", "Until then"],
+      listTop: 16,
+      pitch: 14.5,
+      lists: [
+        [
+          item("Repent", "and believe in the gospel", "Mk 1:15", "Jesus' first preaching: \"The time is fulfilled, and the kingdom of God is at hand; repent and believe in the gospel\" (Mark 1:15 ESV)."),
+          item("Confess", "Jesus is Lord", "Rom 10:9", "\"If you confess with your mouth that Jesus is Lord and believe in your heart that God raised him from the dead, you will be saved\" (Romans 10:9 ESV)."),
+          item("Chosen", "before the foundation of the world", "Eph 1:4", "\"He chose us in him before the foundation of the world, that we should be holy and blameless before him\" (Ephesians 1:4 ESV)."),
+          item("Made alive", "when we were dead", "Eph 2:5", "\"Even when we were dead in our trespasses, [God] made us alive together with Christ\" (Ephesians 2:5 ESV).")
+        ],
+        [
+          item("Lust", "adultery in the heart", "Mt 5:28", "Jesus: \"Everyone who looks at a woman with lustful intent has already committed adultery with her in his heart\" (Matthew 5:28 ESV)."),
+          item("Anger", "slow to anger", "Jas 1:19", "\"Let every person be quick to hear, slow to speak, slow to anger\" (James 1:19 ESV)."),
+          item("Pride", "God opposes the proud", "Jas 4:6", "\"God opposes the proud but gives grace to the humble\" (James 4:6 ESV, from Proverbs 3:34)."),
+          item("Confession", "he is faithful to forgive", "1 Jn 1:9", "\"If we confess our sins, he is faithful and just to forgive us our sins and to cleanse us from all unrighteousness\" (1 John 1:9 ESV).")
+        ],
+        [
+          item("Groaning", "we wait eagerly", "Rom 8:23", "\"We ourselves, who have the firstfruits of the Spirit, groan inwardly as we wait eagerly for adoption as sons, the redemption of our bodies\" (Romans 8:23 ESV)."),
+          item("Trials", "count it all joy", "Jas 1:2", "\"Count it all joy, my brothers, when you meet trials of various kinds, for you know that the testing of your faith produces steadfastness\" (James 1:2-3 ESV)."),
+          item("Weakness", "my grace is sufficient", "2 Cor 12:9", "The Lord, to Paul: \"My grace is sufficient for you, for my power is made perfect in weakness\" (2 Corinthians 12:9 ESV)."),
+          item("Death", "where is your sting?", "1 Cor 15:55", "\"O death, where is your victory? O death, where is your sting?\" (1 Corinthians 15:55 ESV).")
+        ]
+      ],
+      gap: "We love because he first loved us, 1 John 4:19",
+      gapTip: "\"We love because he first loved us\" (1 John 4:19 ESV). From the changed heart, out to one another."
+    },
+    {
+      name: "One|another",
+      range: ["Ephesians 4", "church and home"],
+      tip: "Life together, in the church and in the home. Ephesians 4 runs through this row: one body and one Spirit (4:4), be kind and forgive (4:32), and grow until we all reach \"the measure of the stature of the fullness of Christ\" (4:13 ESV).",
+      rh: 272,
+      y: { high: 104, low: 118, dates: 142, story: 152, writ: 196 },
+      shelf: [RESPOND],
+      titles: ["One body", "Love one another", "The bride"],
+      titleTips: [
+        "What God has made us together: one body in Christ. No Christian is meant to be a Christian alone (1 Corinthians 12:12-27).",
+        "How we live together now, at church and at home. \"Above all, keep loving one another earnestly, since love covers a multitude of sins\" (1 Peter 4:8 ESV).",
+        "What is coming for the church: Christ presents her to himself, pure and complete, as a groom receives his bride (Ephesians 5:25-27; Revelation 19:7)."
+      ],
+      dwell: ["That they may all be one", "Love one another as I have loved you", "When I drink it new with you"],
+      dwellTips: [
+        "Jesus prays for all who will believe through the apostles' word, \"that they may all be one, just as you, Father, are in me, and I in you\" (John 17:21 ESV).",
+        "Jesus, to his disciples the night before he dies: \"This is my commandment, that you love one another as I have loved you\" (John 15:12 ESV). He has just washed their feet (John 13:14).",
+        "Jesus at the Last Supper: \"I will not drink again of this fruit of the vine until that day when I drink it new with you in my Father's kingdom\" (Matthew 26:29 ESV). Every Lord's Supper looks ahead to it."
+      ],
+      badges: [[{ t: "7 ones", kind: "trio", tip: "\"There is one body and one Spirit... one hope... one Lord, one faith, one baptism, one God and Father of all\" (Ephesians 4:4-6 ESV)." }], null, null],
+      marks: [
+        { x: 110, name: "Ascension", tip: "Jesus goes up to the Father's right hand, and from there he gives gifts to his church: \"When he ascended on high he led a host of captives, and he gave gifts to men\" (Ephesians 4:8 ESV). God made him \"head over all things to the church, which is his body\" (Ephesians 1:22-23 ESV)." },
+        { x: 630, name: "Wedding supper", tip: "\"Blessed are those who are invited to the marriage supper of the Lamb\" (Revelation 19:9 ESV). The whole church, from every age, at one table with Christ." }
+      ],
+      people: [
+        ...dots(FAITH, [
+          ["one Spirit", "1 Cor 12:13", "\"For in one Spirit we were all baptized into one body, Jews or Greeks, slaves or free\" (1 Corinthians 12:13 ESV)."],
+          ["one bread", "1 Cor 10:17", "\"Because there is one bread, we who are many are one body, for we all partake of the one bread\" (1 Corinthians 10:17 ESV)."],
+          ["all one", "Gal 3:28", "\"There is neither Jew nor Greek, there is neither slave nor free, there is no male and female, for you are all one in Christ Jesus\" (Galatians 3:28 ESV)."],
+          ["gifts given", "Eph 4:7", "\"Grace was given to each one of us according to the measure of Christ's gift\" (Ephesians 4:7 ESV)."]
+        ]),
+        ...dots(LOVE, [
+          ["bear burdens", "Gal 6:2", "\"Bear one another's burdens, and so fulfill the law of Christ\" (Galatians 6:2 ESV)."],
+          ["forgive", "Col 3:13", "\"As the Lord has forgiven you, so you also must forgive\" (Colossians 3:13 ESV). The other side of being forgiven (box 1)."],
+          ["serve", "Gal 5:13", "\"Through love serve one another\" (Galatians 5:13 ESV)."],
+          ["meet together", "Heb 10:25", "\"Not neglecting to meet together, as is the habit of some, but encouraging one another\" (Hebrews 10:25 ESV)."]
+        ]),
+        ...dots(HOPE, [
+          ["without spot", "Eph 5:27", "Christ will \"present the church to himself in splendor, without spot or wrinkle\" (Ephesians 5:27 ESV)."],
+          ["every nation", "Rev 7:9", "\"A great multitude that no one could number, from every nation, from all tribes and peoples and languages\" (Revelation 7:9 ESV)."],
+          ["the holy city", "Rev 21:2", "\"I saw the holy city, new Jerusalem, coming down out of heaven from God, prepared as a bride adorned for her husband\" (Revelation 21:2 ESV)."]
+        ])
+      ],
+      chapters: [
+        [ch("1 Corinthians 12", "One body with many members: \"The eye cannot say to the hand, 'I have no need of you'\" (12:21 ESV)."), ch("Ephesians 2", "The wall of hostility broken down: Jew and Gentile made one new man, built into a holy temple (2:14-22).")],
+        [ch("John 13", "Jesus washes his disciples' feet, and gives a new commandment: love one another."), ch("1 Corinthians 13", "The love chapter: without love I am nothing, and love never ends.")],
+        [ch("Ephesians 5", "Christ loves the church and gives himself up for her, to present her to himself in splendor (5:25-27)."), ch("Revelation 19", "Hallelujah, the marriage supper of the Lamb, and the rider on the white horse.")]
+      ],
+      respond: [
+        { verb: "Belong", words: "members one of another", ref: "Rom 12:5", tip: "\"So we, though many, are one body in Christ, and individually members one of another\" (Romans 12:5 ESV)." },
+        { verb: "Love", words: "love is patient and kind", ref: "1 Cor 13:4", tip: "\"Love is patient and kind; love does not envy or boast; it is not arrogant or rude\" (1 Corinthians 13:4-5 ESV)." },
+        { verb: "Get ready", words: "his Bride has made herself ready", ref: "Rev 19:7", tip: "\"Let us rejoice and exult and give him the glory, for the marriage of the Lamb has come, and his Bride has made herself ready\" (Revelation 19:7 ESV)." }
+      ],
+      heads: ["Belonging", "Church and home", "The church to come"],
+      listTop: 16,
+      pitch: 14.5,
+      lists: [
+        [
+          item("Baptism", "into Christ", "Gal 3:27", "\"For as many of you as were baptized into Christ have put on Christ\" (Galatians 3:27 ESV)."),
+          item("The Supper", "in remembrance of me", "1 Cor 11:24", "Jesus, on the night he was betrayed, took bread and said, \"This is my body, which is for you. Do this in remembrance of me\" (1 Corinthians 11:24 ESV)."),
+          item("Gifts", "for the common good", "1 Cor 12:7", "\"To each is given the manifestation of the Spirit for the common good\" (1 Corinthians 12:7 ESV)."),
+          item("The head", "of the body, the church", "Col 1:18", "\"He is the head of the body, the church\" (Colossians 1:18 ESV).")
+        ],
+        [
+          item("Marriage", "as Christ loved the church", "Eph 5:25", "\"Husbands, love your wives, as Christ loved the church and gave himself up for her\" (Ephesians 5:25 ESV). Wives and husbands are taught together in Ephesians 5:22-33."),
+          item("Children", "obey your parents", "Eph 6:1", "\"Children, obey your parents in the Lord, for this is right\" (Ephesians 6:1 ESV)."),
+          item("Fathers", "the instruction of the Lord", "Eph 6:4", "\"Fathers, do not provoke your children to anger, but bring them up in the discipline and instruction of the Lord\" (Ephesians 6:4 ESV)."),
+          item("Elders", "shepherd the flock", "1 Pet 5:2", "\"Shepherd the flock of God that is among you\" (1 Peter 5:2 ESV), not for gain but eagerly, as examples to the flock.")
+        ],
+        [
+          item("Built", "the gates of hell shall not prevail", "Mt 16:18", "Jesus: \"I will build my church, and the gates of hell shall not prevail against it\" (Matthew 16:18 ESV)."),
+          item("One flock", "one shepherd", "Jn 10:16", "Jesus: \"I have other sheep that are not of this fold... So there will be one flock, one shepherd\" (John 10:16 ESV)."),
+          item("The feast", "from east and west", "Mt 8:11", "Jesus: \"Many will come from east and west and recline at table with Abraham, Isaac, and Jacob in the kingdom of heaven\" (Matthew 8:11 ESV)."),
+          item("Reign", "forever and ever", "Rev 22:5", "\"They will reign forever and ever\" (Revelation 22:5 ESV).")
+        ]
+      ],
+      gap: "By this all people will know that you are my disciples, John 13:35",
+      gapTip: "Jesus: \"By this all people will know that you are my disciples, if you have love for one another\" (John 13:35 ESV). From one another, out to the world."
+    },
+    {
+      name: "In the|world",
+      range: ["1 Peter", "exiles and neighbors"],
+      tip: "Life among people who do not know Christ. 1 Peter, written to \"elect exiles\" (1:1 ESV), runs through this row: a people for God's own possession, sent to proclaim him (2:9), honorable conduct among unbelievers (2:12), and the glory to be revealed (4:13).",
+      rh: 272,
+      y: { high: 104, low: 118, dates: 142, story: 152, writ: 196 },
+      shelf: [RESPOND],
+      titles: ["Sent", "Salt and light", "New creation"],
+      titleTips: [
+        "What God has made us in the world: people with a new citizenship and a message to carry. \"You are a chosen race, a royal priesthood, a holy nation, a people for his own possession, that you may proclaim the excellencies of him who called you out of darkness into his marvelous light\" (1 Peter 2:9 ESV).",
+        "How we live among people who do not know Christ: at work, with money, under rulers, and when we suffer. \"You are the salt of the earth\" (Matthew 5:13 ESV).",
+        "What is coming for the world: Christ's kingdom over all, and a creation made new. \"According to his promise we are waiting for new heavens and a new earth in which righteousness dwells\" (2 Peter 3:13 ESV)."
+      ],
+      dwell: ["Even so I am sending you", "You are the light of the world", "Your kingdom come"],
+      dwellTips: [
+        "The risen Jesus, to his disciples: \"As the Father has sent me, even so I am sending you\" (John 20:21 ESV).",
+        "Jesus, in the Sermon on the Mount: \"You are the light of the world. A city set on a hill cannot be hidden\" (Matthew 5:14 ESV).",
+        "Jesus, in the Lord's Prayer: \"Your kingdom come, your will be done, on earth as it is in heaven\" (Matthew 6:10 ESV)."
+      ],
+      marks: [
+        { x: 110, name: "Pentecost", tip: "Fifty days after the resurrection, the Holy Spirit comes, as Jesus promised: \"You will receive power when the Holy Spirit has come upon you, and you will be my witnesses\" (Acts 1:8 ESV). About 3,000 believe that day (Acts 2:41)." },
+        { x: 630, name: "Judgment", tip: "Christ returns \"to judge the living and the dead\" (2 Timothy 4:1 ESV). God \"has fixed a day on which he will judge the world in righteousness\" (Acts 17:31 ESV). Every wrong will be put right." }
+      ],
+      people: [
+        ...dots(FAITH, [
+          ["witnesses", "Lk 24:48", "The risen Jesus, to his disciples: \"You are witnesses of these things\" (Luke 24:48 ESV)."],
+          ["ambassadors", "2 Cor 5:20", "\"We are ambassadors for Christ, God making his appeal through us\" (2 Corinthians 5:20 ESV)."],
+          ["citizens", "Phil 3:20", "\"Our citizenship is in heaven, and from it we await a Savior, the Lord Jesus Christ\" (Philippians 3:20 ESV)."],
+          ["exiles", "1 Pet 2:11", "\"Beloved, I urge you as sojourners and exiles to abstain from the passions of the flesh\" (1 Peter 2:11 ESV). No place on earth is fully home until he comes."]
+        ]),
+        ...dots(LOVE, [
+          ["work", "Col 3:23", "\"Whatever you do, work heartily, as for the Lord and not for men\" (Colossians 3:23 ESV)."],
+          ["money", "Mt 6:24", "Jesus: \"You cannot serve God and money\" (Matthew 6:24 ESV)."],
+          ["rulers", "Rom 13:1", "\"Let every person be subject to the governing authorities\" (Romans 13:1 ESV). When rulers command sin, \"we must obey God rather than men\" (Acts 5:29 ESV)."],
+          ["enemies", "Mt 5:44", "Jesus: \"Love your enemies and pray for those who persecute you\" (Matthew 5:44 ESV)."],
+          ["suffering", "1 Pet 4:13", "\"Rejoice insofar as you share Christ's sufferings, that you may also rejoice and be glad when his glory is revealed\" (1 Peter 4:13 ESV)."]
+        ]),
+        ...dots(HOPE_LAST, [
+          ["every knee", "Phil 2:10", "\"At the name of Jesus every knee should bow, in heaven and on earth and under the earth, and every tongue confess that Jesus Christ is Lord\" (Philippians 2:10-11 ESV)."],
+          ["set free", "Rom 8:21", "\"The creation itself will be set free from its bondage to corruption\" (Romans 8:21 ESV)."],
+          ["nations healed", "Rev 22:2", "The tree of life, \"and the leaves of the tree were for the healing of the nations\" (Revelation 22:2 ESV)."]
+        ])
+      ],
+      arrow: true,
+      nameRise: 32,
+      // The name at the arrow sits a little higher than usual, clear of the names on the line.
+      endRise: 30,
+      endName: "All things new",
+      endNote: "Rev 21:5",
+      endTip: "\"Behold, I am making all things new\" (Revelation 21:5 ESV). The story ends with God dwelling with his people, in a world made new (Revelation 21:3).",
+      chapters: [
+        [ch("Matthew 28", "The empty tomb and the Great Commission: all authority, go, and \"I am with you always\" (28:20 ESV)."), ch("Acts 1-2", "The ascension, Pentecost, and the first church.")],
+        [ch("Matthew 5", "The Beatitudes, salt and light, and love your enemies."), ch("1 Peter 2", "Sojourners and exiles: keep your conduct honorable, honor everyone, and follow in Christ's steps when you suffer.")],
+        [ch("Romans 8", "The creation waits and groans, and nothing can separate us from the love of God (8:18-39)."), ch("Revelation 21", "A new heaven and a new earth, the holy city, and God dwelling with man.")]
+      ],
+      respond: [
+        { verb: "Go", words: "make disciples of all nations", ref: "Mt 28:19", tip: "\"Go therefore and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, teaching them to observe all that I have commanded you\" (Matthew 28:19-20 ESV)." },
+        { verb: "Be at peace", words: "live peaceably with all", ref: "Rom 12:18", tip: "\"If possible, so far as it depends on you, live peaceably with all\" (Romans 12:18 ESV)." },
+        { verb: "Long", words: "creation waits with eager longing", ref: "Rom 8:19", tip: "\"For the creation waits with eager longing for the revealing of the sons of God\" (Romans 8:19 ESV)." }
+      ],
+      heads: ["The message", "Daily life", "The last things"],
+      listTop: 16,
+      pitch: 14.5,
+      lists: [
+        [
+          item("The gospel", "Christ died for our sins", "1 Cor 15:3", "\"Christ died for our sins in accordance with the Scriptures, that he was buried, that he was raised on the third day\" (1 Corinthians 15:3-4 ESV)."),
+          item("Unashamed", "the power of God", "Rom 1:16", "\"I am not ashamed of the gospel, for it is the power of God for salvation to everyone who believes\" (Romans 1:16 ESV)."),
+          item("Ready", "a reason for the hope", "1 Pet 3:15", "\"Always being prepared to make a defense to anyone who asks you for a reason for the hope that is in you\" (1 Peter 3:15 ESV)."),
+          item("Workers", "pray the Lord of the harvest", "Mt 9:38", "Jesus: \"Pray earnestly to the Lord of the harvest to send out laborers into his harvest\" (Matthew 9:38 ESV).")
+        ],
+        [
+          item("Contentment", "godliness with contentment", "1 Tim 6:6", "\"Godliness with contentment is great gain\" (1 Timothy 6:6 ESV). \"The love of money is a root of all kinds of evils\" (6:10)."),
+          item("The needy", "orphans and widows", "Jas 1:27", "\"Religion that is pure and undefiled before God the Father is this: to visit orphans and widows in their affliction, and to keep oneself unstained from the world\" (James 1:27 ESV)."),
+          item("Speech", "seasoned with salt", "Col 4:6", "\"Let your speech always be gracious, seasoned with salt, so that you may know how you ought to answer each person\" (Colossians 4:6 ESV)."),
+          item("Strangers", "show hospitality", "Heb 13:2", "\"Do not neglect to show hospitality to strangers, for thereby some have entertained angels unawares\" (Hebrews 13:2 ESV).")
+        ],
+        [
+          item("Watch", "stay awake", "Mt 24:42", "Jesus: \"Stay awake, for you do not know on what day your Lord is coming\" (Matthew 24:42 ESV)."),
+          item("The day", "like a thief in the night", "1 Th 5:2", "\"The day of the Lord will come like a thief in the night\" (1 Thessalonians 5:2 ESV)."),
+          item("Account", "we must all appear", "2 Cor 5:10", "\"For we must all appear before the judgment seat of Christ\" (2 Corinthians 5:10 ESV)."),
+          item("God with us", "the dwelling place of God", "Rev 21:3", "\"Behold, the dwelling place of God is with man. He will dwell with them, and they will be his people\" (Revelation 21:3 ESV).")
+        ]
+      ]
+    }
+  ];
+
+  // The tour (site.js): the sheet built a layer at a time, as on the other sheets.
+  window.twelveTour = { steps: [
+    { title: "One flow", text: "Every row reads left to right: from what Christ has done, to how we live now, to what is coming. This line runs through it all." },
+    { title: "Four rows", text: "The rows move outward: you and God, your own heart, the church and the home, and the world. Between the rows, God's love moves out with them." },
+    { title: "Three columns", text: "Faith looks back to what Christ has done. Love lives it out now. Hope looks ahead to what he will do. Paul names the three together (Colossians 1:4-5)." },
+    { title: "Twelve boxes", text: "Four rows of three make twelve places to put a teaching. Ask who it is about, and whether it is done, lived now, or still to come, and you know its box." },
+    { title: "What it rests on", text: "Each row begins with something Christ has done, in order down the page: the cross, the empty tomb, the ascension, Pentecost. And each looks ahead to something he will do." },
+    { title: "The teachings", text: "On the line are the teachings of each box, with a verse under each one." },
+    { title: "Read and respond", text: "Under them are chapters to read, and how to respond, in the New Testament's own words: rest, trust, fight, belong, go, wait." },
+    { title: "Every detail", text: "The red lines under the titles are Jesus' own words. The lists add more topics, from worry and anger to work and money, each with its verse." },
+    { title: "Now it's yours", text: "Tap or click any name to read its note. To build the sheet up again yourself, open View and step through Detail, from Outline to All. Print it filled in to study, or blank to fill in from memory." }
+  ] };
+
+  TwelveBoxes.draw({
+    path: "teachings",
+    name: "New Testament teaching in twelve boxes",
+    title: ["New Testament teaching ", "in twelve boxes"],
+    meta: ["FAITH, LOVE AND HOPE", "MATTHEW TO REVELATION"],
+    levels: ["Outline", "Teachings", "Chapters", "All"],
+    datesLabel: "VERSES",
+    storyLabel: "CHAPTERS",
+    // The chapters shelf and the line under it. Each chapter is a grey box as wide as its name, on
+    // the story shelf. On the shelf's second line, each box says how to respond: a word in italic,
+    // the New Testament's words, and the verse at the right. One hover note covers all three.
+    rowExtra: ({ r, top, base, add, el, T, titled, measure, tileL, tileR, level }) => {
+      level(3);
+      (r.chapters || []).forEach((list, k) => {
+        const y = top + r.y.story + 3;
+        let x = tileL(k) + 10;
+        list.forEach(c => {
+          const w = measure("chip", c.name) + 14;
+          const g = titled(add(base, "g", { class: "book bar" }), c.tip);
+          g.appendChild(el("rect", { x, y, width: w, height: 15, rx: 2 }));
+          g.appendChild(el("text", { x: x + w / 2, y: y + 11 }, c.name));
+          x += w + 6;
+        });
+      });
+      const y = top + r.y.story + 32;
+      (r.respond || []).forEach((d, k) => {
+        const x = tileL(k) + 10;
+        titled(T(base, "lead", x, y, d.verb), d.tip);
+        titled(T(base, "bname", x + measure("lead", d.verb) + 5, y, d.words), d.tip);
+        titled(T(base, "bnote", tileR(k) - 8, y, d.ref), d.tip);
+      });
+    },
+    // Printed under the grid on a poster only.
+    verse: { text: "So now faith, hope, and love abide, these three; but the greatest of these is love.", ref: "1 Corinthians 13:13" },
+    label: "The teaching of the New Testament drawn as a grid of twelve boxes",
+    cols: COLS,
+    rows
+  });
+</script>
+</body>
+</html>
