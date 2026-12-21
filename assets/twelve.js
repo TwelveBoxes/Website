@@ -64,7 +64,7 @@
   // or sheet.css that changes how that sheet looks. Set the date part to today, and the last part
   // to the next number for that day (2026.11.30.1, 2026.11.30.2, then 2026.12.1.1 the next day).
   const VERSIONS = {
-    bible: "2026.12.21.10",
+    bible: "2026.12.21.16",
     history: "2026.12.1.1",
     gospels: "2026.12.14.1",
     church: "2026.12.4.1",
@@ -733,6 +733,14 @@
     const head = add(mast, "g", { class: "mast-head" });
     const title = T(head, "mast-title", PX, 49, cfg.title[0]);
     title.appendChild(el("tspan", { class: "it" }, cfg.title[1]));
+    // A short note on how to read the sheet ("deck"), just after the title, with its last line
+    // level with the title's foot.
+    if (cfg.deck) {
+      let tw = 0;
+      try { tw = title.getComputedTextLength(); } catch (e) { tw = 0; }
+      const dx = PX + (tw || 500) + 26;
+      cfg.deck.forEach((line, n) => T(head, "deck", dx, 49 - (cfg.deck.length - 1 - n) * 16, line, "start"));
+    }
     // The small lines at the top right, ending level with the title: what the sheet covers, then
     // the page's web address ("path"), so a printed copy says where to find it, then the version.
     // A poster keeps only what the sheet covers there, and gives the rest under the grid.
@@ -1634,11 +1642,19 @@
       }));
     });
     // The key to the marks, at the foot of the sheet on the left, for each kind the page has.
+    // A covenant's star and a good king's check are drawn on the sheet itself, not after a name,
+    // and they are in the key too when the sheet draws them.
     const markCount = kind => rows.reduce((n, r) => n + (r[kind] || []).reduce((m, f) => m + (f.count || 1), 0), 0);
-    const keyed = MARKS.filter(([kind]) => markCount(kind));
+    const SHOWN = [
+      [".covstar", (g, cx, cy) => star(g, cx + 1, cy), "Covenant", "A star marks a covenant, a solemn promise God makes and keeps: with Noah, Abraham, Moses and David, and the new covenant in Jesus. A hollow star is the new covenant while it is still a promise (Jeremiah 31:31)."],
+      [".good-check", (g, cx, cy) => add(g, "path", { class: "good-check", d: `M${cx - 3} ${cy + 0.3} l2.3 2.6 l4.4 -5.8` }), "Good king", "A check marks a good king of Judah, one who does what is right in the eyes of the LORD, like Asa, Hezekiah and Josiah. Judah has 8 good kings among its 20 rulers, and Israel has none."]
+    ];
+    const keyed = [...MARKS.filter(([kind]) => markCount(kind)), ...SHOWN.filter(([sel]) => svg.querySelector(sel))];
     if (keyed.length) {
       const fy = rowTop(rows.length) - GAP + FOOT - 3.5, key = add(svg.querySelector("g.mast") || svg, "g", { class: "find-key sheet-only" });
-      let kx = PX;
+      // The key starts at the boxes' left edge, as the terms of use on the right end at their
+      // right edge, so the foot line is as wide as the boxes above it.
+      let kx = GX0;
       // The words are set in capitals, and the note's heading keeps them as written ("data-name").
       keyed.forEach(([kind, draw, name, note]) => {
         const text = name.toUpperCase();

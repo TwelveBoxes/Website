@@ -444,6 +444,8 @@ svg text.halo + text { stroke: none; }
 /* The masthead and the column heads */
 .mast-title { font-family: var(--display); font-size: 46px; letter-spacing: -.01em; stroke: none; }
 .mast-title .it { font-style: italic; }
+/* How to read the sheet, beside the title (twelve.js, "deck"). */
+.deck { font-family: var(--serif); font-style: italic; font-size: 12.5px; fill: var(--ink2); stroke: none; }
 .mast-meta { font-size: 8px; font-weight: 600; letter-spacing: .17em; font-stretch: 82%; fill: var(--ink3); text-anchor: end; stroke: none; }
 .mast-rule { fill: none; stroke: var(--ink); stroke-width: 1.25; }
 /* A poster draws a little more than the sheet (twelve.js, masthead): the title, the lines beside
@@ -664,7 +666,7 @@ svg.blank .find, svg.blank .pic, svg.blank .find-key { visibility: hidden; }
    A row's word in the margin (the Bible sheet's God led the way) is left out too, to be written
    in from memory, while a row's number stays. */
 svg.blank text { visibility: hidden; }
-svg.blank .mast-title, svg.blank .mast-meta, svg.blank .row-num, svg.blank .shelf-lab, svg.blank .legend, svg.blank .field, svg.blank .box-num, svg.blank .testament { visibility: visible; }
+svg.blank .mast-title, svg.blank .deck, svg.blank .mast-meta, svg.blank .row-num, svg.blank .shelf-lab, svg.blank .legend, svg.blank .field, svg.blank .box-num, svg.blank .testament { visibility: visible; }
 svg.blank .kept text, svg.blank text.kept { visibility: visible; }
 svg.blank .book:not(.kept) rect, svg.blank .badge.twelve:not(.kept) rect, svg.blank .badge.trio:not(.kept) rect, svg.blank .badge.tag:not(.kept) rect { fill: var(--paper); stroke: var(--ink4); stroke-width: .75; }
 svg.blank .book rect.lead, svg.blank .book.kept rect.lead { fill: none; }

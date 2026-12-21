@@ -110,7 +110,9 @@
         "Jacob dreams of a ladder to heaven and names the place Bethel, the house of God (Genesis 28:12-19)."
       ],
       marks: [
-        { x: 110, name: "Creation", tip: "In the beginning, God created the heavens and the earth (Genesis 1:1 ESV)." },
+        // Creation is day 1: God makes the heavens and the earth within the six days (Exodus 20:11),
+        // so its big dot carries the 1 and the numbered days 2 to 7 follow it.
+        { x: 110, name: "Creation", n: 1, tip: "In the beginning, God created the heavens and the earth (Genesis 1:1 ESV). On day 1 he makes light and divides it from the darkness (Genesis 1:3-5)." },
         { x: 630, name: "Abraham", date: "2091", n: 1, cov: "Abrahamic covenant",
           tip: "God calls Abram to leave his country for the land he will show him. Abram is 75 (Genesis 12:1-4).",
           covTip: "God promises Abraham a land, offspring as many as the stars, and blessing for all the families of the earth through him (Genesis 12:2-3; 15:5-18)." }
@@ -121,17 +123,16 @@
       // exile to Christ. Each gap between the rows lies between two of those four names.
       gapNote: "14 generations, Abraham to David",
       gapNoteTip: "All the generations from Abraham to David were fourteen generations (Matthew 1:17 ESV).",
-      // The first week: a numbered dot for each of the seven days, each with its own note. Adam and
-      // Eve are made on day 6 (Genesis 1:27-31), so their name is on that dot, a little over a line
-      // up so it clears "Rest" on day 7. Day 1 starts as far from the big dot as the days are from
-      // each other.
+      // The first week: day 1 is the Creation dot, then a numbered dot for each of days 2 to 7,
+      // each with its own note. The gaps between the dots are all the same, the first one measured
+      // from the ring around the big dot. Adam and Eve are made on day 6 (Genesis 1:27-31), so their
+      // name is on that dot, a little over a line up so it clears "Rest" on day 7.
       people: [
-        { x: 137, n: 1, tip: "Day 1: light, divided from the darkness (Genesis 1:3-5)." },
-        { x: 161, n: 2, tip: "Day 2: the sky, dividing the waters (Genesis 1:6-8)." },
-        { x: 185, n: 3, tip: "Day 3: dry land and plants (Genesis 1:9-13)." },
-        { x: 209, n: 4, tip: "Day 4: the sun, moon and stars (Genesis 1:14-19)." },
-        { x: 233, n: 5, tip: "Day 5: birds for the sky and creatures for the seas (Genesis 1:20-23)." },
-        { x: 257, n: 6, raise: 1.25, name: "Adam and Eve", tip: "Day 6: God makes the land animals, then man in his own image, male and female, and puts them in the garden (Genesis 1:24-31; 2:7-8, 22)." },
+        { x: 141.5, n: 2, tip: "Day 2: the sky, dividing the waters (Genesis 1:6-8)." },
+        { x: 169.4, n: 3, tip: "Day 3: dry land and plants (Genesis 1:9-13)." },
+        { x: 197.3, n: 4, tip: "Day 4: the sun, moon and stars (Genesis 1:14-19)." },
+        { x: 225.2, n: 5, tip: "Day 5: birds for the sky and creatures for the seas (Genesis 1:20-23)." },
+        { x: 253.1, n: 6, raise: 1.25, name: "Adam and Eve", tip: "Day 6: God makes the land animals, then man in his own image, male and female, and puts them in the garden (Genesis 1:24-31; 2:7-8, 22)." },
         { x: 281, n: 7, name: "Rest", tip: "Day 7: in six days the LORD made heaven and earth, and on the seventh day he rests from all his work. He blesses the day and makes it holy (Genesis 2:2-3; Exodus 20:11)." },
         // The two trees in the middle of the garden. The tree of life comes back at the end of the
         // Bible, in the new Jerusalem (Revelation 22:2).
@@ -156,8 +157,9 @@
         { x: 886, text: "1876", anchor: "end", tip: "Jacob's family goes down to Egypt in 1876 BC. Jacob is 130 (Genesis 46:6-7; 47:9)." }
       ],
       durs: [
-        // The first week, from day 1 to day 7, so it is plain what the numbered dots count.
-        { a: 137, b: 281, text: "7 days", tip: "God makes the heavens and the earth in six days and rests on the seventh (Genesis 1:1 to 2:3; Exodus 20:11)." },
+        // The first week, from day 1 (the Creation dot, on the box's edge) to day 7, so it is plain
+        // what the numbered dots count. It starts just inside the box, clear of its frame.
+        { a: 113, b: 281, text: "7 days", tip: "God makes the heavens and the earth in six days and rests on the seventh (Genesis 1:1 to 2:3; Exodus 20:11)." },
         { a: 630, at: "2091", b: 886, bt: "1876", bEnd: true, text: "215 years",
           tip: "Abraham is 75 at his call, Isaac is born when he is 100, Jacob when Isaac is 60, and Jacob is 130 when he goes to Egypt: 25 + 60 + 130 = 215 years (Genesis 12:4; 21:5; 25:26; 47:9)." }
       ],
@@ -510,9 +512,10 @@
         // Above Ezra and Nehemiah is what each restored: the law, the wall. Zerubbabel's work is
         // the temple, the next dot along.
         // Names nudged apart where dots are close ("labelX"): Zerubbabel and the temple, Ezra and
-        // Nehemiah. Each role (law, wall) sits over its name.
-        { x: 708.8, labelX: 705, name: "Zerubbabel", date: "538", n: 1, tip: "Zerubbabel is the governor of Judah and comes from David's royal line. He leads the first return in 538 BC and rebuilds the temple (Ezra 2:2; 3:8; Haggai 1:1; Matthew 1:12)." },
-        { x: 744.9, labelX: 748.5, name: "Temple", date: "516", tip: "The second temple takes 20 years. The returned exiles lay its foundation in 536 BC (Ezra 3:8-10), and then the work stops (Ezra 4:24). Haggai and Zechariah stir the people to build again in 520 BC (Ezra 5:1-2; Haggai 1:14-15). That year Haggai compares the house they are building with the first temple (Haggai 2:3, 9). It is finished in 516 BC, in the sixth year of Darius (Ezra 6:15)." },
+        // Nehemiah. Each role (law, wall) sits over its name. "2nd temple" is wider than the other
+        // names, so it and Zerubbabel each sit a little out from their dots.
+        { x: 708.8, labelX: 701, name: "Zerubbabel", date: "538", n: 1, tip: "Zerubbabel is the governor of Judah and comes from David's royal line. He leads the first return in 538 BC and rebuilds the temple (Ezra 2:2; 3:8; Haggai 1:1; Matthew 1:12)." },
+        { x: 744.9, labelX: 752, name: "2nd temple", date: "516", tip: "The second temple takes 20 years. The returned exiles lay its foundation in 536 BC (Ezra 3:8-10), and then the work stops (Ezra 4:24). Haggai and Zechariah stir the people to build again in 520 BC (Ezra 5:1-2; Haggai 1:14-15). That year Haggai compares the house they are building with the first temple (Haggai 2:3, 9). It is finished in 516 BC, in the sixth year of Darius (Ezra 6:15)." },
         { x: 840, labelX: 831, dateX: 838.8, name: "Ezra", date: "458", n: 2, role: "law", tip: "Ezra is a priest and scribe. He leads the second return in 458 BC. He \"had set his heart to study the Law of the LORD, and to do it and to teach his statutes and rules in Israel\" (Ezra 7:10 ESV)." },
         { x: 861.4, labelX: 865, dateX: 859, name: "Nehemiah", date: "445", n: 3, role: "wall", tip: "Nehemiah is the governor. He leads the third return in 445 BC and rebuilds the wall of Jerusalem in 52 days (Nehemiah 6:15)." }
       ],
@@ -539,10 +542,10 @@
           { x: 828.5, name: "Artaxerxes", tip: "Artaxerxes I, son of Xerxes, king of Persia 465 to 424 BC. He sends Ezra in his seventh year, 458 BC, and Nehemiah in his twentieth, 445 BC (Ezra 7:7-8; Nehemiah 2:1-8)." }
         ]
       },
-      // Under the line: the temple finished in 516 is the second temple, like "built 966-959"
-      // under Solomon's temple in row II.
+      // Under the line: "finished" under "2nd temple" above it, so the two read as one phrase, like
+      // "built 966-959" under Solomon's temple in row II (Ezra 6:15 says "finished").
       captions: [
-        { x: 744.9, dy: 156, text: "second temple", tip: "The second temple is finished in 516 BC (Ezra 6:15). Haggai compares it with the first temple (Haggai 2:3, 9)." }
+        { x: 744.9, dy: 156, text: "finished", tip: "The second temple is finished in 516 BC (Ezra 6:15). Haggai compares it with the first temple (Haggai 2:3, 9)." }
       ],
       dates: [
         { x: 410.1, text: "701 Hezekiah", tick: true, label: "Jerusalem spared",
@@ -916,6 +919,8 @@
     levels: ["Outline", "Turning points", "Story", "Books", "All"],
     name: "The Bible in twelve boxes",
     title: ["The Bible ", "in twelve boxes"],
+    // How to read it, beside the title, for someone seeing the sheet for the first time.
+    deck: ["Read left to right, 1 to 12.", "Each row repeats Presence, Pride, Promise."],
     meta: ["GENESIS TO REVELATION", "66 BOOKS IN 12 BOXES"],
     // The first three rows are the Old Testament and the fourth the New, marked in the margin
     // between rows III and IV.
