@@ -21,6 +21,8 @@
 //   datesLabel  the margin label of the line of dates, "DATES" unless set, for a sheet whose line
 //               carries something else under its dots, like verse references
 //   squareBadges  the kinds of tag drawn with square corners, like ["seven"]
+//   headBand  true sets each box heading apart as a header: a faint band behind it and a rule
+//             across the whole box under it, in place of the short colored bar
 //   placed    books the page shows some other way, counted as placed by missingBooks()
 //   rowExtra  a function that draws what only this page has, called once per row after the
 //             shelves and before the big marks. It gets one object with: svg, r (the row),
@@ -62,7 +64,7 @@
   // or sheet.css that changes how that sheet looks. Set the date part to today, and the last part
   // to the next number for that day (2026.11.30.1, 2026.11.30.2, then 2026.12.1.1 the next day).
   const VERSIONS = {
-    bible: "2026.12.14.1",
+    bible: "2026.12.20.7",
     history: "2026.12.1.1",
     gospels: "2026.12.14.1",
     church: "2026.12.4.1",
@@ -71,6 +73,7 @@
     teachings: "2026.12.16.1",
     help: "2026.12.16.1",
     worship: "2026.12.16.1",
+    apologetics: "2026.12.16.1",
     tribes: "2026.12.1.1",
     disciples: "2026.12.1.1",
     nations: "2026.12.1.1",
@@ -153,11 +156,13 @@
   const tip = item => item.when ? item.label + ". " + item.when : "";
 
   // Printer's punctuation: an en dash in a range of numbers (with spaces around it when the range
-  // is written with spaces, like the chapter range "3 - 4:11"), curly quotes, and a curly apostrophe.
+  // is written with spaces, like the chapter range "3 - 4:11", or runs from BC into AD, like
+  // "5 BC-95 AD"), curly quotes, and a curly apostrophe.
   const typo = s => String(s)
     .replace(/(\d) - (\d)/g, "$1 – $2")
     .replace(/(\d)-(\d)/g, "$1–$2")
     .replace(/BC-AD/g, "BC–AD")
+    .replace(/\b(BC|AD)-(\d)/g, "$1–$2")
     .replace(/"([^"]*)"/g, "“$1”")
     .replace(/'/g, "’");
 
@@ -910,15 +915,21 @@
       // ---- The three boxes ----
       [0, 1, 2].forEach(k => {
         const L = tileL(k), R = tileR(k);
+        // A page can set its box headings apart as a header ("headBand"): a faint band behind the
+        // heading and a rule in the frame's color across the whole box under it, with no colored bar.
+        if (cfg.headBand) add(base, "rect", { class: "head-band", x: L, y: top, width: R - L, height: HEAD });
         add(base, "rect", { class: "tile", x: L, y: top, width: R - L, height: r.rh });
-        // Under the box's heading: a hairline across the box, and on its first part a short bar in
-        // the column's color, the same length in every box. Both start where the title starts, with
-        // the box number standing to their left, clear of the line's return, which comes down the
+        // Otherwise, under the box's heading: a hairline across the box, and on its first part a short
+        // bar in the column's color, the same length in every box. Both start where the title starts,
+        // with the box number standing to their left, clear of the line's return, which comes down the
         // left edge of the box. The color is kept short so it marks the box without competing with
         // the line, and the color between the rows is the line's return alone.
         const ruleX = 10 + measure(svg, "box-num", "12") + 12;
-        add(base, "path", { class: "hair", d: `M${L + ruleX} ${top + HEAD} H${R - 10}` });
-        add(base, "rect", { class: "tilebar k" + (k + 1), x: L + ruleX, y: top + HEAD - 1.25, width: ACCENT, height: 2.5 });
+        if (cfg.headBand) add(base, "path", { class: "head-rule", d: `M${L} ${top + HEAD} H${R}` });
+        else {
+          add(base, "path", { class: "hair", d: `M${L + ruleX} ${top + HEAD} H${R - 10}` });
+          add(base, "rect", { class: "tilebar k" + (k + 1), x: L + ruleX, y: top + HEAD - 1.25, width: ACCENT, height: 2.5 });
+        }
         const rules = [r.y.story, r.y.writ];
         if (r.y.kings) rules.push(r.y.kings);
         if (r.spanRule) rules.push(laneTop(r.spanRule) - 1 - top);
@@ -938,7 +949,12 @@
       // A "|" in a row name marks where it breaks. A name that is too wide for the margin
       // without one breaks before its last word. The margin is as wide as the labels in it, which
       // end 9 before the grid.
-      T(base, "row-num", PX, top + 43, ROMAN[i]);
+      // A page can give each row a word in place of its number ("word"). The first letters of the
+      // row's three box titles spell it, and the words read down the margin as a sentence, like the
+      // Bible's "God led the way". It stands on the same line as the box numbers, and it takes the
+      // place of the row's name too, which is left for its hover note ("wordTip").
+      if (r.word) titled(T(base, "row-word", PX, top + 37, r.word.toUpperCase()), r.wordTip);
+      else T(base, "row-num", PX, top + 43, ROMAN[i]);
       // Where one part of the Bible ends and the next begins ("testaments": the row it begins at,
       // and the names of the parts above and below), like the Old Testament and the New: a light
       // dashed line across the margin in the gap above this row, level with the return that comes
@@ -953,12 +969,13 @@
         titled(T(base, "testament", PX, ty + 9, tm.below.toUpperCase(), "start"), tm.belowTip).setAttribute("data-name", tm.below);
       }
       const plain = r.name.replace("|", " ");
-      const nameLines = r.name.includes("|") ? r.name.split("|")
+      const nameLines = r.word ? [] : r.name.includes("|") ? r.name.split("|")
         : measure(svg, "row-name", plain) > GX0 - 9 - PX
           ? [plain.slice(0, plain.lastIndexOf(" ")), plain.slice(plain.lastIndexOf(" ") + 1)] : [plain];
-      // A hover note for the row ("tip") goes on its name and its years.
+      // A hover note for the row ("tip") goes on its name and its years. Without a name, the years
+      // come up under the row's word.
       nameLines.forEach((part, n) => titled(T(base, "row-name", PX, top + 65 + n * 17, part), r.tip));
-      const below = top + 65 + (nameLines.length - 1) * 17;
+      const below = r.word ? top + 37 : top + 65 + (nameLines.length - 1) * 17;
       // "DATES" names the line of years under the timeline, in any row that has one. When the row's
       // name takes two lines, its years move up and closer together, so they stay clear of "DATES".
       const hasDates = r.dates && r.dates.length || (r.people || []).some(p => p.date) || (r.marks || []).some(m => m.date) || (r.durs || []).length || (r.years || []).length;
@@ -1164,7 +1181,12 @@
         const L = tileL(k), R = tileR(k);
         T(over, "box-num k" + (k + 1), L + 10, top + 37, String(i * 3 + k + 1));
         // The title and the line under it can each have a hover note ("titleTips", "dwellTips").
-        titled(T(over, "box-title", L + tx, top + 21, r.titles[k].toUpperCase()), (r.titleTips || [])[k]);
+        // In a row with a word, the title's first letter is a little larger, since it is that letter
+        // of the row's word.
+        const title = r.titles[k].toUpperCase();
+        const tt = T(over, "box-title", L + tx, top + 21, r.word ? title.slice(1) : title);
+        if (r.word) tt.insertBefore(el("tspan", { class: "initial" }, title[0]), tt.firstChild);
+        titled(tt, (r.titleTips || [])[k]);
         // The line under the title ("dwell") follows the column's house, if the column has one.
         if (COLS[k].house) {
           house(over, L + tx, top + 38, COLS[k].house);
@@ -1672,7 +1694,8 @@
         const b = it.getBBox(), cx = b.x + b.width / 2, enter = when(tileL(boxOf(cx)));
         if (cx < GX0 - 4) set(it, "a-side", p.at - 0.1);
         else if (it.matches(".gap")) set(it, "a-rise", p.at + p.time + 0.2);
-        else if (it.matches(".tile, .hair")) set(it, "a-trace", enter - 0.4);
+        else if (it.matches(".tile, .hair, .head-rule")) set(it, "a-trace", enter - 0.4);
+        else if (it.matches(".head-band")) set(it, "a-wake", enter - 0.3);
         else if (it.matches(HEADING)) set(it, "a-rise", enter - 0.15);
         else if (it.matches(".ripple")) set(it, "a-ripple", when(cx));
         else if (it.matches(".mark-name, .end-name")) set(it, "a-name", when(b.x));
@@ -1836,6 +1859,7 @@
   // ---------------------------------------------------------------
   function slots(svg) {
     const SHAPES = ".book, .badge, .ndot, .wmark, .lmark";
+    const banded = !!svg.querySelector(".head-band");
     svg.querySelectorAll("text").forEach(t => {
       if (getComputedStyle(t).visibility !== "hidden" || t.closest(SHAPES)) return;
       if (["mark-num", "fact", "keyline", "halo"].some(c => t.classList.contains(c)) || !t.textContent.trim()) return;
@@ -1846,7 +1870,12 @@
       // A slot comes in on screen with the word it stands for (render, "--a").
       [...t.classList].filter(c => c.startsWith("a-")).forEach(c => g.classList.add(c));
       if (t.style.getPropertyValue("--a")) g.style.setProperty("--a", t.style.getPropertyValue("--a"));
-      g.appendChild(el("rect", { x: bb.x - 1.5, y: bb.y + 1, width: bb.width + 3, height: bb.height - 1 }));
+      // On a sheet with header bands ("headBand"), a patch of paper would show on the band, and a
+      // box's title and the line under it have no line behind them to clear, so they get only the
+      // dotted line. A big name's box has empty room above its capitals, which would break the
+      // rule under the box's heading, so its patch starts lower.
+      const lift = banded && t.matches(".mark-name, .end-name") ? bb.height * 0.2 : 0;
+      if (!(banded && t.matches(".box-title, .dwell"))) g.appendChild(el("rect", { x: bb.x - 1.5, y: bb.y + 1 + lift, width: bb.width + 3, height: bb.height - 1 - lift }));
       g.appendChild(el("path", { d: `M${bb.x} ${bb.y + bb.height - 1} H${bb.x + bb.width}` }));
       t.before(g);
     });

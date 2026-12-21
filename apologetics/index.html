@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christian Apologetics Chart, Printable · Twelve Boxes</title>
+<meta name="description" content="Christian apologetics on one printable page: twelve common questions, from whether God exists to whether Jesus rose, each with a short answer, the reason behind it, a Bible verse, and a question to ask back.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="A reason for hope: apologetics in twelve boxes">
+<meta property="og:description" content="Christian apologetics on one printable page: twelve common questions, each with a short answer, the reason behind it, a Bible verse, and a question to ask back.">
+<meta property="og:url" content="https://twelveboxes.com/apologetics/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/apologetics.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/apologetics/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "A reason for hope: apologetics in twelve boxes", "description": "Christian apologetics on one printable page: twelve common questions, from whether God exists to whether Jesus rose, each with a short answer, the reason behind it, a Bible verse, and a question to ask back.", "url": "https://twelveboxes.com/apologetics/", "image": "https://twelveboxes.com/assets/share/apologetics.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>Twelve questions people ask about the Christian faith. Each box gives a short answer, the reason behind it, a Bible verse, and a question to ask back. The rows build the case in order: that God is there, that the Bible can be trusted, that Jesus is who he said he was, and how faith meets the questions of today. In each row, Reason gives an argument from logic, Record gives evidence anyone can check, and Reply answers the objection people raise most often.</p>
+    <ol>
+      <li><b>God</b><span>First cause · Fine-tuning · Evil?</span></li>
+      <li><b>The Bible</b><span>Foretold · Archaeology · Changed?</span></li>
+      <li><b>Jesus</b><span>His claims · Risen · A myth?</span></li>
+      <li><b>Faith today</b><span>Truth · Science · Narrow?</span></li>
+    </ol>
+    <p>The sheet gives evidence, not proof. Its notes say where Christians and scholars still disagree. Peter says to give a reason for your hope "with gentleness and respect" (1 Peter 3:15), so the questions to ask back are there to start a conversation, not to win an argument.</p>
+    <p>Print it on letter paper at 100% scale, filled to keep or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // A reason for hope (apologetics), in twelve boxes: the data. assets/twelve.js draws it as a
+  // roster, one question to a box, like Help in trouble.
+  //
+  // The rows build the case in the order most apologists use: that God is there, that the Bible
+  // can be trusted, that Jesus is who he said he was, and how faith meets the questions people
+  // ask today. Each row leans on the one above it.
+  //
+  // The columns are three kinds of answer, the same in every row:
+  //   Reason   an argument from logic
+  //   Record   evidence from history or science that anyone can check
+  //   Reply    the objection people raise most often in that row, answered
+  //
+  // Every box gives the same three lines, and a question at the foot:
+  //   Answer    the short answer; at the right, the name of the argument, to look up
+  //   Because   the reason or evidence behind it; at the right, its source
+  //   Bible     a verse, in a short form; the full verse is in its hover note, in ESV wording
+  //   Ask back  a question to hand back, so the conversation goes both ways
+  // The sheet says "evidence", never "proof". Each note says where a point is debated.
+  // ---------------------------------------------------------------
+
+  const COLS = [
+    { word: "Reason", sub: "an argument from logic", tip: "An argument whose steps follow from one another: if its starting points are true, so is its end. It shows that faith is reasonable, though it does not force anyone to believe. Paul \"reasoned with them from the Scriptures\" (Acts 17:2 ESV)." },
+    { word: "Record", sub: "evidence you can check", tip: "Evidence from history and science: things found, written down or measured, that anyone can look up. Luke wrote \"that you may have certainty concerning the things you have been taught\" (Luke 1:4 ESV)." },
+    { word: "Reply", sub: "a hard question, answered", tip: "The objection people raise most often in that row, with an answer. \"Let your speech always be gracious, seasoned with salt, so that you may know how you ought to answer each person\" (Colossians 4:6 ESV)." }
+  ];
+
+  const FIELDS = ["Answer", "Because", "Bible"];
+
+  const rows = [
+    {
+      name: "God",
+      range: ["is there", "a God?"],
+      gap: "Reason makes the case. Record gives evidence to check. Reply answers the hard question.",
+      boxes: [
+        { name: "First cause", sub: "why is there anything at all?",
+          tip: "The oldest question in philosophy: why is there something rather than nothing? If the universe had a beginning, something outside it must have caused it.",
+          facts: [
+            { text: "a cause beyond the universe", ref: "Kalam argument", tip: "Whatever begins to exist has a cause. The universe began to exist. So the universe has a cause, outside space and time. William Lane Craig revived this argument in The Kalam Cosmological Argument (1979). Its name comes from the medieval Islamic thinkers who first set it out." },
+            { text: "the universe had a beginning", ref: "Big Bang", tip: "Most cosmologists hold that the universe has been expanding from a hot, dense state for about 13.8 billion years. Some physicists propose models in which it had no first moment, so this step is debated." },
+            { text: "in the beginning, God created", ref: "Genesis 1:1", tip: "\"In the beginning, God created the heavens and the earth\" (Genesis 1:1 ESV). \"What is seen was not made out of things that are visible\" (Hebrews 11:3 ESV)." }
+          ],
+          key: { lines: ["Can something come from nothing,", "with nothing to cause it?"], tip: "A question to hand back, so the other person explains their view too. Most people agree that nothing comes from nothing. Gregory Koukl calls questions like these the Columbo tactic (Tactics, 2009)." } },
+        { name: "Fine-tuning", sub: "why is the universe fit for life?",
+          tip: "The laws and numbers of physics fall in narrow ranges that allow stars, planets and life. Slightly different laws would not.",
+          facts: [
+            { text: "it points to a Designer", ref: "design argument", tip: "The universe looks set up for life, and the best explanation, the argument says, is a mind behind it. Others answer with chance, or with countless unseen universes (a multiverse). This is debated." },
+            { text: "small changes rule out life", ref: "Martin Rees", tip: "Martin Rees, Britain's Astronomer Royal, who is not a believer, describes six numbers that shape the universe. If any were much different, there could be no stars and no life (Just Six Numbers, 1999). Fred Hoyle, who was not a Christian, said the facts suggest that \"a superintellect has monkeyed with physics\" (1981)." },
+            { text: "the heavens declare his glory", ref: "Psalm 19:1", tip: "\"The heavens declare the glory of God, and the sky above proclaims his handiwork\" (Psalm 19:1 ESV)." }
+          ],
+          key: { lines: ["If the odds are this long, is chance", "really the simplest answer?"], tip: "Chance, or many universes, is the usual answer. This asks the person to weigh it against a Designer." } },
+        { name: "Evil?", sub: "why does God allow suffering?",
+          tip: "The hardest question for any believer, and the most common reason people give for doubting God. For someone who is hurting, see the Help in trouble sheet.",
+          facts: [
+            { text: "love needs real freedom", ref: "free will defense", tip: "God made people free to love him, and the freedom to love is also the freedom to do harm. Alvin Plantinga set out this answer in God, Freedom, and Evil (1974). Many philosophers grant that it shows God and evil are not contradictory. It does not explain every case, such as disease and disasters." },
+            { text: "evil assumes a real good", ref: "moral argument", tip: "Calling something truly evil assumes a real standard of good, beyond anyone's opinion, and that standard points to God. C. S. Lewis noticed this in his own unbelief: calling the world unjust assumed a real justice, as calling a line crooked assumes a straight one (Mere Christianity, 1952)." },
+            { text: "God meant it for good", ref: "Genesis 50:20", tip: "Joseph, to the brothers who sold him: \"You meant evil against me, but God meant it for good\" (Genesis 50:20 ESV). And at the end, \"He will wipe away every tear from their eyes, and death shall be no more\" (Revelation 21:4 ESV)." }
+          ],
+          key: { lines: ["Are you asking about the idea, or", "about pain you are carrying now?"], tip: "Some ask about evil as a puzzle, and some because they are hurting. The second needs comfort before argument: \"Weep with those who weep\" (Romans 12:15 ESV)." } }
+      ]
+    },
+    {
+      name: "The|Bible",
+      range: ["can we", "trust it?"],
+      boxes: [
+        { name: "Foretold", sub: "how could they know the future?",
+          tip: "The prophets named things before they happened. Only someone outside time could know them, which points to God speaking through them: \"declaring the end from the beginning\" (Isaiah 46:10 ESV).",
+          facts: [
+            { text: "it named things before they came", ref: "prophecy", tip: "The prophets foretell a ruler from Bethlehem (Micah 5:2) and a servant who suffers for others (Isaiah 53). Skeptics answer that some prophecies were written after the events, or that the Gospel writers shaped their stories to fit. See also the Prophecies sheet." },
+            { text: "Isaiah 53 predates Jesus", ref: "Dead Sea Scrolls", tip: "The Great Isaiah Scroll, found near Qumran in 1947, was copied more than a century before Jesus. It contains Isaiah 53, so that chapter was not written after the fact." },
+            { text: "pierced for our transgressions", ref: "Isaiah 53:5", tip: "\"But he was pierced for our transgressions; he was crushed for our iniquities; upon him was the chastisement that brought us peace, and with his wounds we are healed\" (Isaiah 53:5 ESV)." }
+          ],
+          key: { lines: ["How could a writer know this", "centuries before it happened?"], tip: "This asks the person to explain the prophecy some other way, which is where the real conversation starts." } },
+        { name: "Archaeology", sub: "were these people and places real?",
+          tip: "Finds outside the Bible confirm many of its people, places and rulers. Not every story can be checked, and finds are evidence, not proof.",
+          facts: [
+            { text: "names and places check out", ref: "William Ramsay", tip: "William Ramsay, an archaeologist who began doubtful of the book of Acts, traced Paul's journeys across Asia Minor and came to call Luke \"a historian of the first rank\" (1915)." },
+            { text: "“house of David” in stone", ref: "Tel Dan stele", tip: "A stone found at Tel Dan in 1993, from the 800s BC, names \"the house of David,\" the first mention of David outside the Bible. Other finds: the Pilate Stone (1961), naming Pontius Pilate, and the Pool of Siloam (2004), where Jesus healed a blind man (John 9:7)." },
+            { text: "I followed all things closely", ref: "Luke 1:3", tip: "Luke presents himself as a careful historian: \"it seemed good to me also, having followed all things closely for some time past, to write an orderly account for you\" (Luke 1:3 ESV)." }
+          ],
+          key: { lines: ["What would it take for you to trust", "an ancient record like this?"], tip: "This asks what standard the person uses for other ancient history, so the Bible can be held to the same one." } },
+        { name: "Changed?", sub: "wasn't it altered over the years?",
+          tip: "The worry that the Bible was changed over the centuries, like a message passed down a long line of people. The surviving copies let scholars check.",
+          facts: [
+            { text: "we can check the copies", ref: "textual criticism", tip: "Scholars compare the many early copies to find what the writers first wrote. Most differences are spelling and word order. Even Bart Ehrman, a skeptical scholar, agrees that the differences do not change the essential Christian beliefs (Misquoting Jesus, 2007 edition)." },
+            { text: "about 5,800 Greek copies", ref: "New Testament", tip: "No other ancient book comes close. Some copies date within about 150 years of the originals. The Dead Sea Scrolls also showed that Isaiah was copied almost word for word for a thousand years." },
+            { text: "the word of the Lord remains", ref: "1 Peter 1:25", tip: "\"But the word of the Lord remains forever\" (1 Peter 1:25 ESV), quoting Isaiah 40:8." }
+          ],
+          key: { lines: ["Would you doubt Caesar or Tacitus,", "who have far fewer copies?"], tip: "Caesar's Gallic War survives in a few hundred copies, the oldest from about 900 years after he wrote. The first six books of Tacitus's Annals survive in a single copy from the 800s. Few people doubt either." } }
+      ]
+    },
+    {
+      name: "Jesus",
+      range: ["is he who", "he said?"],
+      boxes: [
+        { name: "His claims", sub: "was he only a good teacher?",
+          tip: "Many people call Jesus a good teacher. What he said about himself makes that answer hard to keep.",
+          facts: [
+            { text: "his claims rule that out", ref: "Lewis's trilemma", tip: "C. S. Lewis argued that a man who said what Jesus said would not be a great moral teacher. He would be a liar, a lunatic, or the Lord (Mere Christianity, 1952). Critics add a fourth choice, that the claims are legend added later. The dates of the sources, in the next two boxes, answer that." },
+            { text: "he forgave sins, as only God can", ref: "Mark 2:5-7", tip: "Jesus tells a paralyzed man, \"Son, your sins are forgiven,\" and the scribes ask, \"Who can forgive sins but God alone?\" (Mark 2:5-7 ESV). He also accepts worship (Matthew 14:33, John 20:28)." },
+            { text: "before Abraham was, I am", ref: "John 8:58", tip: "\"Truly, truly, I say to you, before Abraham was, I am\" (John 8:58 ESV). Jesus takes God's name from Exodus 3:14, and his hearers pick up stones to stone him (8:59)." }
+          ],
+          key: { lines: ["If he was not who he said, why call", "him a good teacher at all?"], tip: "Lewis's point, as a question. It asks the person to deal with what Jesus actually said." } },
+        { name: "Risen", sub: "did he really rise from the dead?",
+          tip: "The center of the faith: \"if Christ has not been raised, your faith is futile\" (1 Corinthians 15:17 ESV). Paul stakes everything on it, and invites the question.",
+          facts: [
+            { text: "the facts fit a resurrection", ref: "minimal facts", tip: "Gary Habermas built this case on facts that nearly all scholars of the subject accept, skeptics included: Jesus died by crucifixion; his disciples believed he appeared to them; Paul, a persecutor, and James, a skeptic, came to believe. Most, though not all, also accept the empty tomb. The resurrection, the argument says, explains them best." },
+            { text: "seen by more than 500", ref: "1 Corinthians 15:6", tip: "Paul passes on a list of witnesses: Peter, the Twelve, \"more than five hundred brothers at one time, most of whom are still alive\" (1 Corinthians 15:6 ESV), James, and Paul himself. Most scholars, skeptics included, date the creed he quotes within a few years of the cross." },
+            { text: "he has risen, as he said", ref: "Matthew 28:6", tip: "The angel at the tomb: \"He is not here, for he has risen, as he said. Come, see the place where he lay\" (Matthew 28:6 ESV)." }
+          ],
+          key: { lines: ["What explains the empty tomb, and", "what changed his followers?"], tip: "Skeptics offer other explanations, such as a stolen body or visions. This asks which one explains all the facts." } },
+        { name: "A myth?", sub: "did Jesus even exist?",
+          tip: "Some say Jesus never lived. Almost no historian of the period agrees, whatever they believe about him.",
+          facts: [
+            { text: "historians agree he lived", ref: "Bart Ehrman", tip: "Nearly every historian of the period, Christian or not, holds that Jesus lived and was crucified under Pontius Pilate. Bart Ehrman, an agnostic scholar, wrote Did Jesus Exist? (2012) to answer those who say no." },
+            { text: "a Roman historian names him", ref: "Tacitus", tip: "Tacitus, a Roman historian, writes about AD 116 that Christus was executed under Pontius Pilate in the reign of Tiberius (Annals 15.44). The Jewish historian Josephus mentions \"James, the brother of Jesus who was called Christ\" (Antiquities 20.200, about AD 93)." },
+            { text: "not cleverly devised myths", ref: "2 Peter 1:16", tip: "\"For we did not follow cleverly devised myths when we made known to you the power and coming of our Lord Jesus Christ, but we were eyewitnesses of his majesty\" (2 Peter 1:16 ESV)." }
+          ],
+          key: { lines: ["Can you name an ancient writer", "who said he never lived?"], tip: "Early critics of Christianity, Jewish and Roman, attacked Jesus, but none said he never existed. That idea is modern." } }
+      ]
+    },
+    {
+      name: "Faith|today",
+      range: ["truth, science", "and one way"],
+      boxes: [
+        { name: "Truth", sub: "aren't all religions the same?",
+          tip: "The idea that all religions teach the same thing, or are all equally true. They agree on much about how to treat people, but not on who God is or who Jesus is.",
+          facts: [
+            { text: "they cannot all be true", ref: "non-contradiction", tip: "A claim and its opposite cannot both be true in the same sense at the same time. Everyone lives by this rule, the law of non-contradiction. So religions that contradict each other cannot all be right, though each can be discussed with respect." },
+            { text: "they disagree on Jesus' death", ref: "Quran 4:157", tip: "Christians say Jesus died on the cross and rose. The Quran says he was not killed or crucified (4:157). Judaism does not accept him as the Messiah. These cannot all be true at once." },
+            { text: "I am the way, and the truth", ref: "John 14:6", tip: "\"I am the way, and the truth, and the life. No one comes to the Father except through me\" (John 14:6 ESV)." }
+          ],
+          key: { lines: ["If two beliefs say opposite things,", "can both be true?"], tip: "This asks the person to apply the rule they already use everywhere else." } },
+        { name: "Science", sub: "hasn't science disproved God?",
+          tip: "The idea that science has replaced faith, or shown that there is no God.",
+          facts: [
+            { text: "science explains how, not why", ref: "John Lennox", tip: "John Lennox, an Oxford mathematician, compares it to a car: the laws of engineering explain how it runs, but there was still a Henry Ford who made it (God's Undertaker, 2007). Science describes how the world works. It cannot say whether anyone made it." },
+            { text: "its pioneers believed in God", ref: "Newton, Boyle", tip: "Kepler, Boyle, Newton, Faraday and Maxwell were Christians who studied nature as God's work. Most historians of science now reject the story of a long war between science and faith (Galileo Goes to Jail, 2009). Francis Collins, who led the Human Genome Project, is a believer too." },
+            { text: "glory to search things out", ref: "Proverbs 25:2", tip: "\"It is the glory of God to conceal things, but the glory of kings is to search things out\" (Proverbs 25:2 ESV)." }
+          ],
+          key: { lines: ["What would science need to find", "to show there is no God?"], tip: "Science studies what can be measured. This asks whether any finding could answer the question of God at all." } },
+        { name: "Narrow?", sub: "isn't one way too narrow?",
+          tip: "The objection that one way to God is arrogant or unfair. It includes the question of people who never heard: \"Shall not the Judge of all the earth do what is just?\" (Genesis 18:25 ESV).",
+          facts: [
+            { text: "every view of God excludes some", ref: "Tim Keller", tip: "Tim Keller pointed out that \"all religions are equally true\" is itself a claim that rules out what most religions teach (The Reason for God, 2008). So the question is not whether a belief excludes others, but whether it is true." },
+            { text: "it is a gift, not earned", ref: "Ephesians 2:8-9", tip: "\"For by grace you have been saved through faith. And this is not your own doing; it is the gift of God, not a result of works\" (Ephesians 2:8-9 ESV). The way is narrow, but anyone may come." },
+            { text: "from every nation and tribe", ref: "Revelation 7:9", tip: "John sees \"a great multitude that no one could number, from every nation, from all tribes and peoples and languages\" (Revelation 7:9 ESV)." }
+          ],
+          key: { lines: ["If there is one way, and it is a gift,", "is that narrow or generous?"], tip: "One way that God opens at his own cost, to anyone who comes, is different from a closed door. This asks the person to look at it that way." } }
+      ]
+    }
+  ];
+
+  TwelveBoxes.draw({
+    path: "apologetics",
+    layout: "roster",
+    name: "A reason for hope, in twelve boxes",
+    title: ["A reason for hope ", "in twelve boxes"],
+    meta: ["APOLOGETICS", "12 QUESTIONS IN 12 BOXES"],
+    label: "Twelve questions people ask about the Christian faith, in four rows from God to faith today, each with an answer, the reason behind it, a Bible verse and a question to ask back, drawn as a grid of twelve boxes",
+    verse: { text: "Always being prepared to make a defense to anyone who asks you for a reason for the hope that is in you; yet do it with gentleness and respect.", ref: "1 Peter 3:15" },
+    cols: COLS,
+    fields: FIELDS,
+    keyLabel: "Ask back",
+    // The four levels: the topics, then the question under each, then the answer, reason and
+    // verse, then the question to ask back.
+    levels: ["Topics", "Questions", "Answers", "All"],
+    pitch: 24,
+    // As tall as the timeline sheets, so every sheet has the same shape (twelve.js, renderRoster).
+    height: 1340,
+    rows
+  });
+</script>
+</body>
+</html>

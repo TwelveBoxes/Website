@@ -36,7 +36,8 @@
       { slug: "prophecies", name: "Prophecies" },
       { slug: "teachings", name: "Teachings" },
       { slug: "help", name: "Help" },
-      { slug: "worship", name: "Worship" }
+      { slug: "worship", name: "Worship" },
+      { slug: "apologetics", name: "Apologetics" }
     ] }
   ];
   const PAGES = MAIN.concat(...MORE.map(g => g.pages));
@@ -513,8 +514,8 @@
   const TOUR_SKIP = ".ripple, .slot, .find-hit, title, desc";
   const TOUR_PARTS = [
     [1, ".route, .branch, .link, .taper, .chev, .arrow, .end-name, .end-note"],
-    [2, ".row-num, .row-name, .row-range, .row-sub, .gap, .testament, .testament-line"],
-    [4, ".tile, .tilebar, .box-num, .box-title"],
+    [2, ".row-num, .row-word, .row-name, .row-range, .row-sub, .gap, .testament, .testament-line"],
+    [4, ".tile, .tilebar, .head-band, .head-rule, .box-num, .box-title"],
     [8, ".dwell, .house, .strike"],
     [6, ".hair"]
   ];

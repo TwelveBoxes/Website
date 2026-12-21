@@ -222,7 +222,8 @@
         linkEnd: link ? sec(link, "--d") + sec(link, "--t") : null };
     });
     const boxIn = (row, x) => { const k = row.tiles.findIndex(b => x <= b.x + b.width + 4); return k < 0 ? row.tiles.length - 1 : k; };
-    const colors = [1, 2, 3].map(k => css(svg.querySelector("rect.tilebar.k" + k), "fill"));
+    // The column colors, from the sheet's own colors (a sheet with header bands draws no colored bars).
+    const colors = [1, 2, 3].map(k => getComputedStyle(svg).getPropertyValue("--c" + k).trim());
     document.querySelectorAll("#openLine .o1, #openLine .o2, #openLine .o3").forEach(s => s.setAttribute("stop-color", colors[+s.getAttribute("class").slice(1) - 1]));
     $("openArrow").setAttribute("fill", colors[2]);
 

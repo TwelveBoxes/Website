@@ -10,8 +10,9 @@
    served from assets/fonts (see site.css).
 
    Color. Each column has one color: gold, crimson, blue (green, violet, copper on church history,
-   teal, rose, indigo on New Testament teaching, plum, olive, sky on Help in trouble, and slate,
-   wine, flame on Worship, so each reads as its own sheet). The line changes color as it
+   teal, rose, indigo on New Testament teaching, plum, olive, sky on Help in trouble, slate,
+   wine, flame on Worship, and ink blue, sepia, leaf green on Apologetics, so each reads as its
+   own sheet). The line changes color as it
    passes through the columns. The color is also on the rule under each box's heading (on a
    roster sheet, the bar at the top of each box), the
    box number, the badges and the houses. Everything else is black and grey, and nothing
@@ -63,7 +64,7 @@
    stays white, to save ink, and B&W stays white. The hairlines, frames and fills of each are the
    paper made a fixed step lighter or darker, so they sit the same way on every tone. Gold, red and
    blue are the same on every Bible sheet; church history, New Testament teaching, Help in
-   trouble and Worship have their own three. A new sheet needs an entry here; without one it keeps
+   trouble, Worship and Apologetics have their own three. A new sheet needs an entry here; without one it keeps
    the warm near-black and white paper. */
 :root { --poster-paper: #fff; --poster-hair: #ebe7e0; --poster-fill: #efece6; --poster-frame: #d6d1c7; }
 /* The Bible: warm black, warm ivory. */
@@ -127,6 +128,15 @@
   --c1: #5d7085; --c1d: #445466; --c2: #9b2448; --c2d: #7a1a37; --c3: #d9601e; --c3d: #a84714; }
 :root[data-sheet="worship"][data-ink="dark"] .canvas, svg:root[data-sheet="worship"][data-ink="dark"] {
   --c1: #8fa3b8; --c1d: #b3c2d1; --c2: #e0607f; --c2d: #ec8ea4; --c3: #f08a4b; --c3d: #f5aa79; }
+/* Apologetics: deep forest, pale moss. Its own column colors: ink blue for reason, sepia for the
+   record (old pages and dug-up stone), and leaf green for the reply, the hope it gives. */
+:root[data-sheet="apologetics"] {
+  --night: #0f2216; --night-hair: #24372b; --night-frame: #3f5246; --night-fill: #223529;
+  --poster-paper: #eff1e6; --poster-hair: #d9dbd0; --poster-fill: #dddfd4; --poster-frame: #c1c3b8; }
+:root[data-sheet="apologetics"]:not([data-ink="black"]) {
+  --c1: #2b4a7e; --c1d: #1f3762; --c2: #8f5e2a; --c2d: #6f4519; --c3: #4a8a2e; --c3d: #376a1f; }
+:root[data-sheet="apologetics"][data-ink="dark"] .canvas, svg:root[data-sheet="apologetics"][data-ink="dark"] {
+  --c1: #6f97d6; --c1d: #9cb8e6; --c2: #c9945a; --c2d: #dcb283; --c3: #86c05a; --c3d: #a9d487; }
 /* People and places. Each of the four differs from the others in its set. */
 /* The tribes: deep olive, pale khaki. */
 :root[data-sheet="tribes"] {
@@ -452,6 +462,10 @@ svg text.halo + text { stroke: none; }
 /* The boxes */
 .tile { fill: none; stroke: var(--frame); stroke-width: .75; }
 .tilebar.k1 { fill: var(--c1); } .tilebar.k2 { fill: var(--c2); } .tilebar.k3 { fill: var(--c3); }
+/* A box heading set apart as a header (twelve.js, "headBand"): a faint wash of ink behind it, and
+   a rule in the frame's color under it, a little heavier than the frame. */
+.head-band { fill: var(--ink); fill-opacity: .045; stroke: none; }
+.head-rule { fill: none; stroke: var(--frame); stroke-width: 1.25; }
 .hair { fill: none; stroke: var(--hair); stroke-width: .75; }
 .box-num { font-family: var(--display); font-size: 32px; stroke: none; }
 .box-title { font-size: 11px; font-weight: 700; letter-spacing: .07em; font-stretch: 88%; stroke: none; }
@@ -487,6 +501,10 @@ svg text.halo + text { stroke: none; }
 
 /* The rows, in the left margin */
 .row-num { font-family: var(--display); font-size: 46px; stroke: none; }
+/* A row's word in place of its number (twelve.js, "word"), in plain ink like the number. */
+.row-word { font-family: var(--display); font-size: 32px; font-weight: 500; font-variation-settings: "opsz" 16; letter-spacing: .05em; stroke: none; }
+/* In a row with a word, each box title's first letter is a size larger, as in small capitals. */
+.box-title .initial { font-size: 13.5px; }
 .row-name { font-family: var(--display); font-style: italic; font-size: 17px; stroke: none; }
 /* On screen a row's name has a wide invisible edge. The italic f of "family" reaches left past the
    box the browser keeps for the word, and Safari on an iPhone redraws only that box as the zoomed
@@ -642,7 +660,7 @@ svg.blank .find, svg.blank .pic, svg.blank .find-key { visibility: hidden; }
 /* The blank sheet keeps the frame, the line and the empty shapes, and leaves out the words.
    What belongs to a level ticked in Keep filled stays filled in (the script marks it "kept"). */
 svg.blank text { visibility: hidden; }
-svg.blank .mast-title, svg.blank .mast-meta, svg.blank .row-num, svg.blank .shelf-lab, svg.blank .legend, svg.blank .field, svg.blank .box-num, svg.blank .testament { visibility: visible; }
+svg.blank .mast-title, svg.blank .mast-meta, svg.blank .row-num, svg.blank .row-word, svg.blank .shelf-lab, svg.blank .legend, svg.blank .field, svg.blank .box-num, svg.blank .testament { visibility: visible; }
 svg.blank .kept text, svg.blank text.kept { visibility: visible; }
 svg.blank .book:not(.kept) rect, svg.blank .badge.twelve:not(.kept) rect, svg.blank .badge.trio:not(.kept) rect, svg.blank .badge.tag:not(.kept) rect { fill: var(--paper); stroke: var(--ink4); stroke-width: .75; }
 svg.blank .book rect.lead, svg.blank .book.kept rect.lead { fill: none; }
