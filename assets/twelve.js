@@ -64,7 +64,7 @@
   // or sheet.css that changes how that sheet looks. Set the date part to today, and the last part
   // to the next number for that day (2026.11.30.1, 2026.11.30.2, then 2026.12.1.1 the next day).
   const VERSIONS = {
-    bible: "2026.12.20.7",
+    bible: "2026.12.21.1",
     history: "2026.12.1.1",
     gospels: "2026.12.14.1",
     church: "2026.12.4.1",

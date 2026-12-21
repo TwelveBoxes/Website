@@ -38,11 +38,12 @@
     <p>The whole Bible on one page, from creation to the new creation. Four rows tell the story in order. Each row has three boxes, under the columns Presence of God, Pride of man and Promise of redemption. A line runs through all twelve boxes, with the people, events, dates, places and books of each part of the story.</p>
     <p>To remember it, read the four words down the side: God led the way. In each row, the first letters of the three box titles spell that row's word.</p>
     <ol>
-      <li><b>God, a family</b><span>Garden · Outcast · Descendants</span></li>
-      <li><b>Led, a nation</b><span>Law · Evil · David</span></li>
-      <li><b>The, a remnant</b><span>Torn · Hezekiah · Exile and return</span></li>
-      <li><b>Way, a new family</b><span>Word · Atonement · You will be my witnesses</span></li>
+      <li><b>God</b><span>Garden · Outcast · Descendants</span></li>
+      <li><b>Led</b><span>Law · Evil · David</span></li>
+      <li><b>The</b><span>Torn · Hezekiah · Exile and return</span></li>
+      <li><b>Way</b><span>Word · Atonement · You will be my witnesses</span></li>
     </ol>
+    <p>The phrase echoes two verses. Moses tells Israel to “remember the whole way that the LORD your God has led you” (Deuteronomy 8:2 ESV). Jesus says, “I am the way, and the truth, and the life. No one comes to the Father except through me” (John 14:6 ESV).</p>
     <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
     <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
   </div>
@@ -94,7 +95,7 @@
       // titles spell the word, and the four words read down the margin as "God led the way". Each
       // title's note names the part of the story the box holds, then says why the word fits it.
       word: "God",
-      wordTip: "A family. God makes the world, and after the fall he calls one family, Abraham's. The first letters of this row's boxes spell GOD: Garden, Outcast, Descendants. The four words down the side read God led the way. \"Remember the whole way that the LORD your God has led you\" (Deuteronomy 8:2 ESV).",
+      wordTip: "God makes the world, and after the fall he calls one family, Abraham's. The first letters of this row's boxes spell GOD: Garden, Outcast, Descendants. The four words down the side read God led the way. \"Remember the whole way that the LORD your God has led you\" (Deuteronomy 8:2 ESV).",
       titles: ["Garden", "Outcast", "Descendants"],
       titleTips: [
         "Eden, Genesis 1 to 2. God makes everything very good and puts the man and the woman in the garden of Eden, where he walks with them (Genesis 2:8; 3:8).",
@@ -234,7 +235,7 @@
         [{ t: "3 kings", kind: "trio", tip: "Saul, David, Solomon. Each reigns 40 years." }]
       ],
       word: "Led",
-      wordTip: "A nation. Abraham's family becomes Israel, with God's law, the land he promised, and a king. The first letters of this row's boxes spell LED: Law, Evil, David. The LORD leads Israel out of Egypt, going before them in a pillar of cloud by day and a pillar of fire by night (Exodus 13:21).",
+      wordTip: "Abraham's family becomes Israel, with God's law, the land he promised, and a king. The first letters of this row's boxes spell LED: Law, Evil, David. The LORD leads Israel out of Egypt, going before them in a pillar of cloud by day and a pillar of fire by night (Exodus 13:21).",
       titles: ["Law", "Evil", "David"],
       titleTips: [
         "Exodus to conquest, Exodus to Joshua: out of Egypt, through the wilderness, and into the land. At Sinai God gives Israel his law, and they build the tabernacle so he can dwell among them (Exodus 20; 25:8).",
@@ -423,9 +424,10 @@
         { at: "Cyrus", before: true, dx: -3, name: "Cyrus Cylinder", tip: "Found in Babylon in 1879. Cyrus tells how he took Babylon in 539 BC and sent conquered peoples home to rebuild their temples, the same thing Ezra 1:1-4 says he did for the Jews. It is kept in the British Museum." },
         { at: "430 silent years (Persia, Greece, Rome)", before: true, name: "Dead Sea Scrolls", tip: "Found in caves near Qumran from 1947. They hold copies of every Old Testament book except Esther, made from about 250 BC to AD 68. The Great Isaiah Scroll, from about 125 BC, is about 1,000 years older than the copies known before it. Most are kept in the Israel Museum in Jerusalem." }
       ],
-      // The minor prophets' label sits in the middle of their three lanes, and its note names them box
-      // by box. "all to Judah" is a small italic line under the major prophets' label ("sub").
-      shelf: [{ text: "kings of Judah", dy: 253, level: 4 }, { text: "minor prophets", lane: 1, tip: "The twelve minor prophets: Jonah, Amos, Hosea and Micah in box 7; Nahum, Zephaniah and Habakkuk in box 8; Obadiah, Haggai, Zechariah, Joel and Malachi in box 9." }, { text: "major prophets", lane: 3 }, { text: "all to Judah", lane: 3.85, sub: true, tip: "Every major prophet speaks to Judah. Isaiah and Jeremiah prophesy in Jerusalem, Lamentations mourns its fall, and Ezekiel and Daniel are among Judah's exiles in Babylon (Isaiah 1:1; Jeremiah 1:1-3; Ezekiel 1:1-3; Daniel 1:1-6)." }],
+      // The minor prophets' label sits in the middle of their two lanes, between the rules above and
+      // below them, as the kings' label sits in its shelf ("lane: 0.25"). Its note names them box by
+      // box. "all to Judah" is a small italic line under the major prophets' label ("sub").
+      shelf: [{ text: "kings of Judah", dy: 253, level: 4 }, { text: "minor prophets", lane: 0.25, tip: "The twelve minor prophets: Jonah, Amos, Hosea and Micah in box 7; Nahum, Zephaniah and Habakkuk in box 8; Obadiah, Haggai, Zechariah, Joel and Malachi in box 9." }, { text: "major prophets", lane: 3 }, { text: "all to Judah", lane: 3.85, sub: true, tip: "Every major prophet speaks to Judah. Isaiah and Jeremiah prophesy in Jerusalem, Lamentations mourns its fall, and Ezekiel and Daniel are among Judah's exiles in Babylon (Isaiah 1:1; Jeremiah 1:1-3; Ezekiel 1:1-3; Daniel 1:1-6)." }],
       // Judah has 20 rulers in these 345 years, and some reign only months, so not every name fits.
       // These are the long reigns whose names fit inside their bars, plus Zedekiah, the last king, so the
       // prophets below can be read against them (Isaiah 1:1; Jeremiah 1:2-3; Zephaniah 1:1). Each bar runs from the
@@ -454,7 +456,7 @@
         [{ t: "3 returns", kind: "trio", tip: "The exiles come home in three waves: under Zerubbabel in 538, Ezra in 458 and Nehemiah in 445 BC." }]
       ],
       word: "The",
-      wordTip: "A remnant. The kingdom splits and falls, and God brings a remnant home from exile (Ezra 9:8). The first letters of this row's boxes spell THE: Torn, Hezekiah, Exile and return.",
+      wordTip: "The kingdom splits and falls, and God brings a remnant home from exile (Ezra 9:8). The first letters of this row's boxes spell THE: Torn, Hezekiah, Exile and return.",
       titles: ["Torn", "Hezekiah", "Exile and return"],
       titleTips: [
         "The divided kingdom, 1 Kings 12 to 2 Kings 17. Because Solomon turned to other gods, God tears the kingdom in two. The prophet Ahijah tears his new garment into twelve pieces and gives ten to Jeroboam (1 Kings 11:11, 30-31). Israel and Judah stand side by side until Assyria takes Israel in 722 BC.",
@@ -663,7 +665,7 @@
         [{ t: "3 journeys", kind: "trio", tip: "Paul's three missionary journeys: about 47 to 48, 49 to 52, and 53 to 57 AD." }]
       ],
       word: "Way",
-      wordTip: "A new family. In Christ, God makes one people from every nation. The first letters of this row's boxes spell WAY: Word, Atonement, You will be my witnesses. Jesus says, \"I am the way\" (John 14:6 ESV), and his first followers are called \"the Way\" (Acts 9:2 ESV).",
+      wordTip: "In Christ, God makes one people from every nation. The first letters of this row's boxes spell WAY: Word, Atonement, You will be my witnesses. Jesus says, \"I am the way\" (John 14:6 ESV), and his first followers are called \"the Way\" (Acts 9:2 ESV).",
       titles: ["Word", "Atonement", "You will be my witnesses"],
       titleTips: [
         "Jesus' life and teaching, in the Gospels: his birth, his ministry and his teaching. \"The Word became flesh and dwelt among us\" (John 1:14 ESV).",
@@ -884,7 +886,7 @@
   // twelve boxes, then levels 1 to 4. The last step shows the whole sheet.
   window.twelveTour = { steps: [
     { title: "One story", text: "The Bible is one story, from creation to the new creation. This line follows it all the way through." },
-    { title: "Four chapters", text: "The story falls into four chapters, and their words read down the side: God led the way. God makes a family, then a nation. He keeps a remnant, and in Christ he makes a new family. The first three chapters are the Old Testament and the fourth is the New." },
+    { title: "Four chapters", text: "The story falls into four chapters, and their words read down the side: God led the way. Moses tells Israel to remember “the whole way that the LORD your God has led you” (Deuteronomy 8:2), and Jesus says, “I am the way” (John 14:6). God makes a family, then a nation. He keeps a remnant, and in Christ he makes a new family. The first three chapters are the Old Testament and the fourth is the New." },
     { title: "Three movements", text: "In every chapter the same three things happen. God comes near to his people. They turn away from him in pride. And he promises to rescue them." },
     { title: "Twelve boxes", text: "Four chapters, each with those three movements, make twelve boxes. In each row, the first letters of the box titles spell the row's word: Garden, Outcast and Descendants spell God." },
     { title: "The turning points", text: "Each chapter turns on a few great moments: creation and Abraham, Moses and David, the split and the exile, Jesus and Pentecost." },
