@@ -44,6 +44,7 @@
       <li><b>Way</b><span>Word · Atonement · You will be my witnesses</span></li>
     </ol>
     <p>The phrase echoes two verses. Moses tells Israel to “remember the whole way that the LORD your God has led you” (Deuteronomy 8:2 ESV). Jesus says, “I am the way, and the truth, and the life. No one comes to the Father except through me” (John 14:6 ESV).</p>
+    <p>To learn it a level at a time, open View and step through Detail. Outline has the four words and the twelve titles. Turning points adds the eight big names: Creation, Abraham, Moses, David, Split, Exile, Jesus and Pentecost. In each row, the first box's title leads to its first name (Garden to Creation) and the third box's title to its second (Descendants to Abraham). Story, Books and All fill in the rest.</p>
     <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
     <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
   </div>
@@ -883,13 +884,14 @@
 
   // The tour (site.js): the sheet built a layer at a time, in the order a newcomer needs it. The
   // first eight steps each bring in one layer: the line, the four rows, the three columns, the
-  // twelve boxes, then levels 1 to 4. The last step shows the whole sheet.
+  // twelve boxes, then levels 1 to 4 (Turning points to All). Level 0, the Outline, comes in with
+  // the rows, columns and boxes. The last step shows the whole sheet.
   window.twelveTour = { steps: [
     { title: "One story", text: "The Bible is one story, from creation to the new creation. This line follows it all the way through." },
     { title: "Four chapters", text: "The story falls into four chapters, and their words read down the side: God led the way. Moses tells Israel to remember “the whole way that the LORD your God has led you” (Deuteronomy 8:2), and Jesus says, “I am the way” (John 14:6). God makes a family, then a nation. He keeps a remnant, and in Christ he makes a new family. The first three chapters are the Old Testament and the fourth is the New." },
     { title: "Three movements", text: "In every chapter the same three things happen. God comes near to his people. They turn away from him in pride. And he promises to rescue them." },
     { title: "Twelve boxes", text: "Four chapters, each with those three movements, make twelve boxes. In each row, the first letters of the box titles spell the row's word: Garden, Outcast and Descendants spell God." },
-    { title: "The turning points", text: "Each chapter turns on a few great moments: creation and Abraham, Moses and David, the split and the exile, Jesus and Pentecost." },
+    { title: "The turning points", text: "Each chapter turns on two great moments: creation and Abraham, Moses and David, the split and the exile, Jesus and Pentecost. The first opens the row and the second opens its third box, so the titles lead to them: Garden to Creation, Descendants to Abraham." },
     { title: "The story on the line", text: "The people and events of each box come next, with their dates and places. The stars mark God's covenants. The dates follow the ESV Study Bible." },
     { title: "Every book", text: "All 66 books sit under the part of the story they tell, so you can see where each one belongs." },
     { title: "Every detail", text: "The prophets, the kings, the lists and the rest fill in the picture. A spade marks something found outside the Bible, and a cross marks something the New Testament says points ahead to Jesus." },
@@ -900,6 +902,9 @@
     path: "bible",
     // Each box heading is set apart as a header, with no colored bar (twelve.js, "headBand").
     headBand: true,
+    // Five levels, to teach in the order a newcomer learns it: the words and titles, then the big
+    // names, then the rest (twelve.js, "fiveLevels"). They are numbered 0 to 4, so All is still 4.
+    levels: ["Outline", "Turning points", "Story", "Books", "All"],
     name: "The Bible in twelve boxes",
     title: ["The Bible ", "in twelve boxes"],
     meta: ["GENESIS TO REVELATION", "66 BOOKS IN 12 BOXES"],

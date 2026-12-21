@@ -6,7 +6,8 @@
 //   ?sheet=filled|blank|both   which sheet to show (the page's Sheet buttons)
 //   ?ink=color|black|dark      which ink to use (the page's Ink buttons). Sheets open in dark;
 //                              the home page's print links ask for color, for paper handouts
-//   ?level=1|2|3|4             how much of the sheet to show (the page's Level buttons)
+//   ?level=1|2|3|4             how much of the sheet to show (the page's Level buttons); 4 is
+//                              always All, and the Bible, with five levels, also has 0
 //   ?keep=1,2                  on a blank sheet, the earlier levels that stay filled in
 //   ?print                     open the print dialog once the sheet is drawn
 // ---------------------------------------------------------------
@@ -509,7 +510,8 @@
   // numbers and titles; and then the sheet's own levels, 1 to 4: the big names, the story on the
   // line (with the rules that divide its shelves), the books, and the details (with the line under
   // each box's title, which comes in quietly there, so it does not pull the eye away from the
-  // turning points). The title at the top shows all along.
+  // turning points). On the Bible, with five levels, level 0 is the frame, the words and the titles,
+  // so it comes in with the twelve boxes. The title at the top shows all along.
   const TOUR_LAYERS = 8;
   const TOUR_SKIP = ".ripple, .slot, .find-hit, title, desc";
   const TOUR_PARTS = [
@@ -528,7 +530,7 @@
     svg.querySelectorAll(":scope > g.row > g > *").forEach(e => {
       if (e.matches(TOUR_SKIP)) return;
       const hit = atStart(e) ? [1] : TOUR_PARTS.find(([, sel]) => e.matches(sel));
-      parts.push({ e, step: hit ? hit[0] : (+e.getAttribute("data-lv") || 4) + 4 });
+      parts.push({ e, step: hit ? hit[0] : (e.hasAttribute("data-lv") ? +e.getAttribute("data-lv") : 4) + 4 });
     });
     // At the top, the column heads come with the columns and the key to the marks with the details.
     svg.querySelectorAll(":scope > g.mast > *").forEach(e => {

@@ -238,7 +238,8 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 /* View: an outlined button with the choice made on it ("View · All, Blank"), and a menu of Level,
    Sheet, Keep filled (only for a blank sheet past the first level) and Ink. */
 /* The View menu hangs from the right end of View and Print together, which is the right end of the
-   row, so on a phone, where Print sits to the right of View, it still fits on the screen. */
+   row, so on a phone, where Print sits to the right of View, it still fits on the screen. It is as
+   wide as the Print menu, so the Bible's five levels fit on one line. */
 .tools-end { position: relative; display: flex; align-items: center; gap: 12px; margin-left: auto; }
 .viewmore { position: static; }
 .viewmore summary {
@@ -254,7 +255,7 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 .viewmore summary:hover { opacity: 1; }
 .viewmore summary:focus-visible { outline: 2px solid var(--c2); outline-offset: 2px; }
 .viewmenu {
-  position: absolute; right: 0; top: calc(100% + 10px); z-index: 50; width: 300px; max-width: calc(100vw - 40px); padding: 4px 18px 16px;
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 50; width: 344px; max-width: calc(100vw - 40px); padding: 4px 18px 16px;
   color: var(--ink); background: var(--paper); border-radius: 3px; box-shadow: 0 1px 1px rgb(0 0 0 / .08), 0 10px 30px rgb(0 0 0 / .18);
 }
 .viewmenu .menulab { margin: 12px 0 6px; }
@@ -265,7 +266,7 @@ h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; c
 .viewreset:focus-visible { outline: 2px solid var(--c2); outline-offset: 1px; }
 .menunote { margin: 7px 0 0; font-family: var(--serif); font-style: italic; font-size: 12px; line-height: 1.35; color: var(--ink3); }
 .keeprow { display: none; }
-:root:not([data-view="filled"]):not([data-level="1"]) .keeprow { display: block; }
+:root.keepable:not([data-view="filled"]) .keeprow { display: block; }
 .viewmenu .opts.keep { visibility: visible; min-height: 0; justify-content: flex-start; }
 /* Each Keep filled button is its own pill, with room at its left for its check box, the first one
    too (the menu's first and last buttons are otherwise the ends of a joined row). */
@@ -635,8 +636,9 @@ svg.blank .find, svg.blank .pic, svg.blank .find-key { visibility: hidden; }
 .wmark.other text { font-size: 8px; font-weight: 700; text-anchor: middle; }
 .wline { fill: none; stroke: var(--ink4); stroke-width: .75; }
 
-/* Levels. Every part of a drawing belongs to a level from 1 to 4 (data-lv), and the Level choice
-   shows the sheet up to one level. */
+/* Levels. Every part of a drawing belongs to a level from 1 to 4 (data-lv), or from 0 to 4 on a
+   page with five levels (the Bible), and the Level choice shows the sheet up to one level. */
+:root[data-level="0"] :is([data-lv="1"], [data-lv="2"], [data-lv="3"], [data-lv="4"]),
 :root[data-level="1"] [data-lv="2"], :root[data-level="1"] [data-lv="3"], :root[data-level="1"] [data-lv="4"],
 :root[data-level="2"] [data-lv="3"], :root[data-level="2"] [data-lv="4"],
 :root[data-level="3"] [data-lv="4"] { display: none; }
@@ -645,7 +647,7 @@ svg.blank .find, svg.blank .pic, svg.blank .find-key { visibility: hidden; }
    the View menu, which shows it only then ("keeprow"). */
 .opts.keep { flex-basis: 100%; min-height: 32px; flex-wrap: wrap; justify-content: flex-end; gap: 6px; visibility: hidden; }
 .opts.keep .optlab { white-space: nowrap; }
-:root:not([data-view="filled"]):not([data-level="1"]) .opts.keep { visibility: visible; }
+:root.keepable:not([data-view="filled"]) .opts.keep { visibility: visible; }
 .opts.keep .optlab { margin-right: 4px; }
 .opts.keep button { position: relative; margin-left: 0; border-radius: 999px; padding: 7px 14px 7px 31px; }
 .opts.keep button::before {
@@ -658,9 +660,11 @@ svg.blank .find, svg.blank .pic, svg.blank .find-key { visibility: hidden; }
 }
 
 /* The blank sheet keeps the frame, the line and the empty shapes, and leaves out the words.
-   What belongs to a level ticked in Keep filled stays filled in (the script marks it "kept"). */
+   What belongs to a level ticked in Keep filled stays filled in (the script marks it "kept").
+   A row's word in the margin (the Bible sheet's God led the way) is left out too, to be written
+   in from memory, while a row's number stays. */
 svg.blank text { visibility: hidden; }
-svg.blank .mast-title, svg.blank .mast-meta, svg.blank .row-num, svg.blank .row-word, svg.blank .shelf-lab, svg.blank .legend, svg.blank .field, svg.blank .box-num, svg.blank .testament { visibility: visible; }
+svg.blank .mast-title, svg.blank .mast-meta, svg.blank .row-num, svg.blank .shelf-lab, svg.blank .legend, svg.blank .field, svg.blank .box-num, svg.blank .testament { visibility: visible; }
 svg.blank .kept text, svg.blank text.kept { visibility: visible; }
 svg.blank .book:not(.kept) rect, svg.blank .badge.twelve:not(.kept) rect, svg.blank .badge.trio:not(.kept) rect, svg.blank .badge.tag:not(.kept) rect { fill: var(--paper); stroke: var(--ink4); stroke-width: .75; }
 svg.blank .book rect.lead, svg.blank .book.kept rect.lead { fill: none; }

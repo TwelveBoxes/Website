@@ -64,7 +64,7 @@
   // or sheet.css that changes how that sheet looks. Set the date part to today, and the last part
   // to the next number for that day (2026.11.30.1, 2026.11.30.2, then 2026.12.1.1 the next day).
   const VERSIONS = {
-    bible: "2026.12.21.1",
+    bible: "2026.12.21.3",
     history: "2026.12.1.1",
     gospels: "2026.12.14.1",
     church: "2026.12.4.1",
@@ -92,8 +92,11 @@
   // ESV wording: the roster sheets (their key verses). The other sheets quote only short phrases,
   // which need no credit. A poster's own verse has "(ESV)" after its reference instead.
   const ESV = "SCRIPTURE QUOTATIONS ARE FROM THE ESV® BIBLE, © 2001 BY CROSSWAY. USED BY PERMISSION.";
-  // The names of the four levels, unless a page names its own ("levels").
+  // The names of the four levels, unless a page names its own ("levels"). The last level is always
+  // 4, so All means the same on every sheet, in saved choices and in links (?level=4). A page with
+  // five levels starts at 0 (fiveLevels, below).
   const LEVELS = ["Outline", "Story", "Books", "All"];
+  const firstLevel = cfg => 5 - (cfg.levels || LEVELS).length;
   // The poster sizes, in inches, portrait, with the smallest margin on each side ("m"), and a short
   // note in the Print menu on what each is for, so a reader can tell which to choose. Photo-printing
   // services usually print up to 24 x 36; the two larger sizes are for print shops.
@@ -264,9 +267,9 @@
     // asks for some earlier levels to stay written in, so a class can learn one level at a time.
     // Keep filled has a button for each level before the one shown, each on or off, and it shows
     // only for a blank sheet past the first level.
-    const names = cfg.levels || LEVELS;
+    const names = cfg.levels || LEVELS, first = firstLevel(cfg);
     const keep = html("div", { class: "opts keep", role: "group", "aria-label": "Keep filled" },
-      ...names.slice(0, -1).map((n, k) => html("button", { type: "button", "data-keep": String(k + 1), "aria-pressed": "false" }, n)));
+      ...names.slice(0, -1).map((n, k) => html("button", { type: "button", "data-keep": String(k + first), "aria-pressed": "false" }, n)));
     // View: one button for how the sheet looks, with the choice made shown on it ("View · All"),
     // and a menu ("viewmore") with Level, Sheet, Keep filled (only for a blank sheet past the first
     // level) and Ink. Ink is here and not under Print, since it changes the sheet on screen too.
@@ -275,13 +278,14 @@
         svgIcon('<path d="M2 4.5h12M2 11.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10.5" cy="4.5" r="1.9" fill="var(--desk)" stroke="currentColor" stroke-width="1.6"/><circle cx="5.5" cy="11.5" r="1.9" fill="var(--desk)" stroke="currentColor" stroke-width="1.6"/>'),
         html("span", { class: "label" }, "View"), html("span", { class: "viewnow" })),
       // The levels are called "Detail" here: how much of the sheet to show. "Level" read too much
-      // like the rows. Links and saved choices still say level (?level=1-4).
+      // like the rows. Links and saved choices still say level (?level=1-4, or 0-4 on a page with
+      // five levels).
       // Reset, at the top right, puts every choice back as a sheet first opens and hides any quiz
       // answers shown (controls). Under Sheet, a line says Blank is a quiz too, before it is chosen.
       html("div", { class: "viewmenu" },
         html("button", { type: "button", class: "viewreset", title: "Put every choice back as it was" }, "Reset"),
         html("p", { class: "menulab" }, "Detail"),
-        opts("level", "Detail", names.map((n, k) => [String(k + 1), n])),
+        opts("level", "Detail", names.map((n, k) => [String(k + first), n])),
         html("p", { class: "menulab" }, "Sheet"),
         opts("view", "Sheet", [["filled", "Filled"], ["blank", "Blank"], ["both", "Both"]]),
         html("p", { class: "menunote" }, "Blank is also a quiz: tap or click any blank to see its answer."),
@@ -619,13 +623,16 @@
   // name changed when dark became the default, so choices saved before then are set aside once.
   const STORE = "twelve-boxes-choices";
   function controls(blank) {
-    const CHOICES = { view: ["filled", "blank", "both"], ink: ["color", "black", "dark"], level: ["1", "2", "3", "4"] };
+    // The levels are the page's own: 1 to 4, or 0 to 4 on a page with five (shell, "level").
+    const levels = [...document.querySelectorAll('.opts button[data-set="level"]')].map(b => b.dataset.val);
+    const first = +levels[0];
+    const CHOICES = { view: ["filled", "blank", "both"], ink: ["color", "black", "dark"], level: levels };
     const settings = { view: "filled", ink: "dark", level: "4" };
     try {
       const saved = JSON.parse(localStorage.getItem(STORE) || "{}");
       for (const key in CHOICES) if (CHOICES[key].includes(saved[key])) settings[key] = saved[key];
     } catch (e) { /* nothing saved, or storage is blocked */ }
-    // A link can ask for choices: ?sheet=filled|blank|both, ?ink=color|black|dark, ?level=1-4, and
+    // A link can ask for choices: ?sheet=filled|blank|both, ?ink=color|black|dark, ?level=1-4 (0-4), and
     // ?keep=1,2 for the earlier levels a blank sheet keeps filled. They are read here, once the
     // sheet is drawn, and saved like choices made with the buttons.
     const params = new URLSearchParams(location.search);
@@ -663,7 +670,7 @@
       document.documentElement.classList.add("film");
     }
     // The levels to keep filled on the blank sheet. Not remembered, so a blank sheet starts blank.
-    const kept = new Set((params.get("keep") || "").split(",").filter(n => /^[1-3]$/.test(n)).map(Number));
+    const kept = new Set((params.get("keep") || "").split(",").filter(n => /^[0-3]$/.test(n)).map(Number));
     // On the blank sheet, what belongs to a kept level before the one shown stays filled in ("kept").
     const keep = () => {
       blank.querySelectorAll("[data-lv]").forEach(e =>
@@ -680,6 +687,8 @@
     }));
     function applySettings() {
       for (const key in settings) document.documentElement.dataset[key] = settings[key];
+      // Keep filled shows only past the page's first level (sheet.css, "keepable").
+      document.documentElement.classList.toggle("keepable", +settings.level > first);
       keep();
       document.querySelectorAll(".opts button[data-set]").forEach(btn =>
         btn.setAttribute("aria-pressed", String(settings[btn.dataset.set] === btn.dataset.val)));
@@ -1857,6 +1866,20 @@
   // keeps, like a box number. A slot sits just before its word and carries its word's level, so it
   // shows and hides with it, and it hides when its word is kept filled in.
   // ---------------------------------------------------------------
+  // A page with five levels ("levels", the Bible) starts at level 0, a simpler outline to learn
+  // first: the frame, the line, the column heads, the rows' words and the boxes' titles. The rest
+  // of level 1 stays there as the turning points: the big names, the rows' years and what lies
+  // between the rows. The line under each box's title, with its small house, goes on to level 2,
+  // the story, so the turning points are not crowded.
+  const OUTLINE = ".tile, .head-band, .head-rule, .tilebar, .hair, .box-num, .box-title, .row-word, .row-num, " +
+    ".testament, .testament-line, .route, .branch, .branch-end, .link, .taper, .chev, .arrow";
+  function fiveLevels(svg) {
+    svg.querySelectorAll('[data-lv="1"]').forEach(e => {
+      if (e.closest(".mast") || e.matches(OUTLINE)) e.dataset.lv = "0";
+      else if (e.matches(".dwell, .house, .strike")) e.dataset.lv = "2";
+    });
+  }
+
   function slots(svg) {
     const SHAPES = ".book, .badge, .ndot, .wmark, .lmark";
     const banded = !!svg.querySelector(".head-band");
@@ -1875,8 +1898,11 @@
       // dotted line. A big name's box has empty room above its capitals, which would break the
       // rule under the box's heading, so its patch starts lower.
       const lift = banded && t.matches(".mark-name, .end-name") ? bb.height * 0.2 : 0;
-      if (!(banded && t.matches(".box-title, .dwell"))) g.appendChild(el("rect", { x: bb.x - 1.5, y: bb.y + 1 + lift, width: bb.width + 3, height: bb.height - 1 - lift }));
-      g.appendChild(el("path", { d: `M${bb.x} ${bb.y + bb.height - 1} H${bb.x + bb.width}` }));
+      // A row's word in the margin is set large, with deep room under its capitals, so its line
+      // sits just under its baseline, clear of the years under it.
+      const foot = t.matches(".row-word") ? +t.getAttribute("y") + 3 : bb.y + bb.height - 1;
+      if (!(banded && t.matches(".box-title, .dwell"))) g.appendChild(el("rect", { x: bb.x - 1.5, y: bb.y + 1 + lift, width: bb.width + 3, height: foot - bb.y - lift }));
+      g.appendChild(el("path", { d: `M${bb.x} ${foot} H${bb.x + bb.width}` }));
       t.before(g);
     });
   }
@@ -1972,6 +1998,7 @@
         root.classList.remove("drawn");
         settle();
       });
+      if (firstLevel(cfg) === 0) { fiveLevels(filled); fiveLevels(blank); }
       blank.querySelectorAll("title").forEach(t => t.remove());
       slots(blank);
       controls(blank);
