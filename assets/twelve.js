@@ -64,7 +64,7 @@
   // or sheet.css that changes how that sheet looks. Set the date part to today, and the last part
   // to the next number for that day (2026.11.30.1, 2026.11.30.2, then 2026.12.1.1 the next day).
   const VERSIONS = {
-    bible: "2026.12.21.3",
+    bible: "2026.12.21.10",
     history: "2026.12.1.1",
     gospels: "2026.12.14.1",
     church: "2026.12.4.1",
@@ -1226,10 +1226,13 @@
         // both names, like the Ascension ten days before Pentecost.
         const lx = p.labelX != null ? X(p.labelX) : x, ly = p.labelX != null ? lineY(r, top, p.labelX) : py;
         // Where names would crowd, a name can sit one line higher ("raise"), or two ("raise: 2"),
-        // with a thin line up to it from its dot, so neighbors can take different heights.
+        // with a thin line up to it from its dot, so neighbors can take different heights. A part
+        // step ("raise: 1.25") works too, like Adam and Eve over "Rest".
         const lift = p.raise === true ? 1 : p.raise || 0;
-        if (lift) add(over, "path", { class: "person-lead", d: `M${x} ${py - 4.5} V${ly - 9.5 - 14 * lift}` });
+        // The line starts just above the dot, which is larger when it is numbered.
+        if (lift) add(over, "path", { class: "person-lead", d: `M${x} ${py - (p.n ? 8 : 4.5)} V${ly - 9.5 - 14 * lift}` });
         const nameY = ly - 12 - 14 * lift;
+        // A dot can have no name, like days 1 to 5 of creation, where the number says enough.
         if (p.name) titled(T(over, "person", lx, nameY, p.name), p.tip);
         // A covenant made at an event ("cov"): its star sits right over the event's name, so it is
         // plain which event it belongs to, and the covenant's name goes above the star. A sign
@@ -1289,8 +1292,10 @@
           add(base, "path", { class: "durline", d: `M${x0} ${ly - 4} V${ly + 4} M${x1} ${ly - 4} V${ly + 4}` });
           return;
         }
-        if (d.line) {
-          const y = top + r.y.dates + 13 * d.line, x0 = X(d.a), x1 = X(d.b), ly = y - 3.5;
+        // A length with no dates at all ("at" left out) runs from dot to dot the same way, with a
+        // tick under each, like the seven days of creation.
+        if (d.line || !d.at) {
+          const y = top + r.y.dates + 13 * (d.line || 0), x0 = X(d.a), x1 = X(d.b), ly = y - 3.5;
           span(x0, x1, y, d.text, d.tip);
           add(base, "path", { class: "durline", d: `M${x0} ${ly - 4} V${ly + 4} M${x1} ${ly - 4} V${ly + 4}` });
           return;

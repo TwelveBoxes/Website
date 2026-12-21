@@ -121,11 +121,18 @@
       // exile to Christ. Each gap between the rows lies between two of those four names.
       gapNote: "14 generations, Abraham to David",
       gapNoteTip: "All the generations from Abraham to David were fourteen generations (Matthew 1:17 ESV).",
-      // The first week: days 1 to 6, then day 7, God's rest, so the rest reads as part of the same week.
+      // The first week: a numbered dot for each of the seven days, each with its own note. Adam and
+      // Eve are made on day 6 (Genesis 1:27-31), so their name is on that dot, a little over a line
+      // up so it clears "Rest" on day 7. Day 1 starts as far from the big dot as the days are from
+      // each other.
       people: [
-        { x: 140, name: "Days 1-6", tip: "In six days the LORD made heaven and earth, the sea, and all that is in them (Exodus 20:11 ESV; Genesis 1)." },
-        { x: 190, name: "Day 7, rest", tip: "On the seventh day God rests from all his work, and he blesses the day and makes it holy (Genesis 2:2-3)." },
-        { x: 262, name: "Adam and Eve", tip: "God makes man in his own image, male and female, and puts them in the garden (Genesis 1:27; 2:7-8, 22)." },
+        { x: 137, n: 1, tip: "Day 1: light, divided from the darkness (Genesis 1:3-5)." },
+        { x: 161, n: 2, tip: "Day 2: the sky, dividing the waters (Genesis 1:6-8)." },
+        { x: 185, n: 3, tip: "Day 3: dry land and plants (Genesis 1:9-13)." },
+        { x: 209, n: 4, tip: "Day 4: the sun, moon and stars (Genesis 1:14-19)." },
+        { x: 233, n: 5, tip: "Day 5: birds for the sky and creatures for the seas (Genesis 1:20-23)." },
+        { x: 257, n: 6, raise: 1.25, name: "Adam and Eve", tip: "Day 6: God makes the land animals, then man in his own image, male and female, and puts them in the garden (Genesis 1:24-31; 2:7-8, 22)." },
+        { x: 281, n: 7, name: "Rest", tip: "Day 7: in six days the LORD made heaven and earth, and on the seventh day he rests from all his work. He blesses the day and makes it holy (Genesis 2:2-3; Exodus 20:11)." },
         // The two trees in the middle of the garden. The tree of life comes back at the end of the
         // Bible, in the new Jerusalem (Revelation 22:2).
         { x: 336, name: "Two trees", tip: "In the middle of the garden are the tree of life and the tree of the knowledge of good and evil. God tells the man not to eat of the tree of knowledge, \"for in the day that you eat of it you shall surely die\" (Genesis 2:9, 16-17 ESV). The tree of life comes back in the new Jerusalem (Revelation 22:2)." },
@@ -149,6 +156,8 @@
         { x: 886, text: "1876", anchor: "end", tip: "Jacob's family goes down to Egypt in 1876 BC. Jacob is 130 (Genesis 46:6-7; 47:9)." }
       ],
       durs: [
+        // The first week, from day 1 to day 7, so it is plain what the numbered dots count.
+        { a: 137, b: 281, text: "7 days", tip: "God makes the heavens and the earth in six days and rests on the seventh (Genesis 1:1 to 2:3; Exodus 20:11)." },
         { a: 630, at: "2091", b: 886, bt: "1876", bEnd: true, text: "215 years",
           tip: "Abraham is 75 at his call, Isaac is born when he is 100, Jacob when Isaac is 60, and Jacob is 130 when he goes to Egypt: 25 + 60 + 130 = 215 years (Genesis 12:4; 21:5; 25:26; 47:9)." }
       ],
