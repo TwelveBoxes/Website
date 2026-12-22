@@ -10,6 +10,8 @@
 //   name      the page's heading for screen readers, like "The Bible in twelve boxes"
 //   title     the masthead title as [plain part, italic part]
 //   meta      the small lines at the top right of the masthead
+//   deck      short lines beside the title on how to read the sheet; "deckKeep" is how many of them
+//             the blank sheet keeps, 1 unless set, since the later ones name the columns
 //   path      the page's path on the site, like "bible"; the masthead prints twelveboxes.com/bible
 //   verse     a verse printed under the grid on a poster only, { text, ref }, in ESV wording
 //   label     what the drawing shows, for screen readers
@@ -64,15 +66,15 @@
   // or sheet.css that changes how that sheet looks. Set the date part to today, and the last part
   // to the next number for that day (2026.11.30.1, 2026.11.30.2, then 2026.12.1.1 the next day).
   const VERSIONS = {
-    bible: "2026.12.21.16",
+    bible: "2026.12.21.17",
     history: "2026.12.1.1",
-    gospels: "2026.12.14.1",
-    church: "2026.12.4.1",
-    revelation: "2026.12.4.1",
-    "church-history": "2026.12.16.1",
-    teachings: "2026.12.16.1",
-    help: "2026.12.16.1",
-    worship: "2026.12.16.1",
+    gospels: "2026.12.21.1",
+    church: "2026.12.21.1",
+    revelation: "2026.12.21.1",
+    "church-history": "2026.12.21.1",
+    teachings: "2026.12.21.1",
+    help: "2026.12.21.1",
+    worship: "2026.12.21.1",
     apologetics: "2026.12.16.1",
     tribes: "2026.12.1.1",
     disciples: "2026.12.1.1",
@@ -460,7 +462,8 @@
       "font-weight": ["400", true], "font-stretch": ["100%", true], "font-variant-numeric": ["normal", true],
       "font-variation-settings": ["normal", true],
       "letter-spacing": ["normal", true], "word-spacing": ["0px", true], "text-anchor": ["start", true],
-      "dominant-baseline": ["auto", true], "stop-color": ["rgb(0, 0, 0)"], "stop-opacity": ["1"], transform: ["none"]
+      "dominant-baseline": ["auto", true], "stop-color": ["rgb(0, 0, 0)"], "stop-opacity": ["1"], transform: ["none"],
+      translate: ["none"], scale: ["none"], "transform-box": ["view-box"], "transform-origin": ["0px 0px"]
     };
     const HIDDEN_OK = new Set(["defs", "linearGradient", "radialGradient", "stop"]);
     // "sheet" is the filled or the blank sheet. A poster is always the filled sheet, as a poster
@@ -642,6 +645,10 @@
     // ?card shows the sheet as the picture for a shared link (sheet.css, "card"): the whole filled
     // sheet in dark ink, without saving those choices.
     const card = params.has("card");
+    // A link that prints (?print, on the home page) sets the choices for that print only. They are
+    // not saved, so printing the outline does not leave the sheet at the outline on the next visit.
+    // A choice made on the page after that is saved as usual.
+    let printLink = params.has("print");
     if (card) {
       Object.assign(settings, { view: "filled", ink: "dark", level: "4" });
       document.documentElement.classList.add("card");
@@ -698,10 +705,11 @@
         const lvl = document.querySelector(`.opts button[data-set="level"][data-val="${settings.level}"]`);
         now.textContent = [lvl && lvl.textContent, { blank: "Blank", both: "Both" }[settings.view]].filter(Boolean).join(", ");
       }
-      if (!card && !posterView && !film) try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch (e) { /* storage is blocked */ }
+      if (!card && !posterView && !film && !printLink) try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch (e) { /* storage is blocked */ }
       if (typeof resetState === "function") resetState();
     }
     document.querySelectorAll(".opts button[data-set]").forEach(btn => btn.addEventListener("click", () => {
+      printLink = false;
       settings[btn.dataset.set] = btn.dataset.val;
       applySettings();
     }));
@@ -714,6 +722,7 @@
       if (reset) reset.disabled = Object.keys(DEFAULTS).every(k => settings[k] === DEFAULTS[k]) && !kept.size && !blank.querySelector(".revealed");
     };
     if (reset) reset.addEventListener("click", () => {
+      printLink = false;
       Object.assign(settings, DEFAULTS);
       kept.clear();
       blank.querySelectorAll(".revealed").forEach(e => e.classList.remove("revealed"));
@@ -739,7 +748,10 @@
       let tw = 0;
       try { tw = title.getComputedTextLength(); } catch (e) { tw = 0; }
       const dx = PX + (tw || 500) + 26;
-      cfg.deck.forEach((line, n) => T(head, "deck", dx, 49 - (cfg.deck.length - 1 - n) * 16, line, "start"));
+      // The blank sheet keeps the first line ("deckKeep"), and leaves out the lines that name
+      // the columns, since those are answers to write in.
+      const keepLines = cfg.deckKeep == null ? 1 : cfg.deckKeep;
+      cfg.deck.forEach((line, n) => T(head, n < keepLines ? "deck" : "deck deck-answer", dx, 49 - (cfg.deck.length - 1 - n) * 16, line, "start"));
     }
     // The small lines at the top right, ending level with the title: what the sheet covers, then
     // the page's web address ("path"), so a printed copy says where to find it, then the version.
@@ -947,13 +959,20 @@
           add(base, "path", { class: "hair", d: `M${L + ruleX} ${top + HEAD} H${R - 10}` });
           add(base, "rect", { class: "tilebar k" + (k + 1), x: L + ruleX, y: top + HEAD - 1.25, width: ACCENT, height: 2.5 });
         }
+        // The shelves' hairlines come with the books (level 3), so an earlier level has open boxes
+        // to draw and write in, not empty shelves.
         const rules = [r.y.story, r.y.writ];
         if (r.y.kings) rules.push(r.y.kings);
         if (r.spanRule) rules.push(laneTop(r.spanRule) - 1 - top);
+        const shelves = (dys, level) => {
+          LV = level;
+          add(base, "path", { class: "hair", d: dys.map(dy => `M${L + 0.5} ${top + dy} H${R - 0.5}`).join(" ") });
+          LV = 1;
+        };
+        shelves(rules, 3);
         // Halfway between the middles of the last line above and the first line below,
-        // in each box that has a second shelf.
-        if (ruleAt(k) != null) rules.push(ruleY(k) - top);
-        add(base, "path", { class: "hair", d: rules.map(dy => `M${L + 0.5} ${top + dy} H${R - 0.5}`).join(" ") });
+        // in each box that has a second shelf. It comes with the lists (level 4).
+        if (ruleAt(k) != null) shelves([ruleY(k) - top], 4);
       });
       // The return from the row above comes down the left edge of this row's first box, under this
       // row's frame. Its last stretch, from the top of the box to the line, is drawn again here,
@@ -1755,6 +1774,9 @@
   //   fields     the names of the facts every box gives, in order, like ["Mother", "Census"]
   //   keyLabel   the name of the verse or phrase at the foot of each box, like "Jacob"
   //   pitch      the space between facts, 22 unless set
+  //   roomy      true sets the words larger, for a sheet with few words to a box that is read in a
+  //              hard moment, like Help in trouble: each reference goes under its answer, and the
+  //              key verse takes the whole width of the box under its name
   //   height     the sheet's height, if it should be taller than its boxes need, so its shape
   //              matches the timeline sheets on letter paper and on a wall of posters. The extra
   //              height in each box goes between the facts, which also leaves more room to write
@@ -1797,15 +1819,20 @@
     // in equal parts ("part"): one for each gap between facts, and two more spread above the facts
     // (0.6), above the key's rule (0.5), under it (0.4) and at the foot (0.5). A box with more facts
     // puts more of its extra between them.
-    const SHELF = 60, KEYLINE = 15, n = cfg.fields.length;
-    const natural = TOPG + rows.length * (SHELF + 20 + (n - 1) * PITCH + 14 + 18 + 2 * KEYLINE + 12) + (rows.length - 1) * GAP + FOOT;
+    // A roomy sheet ("roomy") sets each reference on its own line under its answer (REFLINE), and
+    // the key's words under the key's name (KEYTOP), so both can use the whole width of the box.
+    const roomy = !!cfg.roomy, n = cfg.fields.length;
+    if (roomy) svg.classList.add("roomy");
+    const SHELF = roomy ? 64 : 60, KEYLINE = roomy ? 18 : 15, REFLINE = roomy ? 14 : 0, KEYTOP = roomy ? 21 : 0;
+    const factPitch = PITCH + REFLINE, keyH = roomy ? KEYTOP + KEYLINE + 14 : 2 * KEYLINE + 12;
+    const natural = TOPG + rows.length * (SHELF + 20 + (n - 1) * factPitch + REFLINE + 14 + 18 + keyH) + (rows.length - 1) * GAP + FOOT;
     const extra = cfg.height ? Math.max(0, (cfg.height - natural) / rows.length) : 0;
     const part = extra / (n - 1 + 2);
-    const pitch = PITCH + part;
+    const pitch = factPitch + part;
     const FACT0 = SHELF + 20 + part * 0.6;
-    const keyRule = FACT0 + (n - 1) * pitch + 14 + part * 0.5;
+    const keyRule = FACT0 + (n - 1) * pitch + REFLINE + 14 + part * 0.5;
     const KEY0 = keyRule + 18 + part * 0.4;
-    const boxH = KEY0 + 2 * KEYLINE + 12 + part * 0.5;
+    const boxH = KEY0 + keyH + part * 0.5;
     rows.forEach(r => { r.rh = boxH; });
     const rowTop = i => TOPG + rows.slice(0, i).reduce((sum, r) => sum + r.rh + GAP, 0);
     svg.setAttribute("viewBox", `${VX} 0 1000 ${rowTop(rows.length) - GAP + FOOT}`);
@@ -1843,7 +1870,7 @@
 
         // ---- The name's shelf: box number, the big name, and the italic line with its tags ----
         T(over, "box-num k" + (k + 1), L + 10, top + 37, String(i * 3 + k + 1));
-        titled(T(over, "roster-name", L + tx, top + 33, box.name), box.tip);
+        titled(T(over, "roster-name", L + tx, top + (roomy ? 35 : 33), box.name), box.tip);
         LV = 2;
         let tagsLeft = R - 8;
         (box.tags || []).forEach(bd => {
@@ -1854,7 +1881,7 @@
           g.appendChild(el("text", { x: tagsLeft + 7.5, y }, text));
           tagsLeft -= 6;
         });
-        if (box.sub) titled(T(over, box.subNone ? "roster-sub none" : "roster-sub", L + tx, top + 50, box.sub), box.subTip);
+        if (box.sub) titled(T(over, box.subNone ? "roster-sub none" : "roster-sub", L + tx, top + (roomy ? 53 : 50), box.sub), box.subTip);
 
         // ---- The facts: a field name, the answer, and its reference at the right ----
         LV = 3;
@@ -1862,17 +1889,19 @@
           const y = top + FACT0 + n * pitch, fact = box.facts[n] || { text: "", none: true };
           T(base, "field", L + 10, y, field.toUpperCase());
           titled(T(over, fact.none ? "fact none" : "fact", L + fx, y, fact.text), fact.tip);
-          if (fact.ref) T(over, "bnote", R - 8, y, fact.ref);
+          if (fact.ref && roomy) T(over, "bnote", L + fx, y + REFLINE, fact.ref, "start");
+          else if (fact.ref) T(over, "bnote", R - 8, y, fact.ref);
           // On the blank sheet each answer gets a full-width line to write on.
           add(base, "path", { class: "blankonly", d: `M${L + fx} ${y + 3} H${R - 8}` });
         });
 
         // ---- The key verse or phrase, with its reference under it at the right ----
         LV = 4;
+        const keyX = L + (roomy ? 10 : fx);
         T(base, "field", L + 10, top + KEY0, cfg.keyLabel.toUpperCase());
-        box.key.lines.forEach((line, n) => titled(T(over, "keyline", L + fx, top + KEY0 + n * KEYLINE, line), box.key.tip));
-        if (box.key.ref) T(over, "bnote", R - 8, top + KEY0 + 2 * KEYLINE, box.key.ref);
-        [0, 1].forEach(n => add(base, "path", { class: "blankonly", d: `M${L + fx} ${top + KEY0 + n * KEYLINE + 3} H${R - 8}` }));
+        box.key.lines.forEach((line, n) => titled(T(over, "keyline", keyX, top + KEY0 + KEYTOP + n * KEYLINE, line), box.key.tip));
+        if (box.key.ref) T(over, "bnote", R - 8, top + KEY0 + (roomy ? 0 : 2 * KEYLINE), box.key.ref);
+        [0, 1].forEach(n => add(base, "path", { class: "blankonly", d: `M${keyX} ${top + KEY0 + KEYTOP + n * KEYLINE + 3} H${R - 8}` }));
       });
     });
   }
@@ -1895,6 +1924,7 @@
   const OUTLINE = ".tile, .head-band, .head-rule, .tilebar, .hair, .box-num, .box-title, .row-word, .row-num, " +
     ".testament, .testament-line, .route, .branch, .branch-end, .link, .taper, .chev, .arrow";
   function fiveLevels(svg) {
+    svg.classList.add("five");
     svg.querySelectorAll('[data-lv="1"]').forEach(e => {
       if (e.closest(".mast") || e.matches(OUTLINE)) e.dataset.lv = "0";
       else if (e.matches(".dwell, .house, .strike")) e.dataset.lv = "2";
@@ -1906,10 +1936,10 @@
     const banded = !!svg.querySelector(".head-band");
     svg.querySelectorAll("text").forEach(t => {
       if (getComputedStyle(t).visibility !== "hidden" || t.closest(SHAPES)) return;
-      if (["mark-num", "fact", "keyline", "halo"].some(c => t.classList.contains(c)) || !t.textContent.trim()) return;
+      if (["mark-num", "fact", "keyline", "halo", "deck"].some(c => t.classList.contains(c)) || !t.textContent.trim()) return;
       const bb = t.getBBox();
       if (!bb.width) return;
-      const g = el("g", { class: "slot" });
+      const g = el("g", { class: t.matches(".box-title") ? "slot for-title" : "slot" });
       if (t.hasAttribute("data-lv")) g.setAttribute("data-lv", t.getAttribute("data-lv"));
       // A slot comes in on screen with the word it stands for (render, "--a").
       [...t.classList].filter(c => c.startsWith("a-")).forEach(c => g.classList.add(c));
@@ -1919,10 +1949,13 @@
       // dotted line. A big name's box has empty room above its capitals, which would break the
       // rule under the box's heading, so its patch starts lower.
       const lift = banded && t.matches(".mark-name, .end-name") ? bb.height * 0.2 : 0;
-      // A row's word in the margin is set large, with deep room under its capitals, so its line
-      // sits just under its baseline, clear of the years under it.
-      const foot = t.matches(".row-word") ? +t.getAttribute("y") + 3 : bb.y + bb.height - 1;
-      if (!(banded && t.matches(".box-title, .dwell"))) g.appendChild(el("rect", { x: bb.x - 1.5, y: bb.y + 1 + lift, width: bb.width + 3, height: foot - bb.y - lift }));
+      // A word set large has deep room under its letters, so its line sits just under its
+      // baseline, clear of the words or the box under it. The lines of a column's word and of
+      // the words after it are then level too. These words have nothing behind them to clear,
+      // and a patch would cover the line of the word above, so they get only the dotted line.
+      const plain = t.matches(".row-word, .row-name, .col-word, .col-sub, .roster-name, .roster-sub");
+      const foot = plain ? +t.getAttribute("y") + 3 : bb.y + bb.height - 1;
+      if (!plain && !(banded && t.matches(".box-title, .dwell"))) g.appendChild(el("rect", { x: bb.x - 1.5, y: bb.y + 1 + lift, width: bb.width + 3, height: foot - bb.y - lift }));
       g.appendChild(el("path", { d: `M${bb.x} ${foot} H${bb.x + bb.width}` }));
       t.before(g);
     });

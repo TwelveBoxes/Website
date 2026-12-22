@@ -77,7 +77,6 @@
     {
       name: "With|God",
       range: ["guilt, sin", "and doubt"],
-      gap: "Behind you, what Christ has done. Around you, his help now. Ahead of you, his promises.",
       boxes: [
         { name: "Guilty", sub: "or ashamed",
           tip: "When you know you have sinned, or the past still accuses you. See also Forgiven and adopted, on the New Testament teaching sheet.",
@@ -202,7 +201,11 @@
     layout: "roster",
     name: "Help in trouble, in twelve boxes",
     title: ["Help in trouble ", "in twelve boxes"],
-    meta: ["A VERY PRESENT HELP", "12 HARD TIMES IN 12 BOXES"],
+    // What meets the trouble in each column, beside the title.
+    deck: ["Behind you, what Christ has done.", "Around you, his help now.", "Ahead of you, his promises."],
+    // All three lines name the columns, so the blank sheet leaves them out.
+    deckKeep: 0,
+    meta: ["A VERY PRESENT HELP", "12 HARD TIMES"],
     label: "Twelve hard times, by when the trouble comes and part of life, each with verses to pray, remember and do, drawn as a grid of twelve boxes",
     verse: { text: "God is our refuge and strength, a very present help in trouble.", ref: "Psalm 46:1" },
     cols: COLS,
@@ -212,6 +215,8 @@
     // do, then the verse to hold on to.
     levels: ["Troubles", "When", "Help", "All"],
     pitch: 24,
+    // Larger words, since this sheet is read in a hard moment (twelve.js, "roomy").
+    roomy: true,
     // As tall as the timeline sheets, so every sheet has the same shape (twelve.js, renderRoster).
     height: 1340,
     rows

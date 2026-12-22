@@ -89,7 +89,7 @@
   const ch = (name, tip) => ({ name, tip });
 
   // The margin label of the line that gives the heart God looks for, level with it.
-  const HEART = { text: "heart", dy: 184, tip: "The heart God looks for behind each part of worship. \"This people honors me with their lips, but their heart is far from me\" (Matthew 15:8 ESV, from Isaiah 29:13)." };
+  const HEART = { text: "heart", dy: 188, tip: "The heart God looks for behind each part of worship. \"This people honors me with their lips, but their heart is far from me\" (Matthew 15:8 ESV, from Isaiah 29:13)." };
 
   const COLS = [
     { word: "Shadow", sub: "in Israel", tip: "How Israel worshiped. \"These are a shadow of the things to come, but the substance belongs to Christ\" (Colossians 2:17 ESV). The shadow was real worship, given by God, and it pointed ahead." },
@@ -102,8 +102,8 @@
       name: "The|Word",
       range: ["the apostles'", "teaching"],
       tip: "\"They devoted themselves to the apostles' teaching\" (Acts 2:42 ESV). God speaks first, and his people listen. From Sinai to the church, worship gathers around God's Word, read aloud and explained.",
-      rh: 272,
-      y: { high: 104, low: 118, dates: 142, story: 152, writ: 196 },
+      rh: 293,
+      y: { high: 104, low: 118, dates: 142, story: 154, writ: 202 },
       shelf: [HEART],
       titles: ["The Law read aloud", "The Word made flesh", "Preach the word"],
       titleTips: [
@@ -153,7 +153,7 @@
       ],
       heads: ["How Israel heard", "Jesus and Scripture", "The Word in church"],
       listTop: 16,
-      pitch: 14.5,
+      pitch: 18,
       lists: [
         [
           item("Stood", "as he opened the book", "Neh 8:5", "\"And Ezra opened the book in the sight of all the people... and as he opened it all the people stood\" (Nehemiah 8:5 ESV)."),
@@ -182,8 +182,8 @@
       name: "Sharing",
       range: ["the fellowship", "and giving"],
       tip: "\"And the fellowship\" (Acts 2:42 ESV). The Greek word, koinonia, means sharing: sharing in Christ, and sharing what we have. From the first tithe to the first church, God's people give back to him and share with each other.",
-      rh: 272,
-      y: { high: 104, low: 118, dates: 142, story: 152, writ: 196 },
+      rh: 293,
+      y: { high: 104, low: 118, dates: 142, story: 154, writ: 202 },
       shelf: [HEART],
       titles: ["Tithes and firstfruits", "Treasure in heaven", "All things in common"],
       titleTips: [
@@ -233,7 +233,7 @@
       ],
       heads: ["Israel's giving", "Jesus on money", "The church's giving"],
       listTop: 16,
-      pitch: 14.5,
+      pitch: 18,
       lists: [
         [
           item("Gleaning", "leave some for the poor", "Lev 19:10", "\"You shall not reap your field right up to its edge... You shall leave them for the poor and for the sojourner\" (Leviticus 19:9-10 ESV)."),
@@ -261,8 +261,8 @@
       name: "The|table",
       range: ["the breaking", "of bread"],
       tip: "\"The breaking of bread\" (Acts 2:42 ESV). God's people remember his rescue at a meal: the Passover, then the Lord's Supper, and one day the marriage supper of the Lamb (Revelation 19:9).",
-      rh: 272,
-      y: { high: 104, low: 118, dates: 142, story: 152, writ: 196 },
+      rh: 293,
+      y: { high: 104, low: 118, dates: 142, story: 154, writ: 202 },
       shelf: [HEART],
       titles: ["The Passover", "The Last Supper", "The Lord's Supper"],
       titleTips: [
@@ -311,7 +311,7 @@
       ],
       heads: ["The Passover meal", "That night", "At the table"],
       listTop: 16,
-      pitch: 14.5,
+      pitch: 18,
       lists: [
         [
           item("The lamb", "without blemish", "Ex 12:5", "\"Your lamb shall be without blemish, a male a year old\" (Exodus 12:5 ESV)."),
@@ -339,8 +339,8 @@
       name: "Prayer|and song",
       range: ["the prayers", "and songs"],
       tip: "\"And the prayers\" (Acts 2:42 ESV). God's people speak and sing to him. The Psalms were Israel's prayer book and songbook, and the church still prays and sings them (Ephesians 5:19).",
-      rh: 272,
-      y: { high: 104, low: 118, dates: 142, story: 152, writ: 196 },
+      rh: 293,
+      y: { high: 104, low: 118, dates: 142, story: 154, writ: 202 },
       shelf: [HEART],
       titles: ["The Psalms", "Jesus prays", "With one voice"],
       titleTips: [
@@ -397,7 +397,7 @@
       ],
       heads: ["Kinds of psalms", "Jesus at prayer", "The church at prayer"],
       listTop: 16,
-      pitch: 14.5,
+      pitch: 18,
       lists: [
         [
           item("Praise", "Praise the LORD!", "Ps 150:1", "\"Praise the LORD! Praise God in his sanctuary\" (Psalm 150:1 ESV)."),
@@ -436,8 +436,12 @@
 
   TwelveBoxes.draw({
     path: "worship",
+    // Each box heading is set apart as a header, as on the Bible sheet (twelve.js, "headBand").
+    headBand: true,
     name: "Worship in twelve boxes",
     title: ["Worship ", "in twelve boxes"],
+    // How to read it, beside the title.
+    deck: ["Read left to right, 1 to 12.", "Each row goes from Israel, to Christ, to the church."],
     meta: ["ACTS 2:42", "GENESIS TO REVELATION"],
     levels: ["Outline", "Practice", "Heart", "All"],
     datesLabel: "VERSES",
@@ -458,7 +462,7 @@
           x += w + 6;
         });
       });
-      const y = top + r.y.story + 32;
+      const y = top + r.y.story + 34;
       (r.respond || []).forEach((d, k) => {
         const x = tileL(k) + 10;
         titled(T(base, "lead", x, y, d.verb), d.tip);

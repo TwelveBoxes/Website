@@ -590,8 +590,12 @@
 
   TwelveBoxes.draw({
     path: "church-history",
+    // Each box heading is set apart as a header, as on the Bible sheet (twelve.js, "headBand").
+    headBand: true,
     name: "Church history in twelve boxes",
     title: ["Church history ", "in twelve boxes"],
+    // How to read it, beside the title. Kept short, since the web address at the right is long.
+    deck: ["Read left to right, 1 to 12.", "The three columns repeat."],
     meta: ["AD 70 TO TODAY", "2,000 YEARS IN 12 BOXES"],
     storyLabel: "WRITINGS",
     // The doctrine shelf, on the second line of the story shelf, and the churches shelf on the

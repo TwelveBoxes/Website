@@ -92,7 +92,7 @@
   const ch = (name, tip) => ({ name, tip });
 
   // The margin label of the line that says how to respond, level with it.
-  const RESPOND = { text: "respond", dy: 184, tip: "How to take each truth to heart: what to do, or how to feel, in the New Testament's own words." };
+  const RESPOND = { text: "respond", dy: 188, tip: "How to take each truth to heart: what to do, or how to feel, in the New Testament's own words." };
 
   const COLS = [
     { word: "Faith", sub: "looks back", tip: "Faith rests on what Christ has already done: \"By grace you have been saved through faith\" (Ephesians 2:8 ESV). These boxes are for resting and giving thanks." },
@@ -105,8 +105,8 @@
       name: "Before|God",
       range: ["Romans 8", "you and God"],
       tip: "You and God. Romans 8 runs through this whole row: no condemnation (8:1), the Spirit who helps us pray (8:26), and the glory to come (8:18).",
-      rh: 272,
-      y: { high: 104, low: 118, dates: 142, story: 152, writ: 196 },
+      rh: 293,
+      y: { high: 104, low: 118, dates: 142, story: 154, writ: 202 },
       shelf: [RESPOND],
       titles: ["Forgiven and adopted", "Pray and trust", "Face to face"],
       titleTips: [
@@ -156,7 +156,7 @@
       ],
       heads: ["Grace and assurance", "Life with God", "Death and heaven"],
       listTop: 16,
-      pitch: 14.5,
+      pitch: 18,
       lists: [
         [
           item("Grace", "not your own doing", "Eph 2:8", "\"For by grace you have been saved through faith. And this is not your own doing; it is the gift of God\" (Ephesians 2:8 ESV)."),
@@ -184,8 +184,8 @@
       name: "The new|self",
       range: ["Colossians 3", "heart and body"],
       tip: "What God makes of a person in Christ: \"the new self, which is being renewed in knowledge after the image of its creator\" (Colossians 3:10 ESV). Colossians 3 runs through this row: you have been raised with Christ (3:1), put to death what is earthly (3:5), and when Christ appears you will appear with him in glory (3:4).",
-      rh: 272,
-      y: { high: 104, low: 118, dates: 142, story: 152, writ: 196 },
+      rh: 293,
+      y: { high: 104, low: 118, dates: 142, story: 154, writ: 202 },
       shelf: [RESPOND],
       titles: ["Born again", "Be holy", "Like him"],
       titleTips: [
@@ -235,7 +235,7 @@
       ],
       heads: ["Becoming a Christian", "The fight with sin", "Until then"],
       listTop: 16,
-      pitch: 14.5,
+      pitch: 18,
       lists: [
         [
           item("Repent", "and believe in the gospel", "Mk 1:15", "Jesus' first preaching: \"The time is fulfilled, and the kingdom of God is at hand; repent and believe in the gospel\" (Mark 1:15 ESV)."),
@@ -263,8 +263,8 @@
       name: "One|another",
       range: ["Ephesians 4", "church and home"],
       tip: "Life together, in the church and in the home. Ephesians 4 runs through this row: one body and one Spirit (4:4), be kind and forgive (4:32), and grow until we all reach \"the measure of the stature of the fullness of Christ\" (4:13 ESV).",
-      rh: 272,
-      y: { high: 104, low: 118, dates: 142, story: 152, writ: 196 },
+      rh: 293,
+      y: { high: 104, low: 118, dates: 142, story: 154, writ: 202 },
       shelf: [RESPOND],
       titles: ["One body", "Love one another", "The bride"],
       titleTips: [
@@ -314,7 +314,7 @@
       ],
       heads: ["Belonging", "Church and home", "The church to come"],
       listTop: 16,
-      pitch: 14.5,
+      pitch: 18,
       lists: [
         [
           item("Baptism", "into Christ", "Gal 3:27", "\"For as many of you as were baptized into Christ have put on Christ\" (Galatians 3:27 ESV)."),
@@ -342,8 +342,8 @@
       name: "In the|world",
       range: ["1 Peter", "exiles and neighbors"],
       tip: "Life among people who do not know Christ. 1 Peter, written to \"elect exiles\" (1:1 ESV), runs through this row: a people for God's own possession, sent to proclaim him (2:9), honorable conduct among unbelievers (2:12), and the glory to be revealed (4:13).",
-      rh: 272,
-      y: { high: 104, low: 118, dates: 142, story: 152, writ: 196 },
+      rh: 293,
+      y: { high: 104, low: 118, dates: 142, story: 154, writ: 202 },
       shelf: [RESPOND],
       titles: ["Sent", "Salt and light", "New creation"],
       titleTips: [
@@ -400,7 +400,7 @@
       ],
       heads: ["The message", "Daily life", "The last things"],
       listTop: 16,
-      pitch: 14.5,
+      pitch: 18,
       lists: [
         [
           item("The gospel", "Christ died for our sins", "1 Cor 15:3", "\"Christ died for our sins in accordance with the Scriptures, that he was buried, that he was raised on the third day\" (1 Corinthians 15:3-4 ESV)."),
@@ -439,6 +439,8 @@
 
   TwelveBoxes.draw({
     path: "teachings",
+    // Each box heading is set apart as a header, as on the Bible sheet (twelve.js, "headBand").
+    headBand: true,
     name: "New Testament teaching in twelve boxes",
     title: ["New Testament teaching ", "in twelve boxes"],
     meta: ["FAITH, LOVE AND HOPE", "MATTHEW TO REVELATION"],
@@ -461,7 +463,7 @@
           x += w + 6;
         });
       });
-      const y = top + r.y.story + 32;
+      const y = top + r.y.story + 34;
       (r.respond || []).forEach((d, k) => {
         const x = tileL(k) + 10;
         titled(T(base, "lead", x, y, d.verb), d.tip);

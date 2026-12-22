@@ -50,8 +50,8 @@
     <script src="assets/site.js"></script>
     <style>
       /* ---------------------------------------------------------------
-     The home page: a short introduction and the four sheets, each
-     with a print button. It uses the same type and colors as the sheets.
+     The home page: the Bible sheet with a short introduction, then the
+     other sheets, each with a print button. It uses the same type and colors as the sheets.
      --------------------------------------------------------------- */
       * {
         box-sizing: border-box;
@@ -77,8 +77,48 @@
 
       /* The introduction */
       .intro {
-        padding: 64px 0 44px;
-        max-width: 760px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+        gap: 56px;
+        align-items: center;
+        padding: 40px 0 60px;
+      }
+      .intro .actions {
+        margin-top: 28px;
+      }
+      .intro .btn {
+        --ink: var(--desk-ink);
+        --paper: var(--desk);
+        padding: 11px 20px;
+      }
+      .start {
+        margin: 20px 0 0;
+        font-family: var(--serif);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .start a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      /* The Bible sheet itself, on its own paper. */
+      .show {
+        display: block;
+        border-radius: 2px;
+        overflow: hidden;
+        box-shadow:
+          0 1px 2px rgb(0 0 0 / 0.1),
+          0 10px 24px rgb(0 0 0 / 0.1),
+          0 34px 70px rgb(0 0 0 / 0.16);
+        transition: transform 0.3s;
+      }
+      .show:hover {
+        transform: translateY(-3px);
+      }
+      .show img {
+        display: block;
+        width: 100%;
+        height: auto;
       }
       .kicker {
         margin: 0 0 18px;
@@ -95,12 +135,13 @@
         font-family: var(--display);
         font-weight: 500;
         font-variation-settings: "opsz" 16;
-        font-size: clamp(40px, 7vw, 72px);
+        font-size: clamp(40px, 6vw, 68px);
         line-height: 1.02;
         letter-spacing: -0.015em;
       }
       h1 i {
         font-style: italic;
+        display: block;
       }
       .lede {
         margin: 22px 0 0;
@@ -122,8 +163,8 @@
       }
       .sheet {
         display: grid;
-        grid-template-columns: 116px 1fr;
-        gap: 22px;
+        grid-template-columns: 148px 1fr;
+        gap: 24px;
         align-items: start;
         padding: 22px;
         border-radius: 3px;
@@ -138,6 +179,13 @@
         width: 100%;
         height: auto;
         display: block;
+      }
+      /* A finished sheet's card shows the sheet itself. The others keep the small drawing. */
+      .sheet img {
+        display: block;
+        width: 100%;
+        height: auto;
+        box-shadow: 0 0 0 1px rgb(127 127 127 / 0.25), 0 4px 12px rgb(0 0 0 / 0.1);
       }
       .sheet > div {
         min-width: 0;
@@ -478,15 +526,25 @@
         opacity: 0.8;
       }
 
+      /* On a narrow screen the sheet comes after the words and buttons. */
+      @media (max-width: 820px) {
+        .intro {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+        .show {
+          max-width: 480px;
+        }
+      }
       @media (max-width: 520px) {
         .intro {
-          padding: 40px 0 30px;
+          padding: 32px 0 40px;
         }
         .lede {
           font-size: 16px;
         }
         .sheet {
-          grid-template-columns: 78px 1fr;
+          grid-template-columns: 92px 1fr;
           gap: 16px;
           padding: 18px;
         }
@@ -529,14 +587,44 @@
   <body>
     <main>
       <section class="intro">
-        <p class="kicker">Printable one-page sheets</p>
-        <h1>The story of Scripture, <i>in twelve boxes</i></h1>
-        <p class="lede">
-          Each sheet draws part of the Bible, what it teaches, or the story of
-          the church after it, on a single page, in four rows with three
-          columns that repeat in every row. Print it filled to study, or blank
-          to fill in from memory.
-        </p>
+        <div class="pitch">
+          <p class="kicker">Free to print, copy and share</p>
+          <h1>The story of Scripture, <i>in twelve boxes</i></h1>
+          <p class="lede">
+            The whole Bible on one page, from creation to new creation, with
+            every book in its place. Read it left to right, print it, and learn
+            it well enough to draw it by hand.
+          </p>
+          <div class="actions">
+            <a class="btn solid" href="bible/">Open the Bible sheet</a>
+            <a
+              class="btn"
+              href="bible/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+              >Print</a
+            >
+            <a
+              class="btn"
+              href="bible/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+              >Print blank</a
+            >
+          </div>
+          <p class="start">
+            New to it?
+            <a href="bible/?print&amp;sheet=filled&amp;level=0&amp;ink=color"
+              >Print the outline</a
+            >
+            first: twelve titles and one line.
+          </p>
+        </div>
+        <!-- The real sheet, made with the other pictures by tools/make-share-images.sh. -->
+        <a class="show" href="bible/" aria-label="Open the Bible sheet">
+          <img
+            src="assets/pages/bible.webp"
+            width="1000"
+            height="1500"
+            alt="The Bible sheet: four rows of three boxes, with a gold, red and blue line running through them from Creation to the New Creation"
+          />
+        </a>
       </section>
 
       <h2 class="group-head">The story, in order</h2>
@@ -690,7 +778,13 @@
           </div>
         </li>
         <li class="sheet theme-church-history">
-          <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
+          <img
+            src="assets/pages/church-history.webp"
+            width="500"
+            height="750"
+            loading="lazy"
+            alt=""
+          />
           <div>
             <p class="meta">AD 70 to today &middot; 2,000 years</p>
             <h3><a href="church-history/">Church History</a></h3>
@@ -1028,7 +1122,13 @@
           </div>
         </li>
         <li class="sheet theme-teachings">
-          <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
+          <img
+            src="assets/pages/teachings.webp"
+            width="500"
+            height="750"
+            loading="lazy"
+            alt=""
+          />
           <div>
             <p class="meta">Matthew to Revelation &middot; 12 places</p>
             <h3><a href="teachings/">New Testament Teaching</a></h3>
@@ -1058,11 +1158,13 @@
           </div>
         </li>
         <li class="sheet theme-help">
-          <svg
-            class="mini roster"
-            viewBox="0 0 116 150"
-            aria-hidden="true"
-          ></svg>
+          <img
+            src="assets/pages/help.webp"
+            width="500"
+            height="750"
+            loading="lazy"
+            alt=""
+          />
           <div>
             <p class="meta">Psalm 46:1 &middot; 12 hard times</p>
             <h3><a href="help/">Help in Trouble</a></h3>
@@ -1092,7 +1194,13 @@
           </div>
         </li>
         <li class="sheet theme-worship">
-          <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
+          <img
+            src="assets/pages/worship.webp"
+            width="500"
+            height="750"
+            loading="lazy"
+            alt=""
+          />
           <div>
             <p class="meta">Acts 2:42 &middot; Genesis to Revelation</p>
             <h3><a href="worship/">Worship</a></h3>
@@ -1179,11 +1287,11 @@
           </p>
         </div>
         <div>
-          <h3>Four steps of detail</h3>
+          <h3>One step at a time</h3>
           <p>
-            Each sheet builds up in four steps, from the outline to every
-            detail. Choose one under Detail, in the View menu, and teach one
-            step at a time. A blank sheet can keep any earlier steps filled in.
+            Each sheet builds up in steps, from the outline to every detail.
+            Choose one under Detail, in the View menu, and teach one step at a
+            time. A blank sheet can keep any earlier steps filled in.
           </p>
         </div>
       </section>
@@ -1217,7 +1325,8 @@
         }
         if (!soon.length) return;
         const ready = make("ul", "sheets");
-        cards.filter((card) => !soon.includes(card)).forEach((card) => ready.append(card));
+        // The Bible sheet is shown at the top of the page, so it has no card here.
+        cards.filter((card) => !soon.includes(card)).forEach((card) => slugOf(card) === "bible" ? card.remove() : ready.append(card));
         const upcoming = make("ul", "upcoming");
         soon.forEach((card) => {
           const li = make("li");
@@ -1235,7 +1344,7 @@
         // The groups' headings and lists, now empty, give way to the two new sections.
         document.querySelectorAll("main > .group-head, main > ul.sheets").forEach((e) => e.remove());
         const intro = document.querySelector(".intro");
-        intro.after(make("h2", "group-head", "Ready to print"), ready,
+        intro.after(make("h2", "group-head", "More to print"), ready,
           make("h2", "group-head", "Coming soon"), upcoming);
       })();
 
