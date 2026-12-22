@@ -25,6 +25,11 @@
 //   squareBadges  the kinds of tag drawn with square corners, like ["seven"]
 //   headBand  true sets each box heading apart as a header: a faint band behind it and a rule
 //             across the whole box under it, in place of the short colored bar
+//   plain     true is the Bible sheet's quieter look: larger small type in three sizes, small labels
+//             in ordinary letters instead of spaced capitals, and two kinds of label only, a grey bar
+//             for a book and an outlined pill for a group of 3 or 12 (".plain" in sheet.css)
+//   opens     the level the sheet opens at, like "2", instead of All. The page then has a button
+//             between that level and All, and remembers its own level apart from the other sheets
 //   placed    books the page shows some other way, counted as placed by missingBooks()
 //   rowExtra  a function that draws what only this page has, called once per row after the
 //             shelves and before the big marks. It gets one object with: svg, r (the row),
@@ -59,14 +64,14 @@
 // ---------------------------------------------------------------
 (function () {
   const NS = "http://www.w3.org/2000/svg";
-  // Each sheet's version, printed in its masthead: year.month.day.number. Every sheet has its own,
-  // so a printed sheet only shows a new version when that sheet changed. They are kept here
+  // Each sheet's version, printed in its masthead: the date it last changed, year.month.day.
+  // Every sheet has its own, so a printed sheet only shows a new version when that sheet changed. They are kept here
   // together so they are easy to find.
   // RAISE A SHEET'S VERSION WHENEVER WHAT IT PRINTS CHANGES: its own data, or a change to this file
-  // or sheet.css that changes how that sheet looks. Set the date part to today, and the last part
-  // to the next number for that day (2026.11.30.1, 2026.11.30.2, then 2026.12.1.1 the next day).
+  // or sheet.css that changes how that sheet looks. Set it to today's date. An older entry still has
+  // a fourth part, a number for the day; leave that off when the sheet next changes.
   const VERSIONS = {
-    bible: "2026.12.22.1",
+    bible: "2026.12.22",
     history: "2026.12.1.1",
     gospels: "2026.12.21.1",
     church: "2026.12.21.1",
@@ -90,6 +95,10 @@
   const SITE = "twelveboxes.com";
   // The terms of use, printed small at the foot of every sheet.
   const USAGE = "FREE TO PRINT, COPY AND SHARE  ·  NOT FOR SALE  ·  © 2026 TWELVE BOXES";
+  // On a plain sheet ("plain") the small labels are in ordinary letters: these words, and "caps", which
+  // turns a label into capitals on every other sheet.
+  const PLAIN_USAGE = "Free to print, copy and share  ·  Not for sale  ·  © 2026 Twelve Boxes";
+  const caps = (cfg, s) => cfg.plain ? s : s.toUpperCase();
   // The credit for the Bible text, printed small at the foot of a sheet that quotes whole verses in
   // ESV wording: the roster sheets (their key verses). The other sheets quote only short phrases,
   // which need no credit. A poster's own verse has "(ESV)" after its reference instead.
@@ -119,7 +128,7 @@
   // The length of the short colored bar under each box's heading on a timeline sheet.
   const ACCENT = 56;
   // Shapes on a sheet have one of two kinds of corner: this small rounding (books, prophets' years,
-  // square tags and marks), or fully round ends (pills: poetry, kings, round tags). The boxes
+  // square tags and marks), or fully round ends (pills: round tags). The boxes
   // themselves keep square corners.
   const RADIUS = 2;
 
@@ -148,7 +157,10 @@
   // The drawing runs from PX to GX1. The page's view starts a little left of 0 (VX), so the space
   // left of PX and right of GX1 is the same on both sides.
   const VX = PX - (1000 - (GX1 - PX)) / 2;
-  const TOPG = 104, GAP = 18, HEAD = 48, BAR = 18, FOOT = 14;
+  const TOPG = 104, GAP = 18, HEAD = 48;
+  // The height of one lane of books, and the room for the line of small print at the foot. Both are
+  // a little more on a plain sheet, whose small type is larger.
+  const barOf = cfg => cfg.plain ? 19 : 18, footOf = cfg => cfg.plain ? 16 : 14;
   const tileL = k => GX0 + k * CW + (k ? GUT / 2 : 0);
   const tileR = k => GX0 + (k + 1) * CW - (k < 2 ? GUT / 2 : 0);
   const ROMAN = ["I", "II", "III", "IV"];
@@ -313,7 +325,8 @@
     const tools = html("div", { class: "sheet-tools" },
       html("button", { type: "button", class: "replay", title: "Draw the sheet again", "aria-label": "Replay the drawing" }, icon, html("span", { class: "label" }, "Replay")),
       // View and Print stay together at the right, and wrap together where the row is too narrow.
-      html("div", { class: "tools-end" }, viewMore, html("div", { class: "printing" }, print, printMore)));
+      // A sheet that opens at an earlier level has one button between that level and All ("morebtn").
+      html("div", { class: "tools-end" }, ...(cfg.opens ? [html("button", { type: "button", class: "morebtn" }, "Show everything")] : []), viewMore, html("div", { class: "printing" }, print, printMore)));
     const filled = svg({ id: "sheet", viewBox: "0 0 1000 1300", role: "img", "aria-label": cfg.label });
     const blank = svg({ id: "sheetBlank", class: "blank", viewBox: "0 0 1000 1300", role: "img", "aria-label": "The same grid with the words left out, to fill in from memory" });
     // With both sheets shown, the blank sheet comes first, so a stack of printed pairs has the sheet
@@ -402,7 +415,10 @@
         // Letter has three buttons, in the same style as a poster's two. Print and Save PDF both open
         // the print dialog, which prints every sheet shown; Save PDF is there so it is easy to find.
         // Save image saves one image for each sheet shown, so "Both" saves two, the blank sheet first.
-        info.textContent = LETTER.note;
+        // A plain sheet past its opening level is full, and its type small on letter paper, so say
+        // what reads better.
+        info.textContent = cfg.opens && +root.dataset.level > +cfg.opens
+          ? "This view is full, so its type is small on letter paper. It reads better on 11 × 17 or a poster. For letter, choose Story under View." : LETTER.note;
         how.textContent = LETTER_HOW;
         const print = () => { menu.open = false; window.print(); };
         const image = imageButton(true, async () => {
@@ -425,6 +441,10 @@
     // The pictures are drawn once the sheet is drawn and its height is known, and again on opening.
     setTimeout(thumbs, 0);
     menu.addEventListener("toggle", () => { if (menu.open) thumbs(); });
+    // The note under Letter depends on the level, so it is written again when the level changes.
+    if (cfg.opens) document.addEventListener("twelve:level", () => {
+      if (menu.querySelector('[data-paper="letter"]').getAttribute("aria-pressed") === "true") choose("letter");
+    });
     // The menu closes on a click outside it, or on Escape.
     document.addEventListener("click", e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
     document.addEventListener("keydown", e => {
@@ -624,14 +644,23 @@
   // A sheet opens in dark ink, which looks best on screen. The choices are saved under STORE; the
   // name changed when dark became the default, so choices saved before then are set aside once.
   const STORE = "twelve-boxes-choices";
-  function controls(blank) {
+  function controls(blank, cfg) {
     // The levels are the page's own: 1 to 4, or 0 to 4 on a page with five (shell, "level").
     const levels = [...document.querySelectorAll('.opts button[data-set="level"]')].map(b => b.dataset.val);
     const first = +levels[0];
     const CHOICES = { view: ["filled", "blank", "both"], ink: ["color", "black", "dark"], level: levels };
-    const settings = { view: "filled", ink: "dark", level: "4" };
+    // A page can open at a level of its own ("opens"). It then keeps its level under a name of its
+    // own (OWN), so choosing the story there does not change how much the other sheets show, and the
+    // level they share stays as it was ("shared").
+    const opens = cfg.opens || "4", OWN = cfg.opens ? STORE + "-" + cfg.path : null;
+    const settings = { view: "filled", ink: "dark", level: opens };
+    let shared;
     try {
       const saved = JSON.parse(localStorage.getItem(STORE) || "{}");
+      if (OWN) {
+        shared = saved.level;
+        saved.level = localStorage.getItem(OWN);
+      }
       for (const key in CHOICES) if (CHOICES[key].includes(saved[key])) settings[key] = saved[key];
     } catch (e) { /* nothing saved, or storage is blocked */ }
     // A link can ask for choices: ?sheet=filled|blank|both, ?ink=color|black|dark, ?level=1-4 (0-4), and
@@ -691,6 +720,13 @@
       if (kept.has(n)) kept.delete(n); else kept.add(n);
       keep();
     }));
+    // The button between the opening level and All.
+    const more = document.querySelector(".morebtn");
+    if (more) more.addEventListener("click", () => {
+      printLink = false;
+      settings.level = settings.level === "4" ? opens : "4";
+      applySettings();
+    });
     function applySettings() {
       for (const key in settings) document.documentElement.dataset[key] = settings[key];
       // Keep filled shows only past the page's first level (sheet.css, "keepable").
@@ -704,8 +740,13 @@
         const lvl = document.querySelector(`.opts button[data-set="level"][data-val="${settings.level}"]`);
         now.textContent = [lvl && lvl.textContent, { blank: "Blank", both: "Both" }[settings.view]].filter(Boolean).join(", ");
       }
-      if (!card && !posterView && !film && !printLink) try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch (e) { /* storage is blocked */ }
+      if (!card && !posterView && !film && !printLink) try {
+        localStorage.setItem(STORE, JSON.stringify(OWN ? { ...settings, level: shared } : settings));
+        if (OWN) localStorage.setItem(OWN, settings.level);
+      } catch (e) { /* storage is blocked */ }
       if (typeof resetState === "function") resetState();
+      if (more) more.textContent = settings.level === "4" ? "Show the story" : "Show everything";
+      document.dispatchEvent(new Event("twelve:level"));
     }
     document.querySelectorAll(".opts button[data-set]").forEach(btn => btn.addEventListener("click", () => {
       printLink = false;
@@ -715,7 +756,7 @@
     // Reset (the View menu): every choice back as a sheet first opens, nothing kept filled, and the
     // quiz answers shown on the blank sheet hidden again. It is greyed out while there is nothing
     // to reset.
-    const DEFAULTS = { view: "filled", ink: "dark", level: "4" };
+    const DEFAULTS = { view: "filled", ink: "dark", level: opens };
     const reset = document.querySelector(".viewreset");
     const resetState = () => {
       if (reset) reset.disabled = Object.keys(DEFAULTS).every(k => settings[k] === DEFAULTS[k]) && !kept.size && !blank.querySelector(".revealed");
@@ -735,7 +776,7 @@
   // The masthead and the column heads, the same on every sheet
   // ---------------------------------------------------------------
   function masthead(svg, cfg, mast, add, T, house) {
-    const H = svg.viewBox.baseVal.height;
+    const H = svg.viewBox.baseVal.height, FOOT = footOf(cfg), usage = cfg.plain ? PLAIN_USAGE : USAGE;
     // The title, the small lines beside it and the rule under them. A poster moves them up
     // ("mast-head", in sheet.css).
     const head = add(mast, "g", { class: "mast-head" });
@@ -755,16 +796,16 @@
     // The small lines at the top right, ending level with the title: what the sheet covers, then
     // the page's web address ("path"), so a printed copy says where to find it, then the version.
     // A poster keeps only what the sheet covers there, and gives the rest under the grid.
-    const where = [...(cfg.path ? [SITE + "/" + cfg.path] : []), "VERSION " + (cfg.version || VERSIONS[cfg.path] || "")];
+    const where = [...(cfg.path ? [SITE + "/" + cfg.path] : []), (cfg.plain ? "Version " : "VERSION ") + (cfg.version || VERSIONS[cfg.path] || "")];
     const metaLines = [...cfg.meta, ...where];
-    metaLines.forEach((line, n) => T(head, "mast-meta sheet-only", GX1, 49 - (metaLines.length - 1 - n) * 11.5, line));
+    metaLines.forEach((line, n) => T(head, "mast-meta sheet-only", GX1, 49 - (metaLines.length - 1 - n) * (cfg.plain ? 12.5 : 11.5), line));
     cfg.meta.forEach((line, n) => T(head, "mast-meta poster-only", GX1, 49 - (cfg.meta.length - 1 - n) * 11.5, line));
     add(head, "path", { class: "mast-rule", d: `M${PX} 63 H${GX1}` });
     // The foot of the sheet, under the last row: the credit for the Bible text on the left, where it
     // is needed (see ESV), and the terms of use on the right.
     const verses = cfg.layout === "roster";
     if (verses) T(mast, "mast-meta sheet-only", PX, H - 3.5, ESV, "start");
-    T(mast, "mast-meta sheet-only", GX1, H - 3.5, USAGE);
+    T(mast, "mast-meta sheet-only", GX1, H - 3.5, usage);
     // The foot of a poster, centered: the sheet's verse, if it has one, then one line with the web
     // address, the version and the terms of use, then the credit for the Bible text on a roster sheet.
     const CX = (PX + GX1) / 2;
@@ -772,10 +813,10 @@
     if (cfg.verse) {
       y += 30;
       const v = T(mast, "epigraph poster-only", CX, y, `"${cfg.verse.text}"`, "middle");
-      v.appendChild(el("tspan", { class: "epiref", dx: 12 }, cfg.verse.ref.toUpperCase() + " (ESV)"));
+      v.appendChild(el("tspan", { class: "epiref", dx: 12 }, caps(cfg, cfg.verse.ref) + " (ESV)"));
       y += 26;
     } else y += 22;
-    T(mast, "mast-meta poster-only", CX, y, [...where, USAGE].join("  ·  "), "middle");
+    T(mast, "mast-meta poster-only", CX, y, [...where, usage].join("  ·  "), "middle");
     if (verses) {
       y += 11.5;
       T(mast, "mast-meta poster-only", CX, y, ESV, "middle");
@@ -796,7 +837,8 @@
   // Drawing one sheet
   // ---------------------------------------------------------------
   function render(svg, cfg) {
-    const rows = cfg.rows, COLS = cfg.cols;
+    const rows = cfg.rows, COLS = cfg.cols, plain = !!cfg.plain, BAR = barOf(cfg), FOOT = footOf(cfg);
+    if (plain) svg.classList.add("plain");
     const rowTop = i => TOPG + rows.slice(0, i).reduce((sum, r) => sum + r.rh + GAP, 0);
     svg.setAttribute("viewBox", `${VX} 0 1000 ${rowTop(rows.length) - GAP + FOOT}`);
     const gid = svg.id + "-route";
@@ -960,9 +1002,8 @@
         }
         // The shelves' hairlines come with the books (level 3), so an earlier level has open boxes
         // to draw and write in, not empty shelves.
-        const rules = [r.y.story, r.y.writ];
-        if (r.y.kings) rules.push(r.y.kings);
-        if (r.spanRule) rules.push(laneTop(r.spanRule) - 1 - top);
+        // A plain sheet has one, between the story and the books.
+        const rules = plain ? [r.y.story] : [r.y.story, r.y.writ];
         const shelves = (dys, level) => {
           LV = level;
           add(base, "path", { class: "hair", d: dys.map(dy => `M${L + 0.5} ${top + dy} H${R - 0.5}`).join(" ") });
@@ -971,7 +1012,7 @@
         shelves(rules, 3);
         // Halfway between the middles of the last line above and the first line below,
         // in each box that has a second shelf. It comes with the lists (level 4).
-        if (ruleAt(k) != null) shelves([ruleY(k) - top], 4);
+        if (ruleAt(k) != null && !plain) shelves([ruleY(k) - top], 4);
       });
       // The return from the row above comes down the left edge of this row's first box, under this
       // row's frame. Its last stretch, from the top of the box to the line, is drawn again here,
@@ -999,14 +1040,13 @@
       if (cfg.testaments && cfg.testaments.row === i) {
         const tm = cfg.testaments, ty = top - GAP / 2;
         add(base, "path", { class: "testament-line", d: `M${PX} ${ty} H${GX0 - 9}` });
-        // A note's heading is the name as written, not in the sheet's capitals ("data-name").
-        titled(T(base, "testament", PX, ty - 3.5, tm.above.toUpperCase(), "start"), tm.aboveTip).setAttribute("data-name", tm.above);
-        titled(T(base, "testament", PX, ty + 9, tm.below.toUpperCase(), "start"), tm.belowTip).setAttribute("data-name", tm.below);
+        titled(T(base, "testament", PX, ty - 3.5, tm.above, "start"), tm.aboveTip).setAttribute("data-name", tm.above);
+        titled(T(base, "testament", PX, ty + 11.5, tm.below, "start"), tm.belowTip).setAttribute("data-name", tm.below);
       }
-      const plain = r.name.replace("|", " ");
+      const whole = r.name.replace("|", " ");
       const nameLines = r.word ? [] : r.name.includes("|") ? r.name.split("|")
-        : measure(svg, "row-name", plain) > GX0 - 9 - PX
-          ? [plain.slice(0, plain.lastIndexOf(" ")), plain.slice(plain.lastIndexOf(" ") + 1)] : [plain];
+        : measure(svg, "row-name", whole) > GX0 - 9 - PX
+          ? [whole.slice(0, whole.lastIndexOf(" ")), whole.slice(whole.lastIndexOf(" ") + 1)] : [whole];
       // A hover note for the row ("tip") goes on its name and its years. Without a name, the years
       // come up under the row's word.
       nameLines.forEach((part, n) => titled(T(base, "row-name", PX, top + 65 + n * 17, part), r.tip));
@@ -1024,15 +1064,15 @@
       // space between its letters. A label shows with the level of what it names ("level").
       LV = 2;
       if (cfg.lineLabel) T(base, "shelf-lab", GX0 - 9, h + cfg.lineLabel.dy, cfg.lineLabel.text);
-      if (hasDates) T(base, "shelf-lab", GX0 - 9, top + r.y.dates, cfg.datesLabel || "DATES");
-      if (r.places && r.places.length) T(base, "shelf-lab", GX0 - 9, top + r.y.place + 9, "PLACES");
+      if (hasDates) T(base, "shelf-lab", GX0 - 9, top + r.y.dates, cfg.datesLabel || caps(cfg, "Dates"));
+      if (r.places && r.places.length) T(base, "shelf-lab", GX0 - 9, top + r.y.place + 9, caps(cfg, "Places"));
       LV = 3;
-      const storyLab = cfg.storyLabel === undefined ? "STORY BOOKS" : cfg.storyLabel;
+      const storyLab = cfg.storyLabel === undefined ? caps(cfg, "Story books") : cfg.storyLabel;
       if (storyLab) T(base, "shelf-lab", GX0 - 9, top + r.y.story + 13, storyLab);
       // A label can be a quieter line under the one above it ("sub"): small, light italic, as written.
       (r.shelf || []).forEach(s => {
         LV = s.level || 3;
-        const cls = s.sub ? "shelf-lab shelf-sub" : "shelf-lab", text = s.sub ? s.text : s.text.toUpperCase();
+        const cls = s.sub ? "shelf-lab shelf-sub" : "shelf-lab", text = s.sub ? s.text : caps(cfg, s.text);
         const t = titled(T(base, cls, GX0 - 9, s.dy != null ? top + s.dy : s.lane != null ? laneTop(s.lane) + 10 : listY(s.line), text), s.tip);
         if (!s.sub && measure(svg, "shelf-lab", text) > GX0 - 9 - PX) t.classList.add("tight");
       });
@@ -1116,8 +1156,8 @@
       // ---- A kingdom that splits ("split") ----
       // A second line branches off at the very start of the row and ends with a bar at "end".
       // Its end date is written under the bar, and its length runs from the row's first date
-      // ("startDate") to it. Short dashed lines fan out after the bar when its people are
-      // scattered ("scatter"). The upper line is named above it and the lower line below it,
+      // ("startDate") to it. A few words after the bar can say what became of
+      // it ("scatter"). The upper line is named above it and the lower line below it,
       // which leaves room between the two lines for the row's first mark. The upper line can carry
       // its own events ("upper.events"): dots with their names above the line, like people on the
       // main line. Then the upper line's name and note move under it, and the line can sit higher
@@ -1140,10 +1180,8 @@
         titled(T(over, "side", sx, h + 17, sp.lower.name), sp.lower.tip);
         LV = 2;
         if (sp.scatter) {
-          LV = 4;
-          const fx = xe + 6;
-          add(over, "path", { class: "scatter", d: [-12, 0, 12].map(d => `M${fx} ${by + d * 0.15} L${fx + 44} ${by + d}`).join(" ") });
-          titled(T(over, "note", fx + 52, by + 2, sp.scatter.note, "start"), sp.scatter.tip);
+          // A few words after the bar, part of the story, with no dashed lines.
+          titled(T(over, "note", xe + 13, by + 4, sp.scatter.note, "start"), sp.scatter.tip);
           LV = 2;
         }
         titled(T(over, "note", sx + measure(svg, "side", sp.upper.name) + 1, uy, sp.upper.note), sp.upper.tip);
@@ -1163,49 +1201,31 @@
       }
 
       // ---- An exile and return ("exile") ----
-      // A thin line drops from each departure ("out") to a track under the dates, and rises again at
-      // each return ("back"). Drawn on the bottom layer, so the dates, which sit on the branches, cover
-      // it, and the dots cover the branch ends. A branch leaves the bottom of its dot (or the big mark's halo).
+      // The exile: a thin line drops from each deportation ("out") to a track under the dates and
+      // rises again at each return ("back"), with an arrow on each. The track carries the
+      // exile's own length ("note"), written inside the box of the return, clear of the gap between
+      // the boxes. The second length ("second") is a quieter line of its own under the track, from
+      // date to date, with its words after its end, so no words sit on another line or a frame.
       if (r.exile) {
         LV = 2;
-        const ex = r.exile, ty = top + r.y.dates + 13, rr = 6;
-        const bottomOf = x => r.marks.some(m => m.x === x) ? top + (r.y.high + r.y.low) / 2 + 11 : lineY(r, top, x) + 7;
+        const ex = r.exile, ty = top + r.y.dates + 15, rr = 5;
+        const bottomOf = x => r.marks.some(m => m.x === x) ? top + (r.y.high + r.y.low) / 2 + 11 : lineY(r, top, x) + 5;
         const xa = X(ex.out[0]), xb = X(ex.back[ex.back.length - 1]);
-        const d = [`M${xa + rr} ${ty} H${xb - rr}`];
+        const m = (tileL(2) + X(ex.back[0])) / 2, w = measure(svg, "dur", ex.note);
+        const d = [`M${xa + rr} ${ty} H${m - w / 2 - 4} M${m + w / 2 + 4} ${ty} H${xb - rr}`];
         ex.out.forEach(x => d.push(`M${X(x)} ${bottomOf(x)} V${ty - rr} Q${X(x)} ${ty} ${X(x) + rr} ${ty}`));
         ex.back.forEach(x => d.push(`M${X(x) - rr} ${ty} Q${X(x)} ${ty} ${X(x)} ${ty - rr} V${bottomOf(x)}`));
         add(base, "path", { class: "exile", stroke: routeStroke, d: d.join(" ") });
-        // An arrowhead on each branch: down on the way out, just above the track, and up on the
-        // way back, just under the dot.
-        const head = (x, tipY, dir) => `M${x} ${tipY} L${x - 3.2} ${tipY - 5.5 * dir} L${x + 3.2} ${tipY - 5.5 * dir} Z`;
-        const heads = ex.out.map(x => head(X(x), ty - rr + 0.5, 1)).concat(ex.back.map(x => head(X(x), bottomOf(x) + 3.5, -1)));
+        const head = (x, tipY, dir) => `M${x} ${tipY} L${x - 3} ${tipY - 5 * dir} L${x + 3} ${tipY - 5 * dir} Z`;
+        const heads = ex.out.map(x => head(X(x), ty - 1.5, 1)).concat(ex.back.map(x => head(X(x), bottomOf(x) + 1, -1)));
         add(base, "path", { class: "exile-head", fill: routeStroke, d: heads.join(" ") });
-        // The track's name sits on the track itself, between the last departure and the first return.
-        titled(T(base, "note", (X(ex.out[ex.out.length - 1]) + X(ex.back[0])) / 2, ty + 3.6, ex.note, "middle"), ex.tip);
-        // The lengths of the exile ("years"): spans stacked just under the row's mark between the
-        // boxes, each from "from" to "to" with a tick and an arrow at each end, its length written on
-        // it and its reference ("ref") just before its start. Where that mark's leader line crosses a
-        // span, the span breaks around it and the length sits in the longer part, which is the part
-        // under the mark's name for Jeremiah's 70 years.
-        (ex.years || []).forEach((sp, n) => {
+        titled(T(base, "dur exile-years", m, ty + 3.8, ex.note), ex.tip);
+        if (ex.second) {
           LV = 4;
-          const y = top + r.y.high - 40 + n * 12, x0 = X(sp.from), x1 = X(sp.to);
-          const lead = r.marks.find(m => m.x !== 110 && X(m.x) > x0 + 1 && X(m.x) < x1 - 1);
-          const xg = lead ? X(lead.x) : null;
-          const parts = [[sp.text, xg ? (xg - x0 >= x1 - xg ? (x0 + xg) / 2 : (xg + x1) / 2) : (x0 + x1) / 2]];
-          if (sp.ref) titled(T(base, "dur", x0 - 5, y + 3, sp.ref, "end"), sp.tip);
-          const gaps = parts.map(([text, cx]) => { const w = measure(svg, "dur", text); return [cx - w / 2 - 3, cx + w / 2 + 3]; });
-          if (xg) gaps.push([xg - 3, xg + 3]);
-          gaps.sort((a, c) => a[0] - c[0]);
-          const segs = [];
-          let at = x0 + 4;
-          gaps.forEach(([g0, g1]) => { if (g0 > at + 1) segs.push(`M${at} ${y} H${g0}`); at = Math.max(at, g1); });
-          if (x1 - 4 > at + 1) segs.push(`M${at} ${y} H${x1 - 4}`);
-          segs.push(`M${x0} ${y - 4} V${y + 4} M${x1} ${y - 4} V${y + 4}`);
-          add(base, "path", { class: "durline yearspan", d: segs.join(" ") });
-          add(base, "path", { class: "durhead yearspan", d: `M${x0 + 0.5} ${y} l4.5 -2.4 v4.8 Z M${x1 - 0.5} ${y} l-4.5 -2.4 v4.8 Z` });
-          parts.forEach(([text, cx]) => titled(T(base, "dur", cx, y + 3, text), sp.tip));
-        });
+          const y = ty + 13.5, x0 = X(ex.second.from), x1 = X(ex.second.to);
+          add(base, "path", { class: "durline", d: `M${x0} ${y} H${x1} M${x0} ${y - 4} V${y + 4} M${x1} ${y - 4} V${y + 4}` });
+          titled(T(base, "dur", x1 + 6, y + 3.8, ex.second.text, "start"), ex.second.tip);
+        }
       }
 
       // ---- The title shelf of each box ----
@@ -1229,20 +1249,24 @@
         } else {
           titled(T(over, "dwell", L + tx, top + 38, r.dwell[k]), (r.dwellTips || [])[k]);
         }
-        // A tag is rounded, or square cornered for the kinds the page lists in "squareBadges".
-        ((r.badges || [])[k] || []).forEach((bd, n) => {
+        // A tag is rounded, or square cornered for the kinds the page lists in "squareBadges". On a
+        // plain sheet every tag is the same outlined pill, level with the line under the title, and a
+        // second one goes above it.
+        const tags = (r.badges || [])[k] || [];
+        tags.forEach((bd, n) => {
           LV = 2;
-          const text = bd.t.toUpperCase(), w = measure(svg, "badgem", text) + 15;
-          const y = top + 21 + n * 18;
-          const g = titled(add(over, "g", { class: "badge " + bd.kind + " k" + (k + 1) }), bd.tip);
-          g.appendChild(el("rect", { x: R - 8 - w, y: y - 10.5, width: w, height: 15, rx: (cfg.squareBadges || []).includes(bd.kind) ? RADIUS : 7.5 }));
-          g.appendChild(el("text", { x: R - 8 - w + 7.5, y }, text));
+          const text = caps(cfg, bd.t), w = measure(svg, "badgem", text) + (plain ? 16 : 15);
+          const y = plain ? top + 37.6 - (tags.length - 1 - n) * 19 : top + 21 + n * 18;
+          const g = titled(add(over, "g", { class: "badge " + (plain ? "trio" : bd.kind) + " k" + (k + 1) }), bd.tip);
+          g.appendChild(el("rect", { x: R - 8 - w, y: y - (plain ? 11.6 : 10.5), width: w, height: plain ? 16 : 15, rx: (cfg.squareBadges || []).includes(bd.kind) ? RADIUS : plain ? 8 : 7.5 }));
+          g.appendChild(el("text", { x: R - 8 - w + (plain ? 8 : 7.5), y }, text));
         });
       });
 
       // ---- People and events on the line ----
       // A person or event is a small dot, or a numbered dot ("n") when it is one of a trio. It can
-      // carry a role above its name ("role"), a covenant ("cov") and a date under the line.
+      // carry a role above its name ("role", a detail unless "roleLevel" says otherwise),
+      // a covenant ("cov") and a date under the line.
       (r.people || []).forEach(p => {
         LV = 2;
         const x = X(p.x), py = lineY(r, top, p.x);
@@ -1273,7 +1297,7 @@
         // The date and the role share the person's hover note. A date can also sit a little apart
         // from its dot ("dateX"), where two dates are close. The role sits over the name.
         if (p.date) titled(T(base, "date", p.dateX != null ? X(p.dateX) : x, top + r.y.dates, p.date), p.tip);
-        LV = 4;
+        LV = p.roleLevel || 4;
         if (p.role) titled(T(over, "role", lx, ly - 25, p.role), p.tip);
       });
       // A caption is centered under its point, but moves left if it would run past its box.
@@ -1292,7 +1316,7 @@
         LV = d.foretold ? 4 : 2;
         const x = X(d.x), ly = lineY(r, top, d.x);
         if (d.tick) add(over, "path", { class: d.foretold ? "tick foretold" : "tick", d: `M${x} ${ly - 5.5} v11` });
-        if (d.label) titled(T(over, "person", x, ly - 12, d.label), d.tip);
+        if (d.label) titled(T(over, "person", d.labelX != null ? X(d.labelX) : x, ly - 12, d.label), d.tip);
         // A date at the very start of a row sits just inside the box, like the year under a mark.
         // A date can be written a little to one side of its tick ("textX"), to clear the next date.
         const dateX = d.textX != null ? X(d.textX) : d.x === 110 ? x + 3 : x;
@@ -1355,13 +1379,19 @@
       // too short for one dash is left out.
       const RUN = 11.5;
       (r.places || []).forEach(pl => {
-        const x0 = inL(pl.x0), x1 = inR(pl.x1), m = (x0 + x1) / 2, label = pl.label.toUpperCase();
+        const x0 = inL(pl.x0), x1 = inR(pl.x1), m = (x0 + x1) / 2, label = caps(cfg, pl.label);
         let cls = "place", w = measure(svg, cls, label);
         const tight = x1 - x0 > 120 && w > x1 - x0 - 50;
         if (tight) { cls = "place tight"; w = measure(svg, cls, label); }
         titled(T(base, cls, m, py + 9.5, label), pl.tip);
         const leftEnd = tight ? Math.min(x0 + 3 + RUN, m - w / 2 - 6) : m - w / 2 - 5;
         const rightStart = tight ? Math.max(x1 - 3 - RUN, m + w / 2 + 6) : m + w / 2 + 5;
+        // A plain sheet has no dashes, and a tick only where the place changes inside a box, since the
+        // box's frame marks the ends.
+        if (plain) {
+          [[pl.x0, x0], [pl.x1, x1]].forEach(([a, x]) => { if (![110, 370, 630, 890].includes(a)) placeTicks.add(x.toFixed(2)); });
+          return;
+        }
         if (leftEnd - (x0 + 3) >= 4) placeDashes.push(`M${x0 + 3} ${ply} H${leftEnd}`);
         if (x1 - 3 - rightStart >= 4) placeDashes.push(`M${rightStart} ${ply} H${x1 - 3}`);
         placeTicks.add(x0.toFixed(2)); placeTicks.add(x1.toFixed(2));
@@ -1378,13 +1408,13 @@
       // power's shares its tick.
       if (r.empires) {
         LV = 4;
-        const ey = top + 60, ex0 = X(r.empires.parts[0].x0), ex1 = GX1 - 4;
+        const ey = top + 61, ex0 = X(r.empires.parts[0].x0), ex1 = GX1 - 4;
         const ticks = [ex0, ...r.empires.parts.slice(1).map(p => X(p.x0)), ex1];
         const kings = r.empires.kings || [];
         const kingTicks = kings.map(k => X(k.x)).filter(x => !ticks.some(t => Math.abs(t - x) < 1));
         add(base, "path", { class: "empline", d: `M${ex0} ${ey} H${ex1} ` + ticks.map(x => `M${x} ${ey - 4} v8`).join(" ") + kingTicks.map(x => ` M${x} ${ey} v5`).join("") });
         r.empires.parts.forEach(p => {
-          titled(T(over, "emp", p.lx != null ? X(p.lx) : (X(p.x0) + X(p.x1)) / 2, ey + 3, p.label.toUpperCase()), p.labelTip || (p.note ? null : p.tip));
+          titled(T(over, "emp", p.lx != null ? X(p.lx) : (X(p.x0) + X(p.x1)) / 2, ey + 3, p.label), p.labelTip || (p.note ? null : p.tip));
           if (p.note) titled(T(over, "emp", X(p.nx), ey + 3, p.note.toUpperCase()), p.tip);
         });
         if (r.empires.rulers) titled(T(over, "rulers", X(r.empires.rulers.x), ey + 15, r.empires.rulers.text), r.empires.rulers.tip);
@@ -1392,12 +1422,29 @@
       }
 
       // ---- Books on the story shelf ----
-      // A grey bar is a book that carries the story, a dashed outline ("side") a book set in the
-      // same years, and a rounded outline ("poetry") one of the poetry books.
+      // A grey bar is a book that carries the story, and a dashed outline ("side") a book set in the
+      // same years.
       // Books are level 3, unless a bar says otherwise ("level").
+      // On a plain sheet every book is the same grey bar. One of a single year ("pin"), or of too few
+      // years for its name, is just wide enough for the name, centered on its years and kept inside
+      // its box ("chipAt").
+      const chipAt = (cx, w) => {
+        const k = [0, 1, 2].find(n => cx <= tileR(n) + GUT / 2 || n === 2);
+        const a = Math.max(tileL(k) + 5, Math.min(tileR(k) - 5 - w, cx - w / 2));
+        return [a, a + w];
+      };
       (r.bars || []).forEach(bar => {
         LV = bar.level || 3;
-        const g = titled(add(base, "g", { class: "book " + (bar.poetry ? "poetry" : bar.side ? "aside" : "bar") }), tip(bar));
+        if (plain) {
+          const by = top + r.y.story + 3 + bar.lane * BAR, need = measure(svg, "chip", bar.label) + 8;
+          let x0 = X(bar.pin != null ? bar.pin : bar.x0) + 2, x1 = X(bar.pin != null ? bar.pin : bar.x1) - 2;
+          if (x1 - x0 < need) [x0, x1] = chipAt((x0 + x1) / 2, need);
+          const g = titled(add(base, "g", { class: "book bar" }), tip(bar));
+          g.appendChild(el("rect", { x: x0, y: by, width: x1 - x0, height: 16, rx: RADIUS }));
+          g.appendChild(el("text", { x: (x0 + x1) / 2, y: by + 11.8 }, bar.label));
+          return;
+        }
+        const g = titled(add(base, "g", { class: "book " + (bar.side ? "aside" : "bar") }), tip(bar));
         // A book given at one time ("pin"), like Revelation in 95 AD: a diamond at its year, like a
         // prophet's, with its name just before it.
         if (bar.pin != null) {
@@ -1411,7 +1458,7 @@
         // there to its own bar, lying over the other book's bar: both tell those events, like the
         // ascension at the end of the Gospels and the start of Acts.
         if (bar.from != null) g.appendChild(el("rect", { class: "lead", x: X(bar.from) + 2, y: by, width: x0 - X(bar.from) + 2, height: 15, rx: RADIUS }));
-        g.appendChild(el("rect", { x: x0, y: by, width: x1 - x0, height: 15, rx: bar.poetry ? 7.5 : RADIUS }));
+        g.appendChild(el("rect", { x: x0, y: by, width: x1 - x0, height: 15, rx: RADIUS }));
         // A bar too short for its name ("out") has the name just past its end, joined to the bar by a
         // short line, like a king's.
         if (bar.out) {
@@ -1434,24 +1481,16 @@
       });
       // ---- Kings ("kings") ----
       // A shelf of its own between the story books and the prophets, from "y.kings" in the row's
-      // heights. Each king is a light rounded bar from the year his reign begins ("x0") to the year
-      // it ends ("x1"), with his name inside it. A bar too short for its name ("out") has the name
-      // just past its end, joined to the bar by a short line. Kings are details (level 4).
+      // heights. Each king is his name, in the middle of his reign ("x0" to "x1"), or a little to one
+      // side ("dx") where his reign is shorter than his name. Kings are details (level 4).
       if (r.kings) {
         LV = 4;
         const ky = top + r.y.kings + 2;
         r.kings.forEach(k => {
-          // A little room at each end, so one reign does not run into the next.
-          const x0 = X(k.x0) + 1.5, x1 = X(k.x1) - 1.5;
-          const g = titled(add(base, "g", { class: "reign" }), k.tip);
-          g.appendChild(el("rect", { x: x0, y: ky, width: x1 - x0, height: 12, rx: 6 }));
-          // A king who does what is right in the eyes of the LORD ("good") has a check mark before
-          // his name. It needs no key, because Judah's line says how many of its kings are good.
-          const check = k.good ? 10.5 : 0, w = check + measure(svg, "king", k.name);
-          const nx = k.out ? x1 + 15 : (x0 + x1) / 2 - w / 2;
-          if (k.out) add(base, "path", { class: "reign-lead", d: `M${x1} ${ky + 6} H${x1 + 12}` });
+          // The name alone, centered on his reign, with a check before a good king.
+          const check = k.good ? 10.5 : 0, w = check + measure(svg, "king", k.name), nx = (X(k.x0) + X(k.x1)) / 2 - w / 2 + (k.dx || 0);
           if (k.good) add(over, "path", { class: "good-check", d: `M${nx} ${ky + 6} l2.3 2.6 l4.4 -5.8` });
-          titled(T(over, "king", nx + check, ky + 9.2, k.name, "start"), k.tip);
+          titled(T(over, "king", nx + check, ky + 9.8, k.name, "start"), k.tip);
         });
       }
       // When the letters were written ("written"): a thin line under the story books with a mark for
@@ -1465,72 +1504,16 @@
 
       // ---- Prophets ("spans") ----
       LV = 3;
-      const laneLabels = [];
+      // A prophet's book is the same grey bar as any other book. With years ("at", "to") it
+      // is as long as they are; with one year ("pin") it is as wide as the name, at that year.
       (r.spans || []).forEach(grp => {
-        const sy = laneTop(grp.lane);
-        const textW = it => measure(svg, "pname", it.label) + (it.yr ? measure(svg, "pyr", it.yr) + 3 : 0);
-        const label = (g, x, it) => {
-          const t = el("text", { x, y: sy + 10.4 }, it.label);
-          if (it.yr) t.appendChild(el("tspan", { class: "pyr", dx: 3 }, it.yr));
-          g.appendChild(t);
-        };
-        // A prophet with one year: a diamond, then his name and year, with no box.
-        const point = (it, cx, textX) => {
-          const g = titled(add(base, "g", { class: "book span" }), tip(it));
-          g.appendChild(el("path", { class: "pin", d: `M${cx - 3.9} ${sy + 6.8} L${cx} ${sy + 2.9} L${cx + 3.9} ${sy + 6.8} L${cx} ${sy + 10.7} Z` }));
-          label(g, textX, it);
-        };
-        // A diamond can carry a line's label ("label", like "to Israel"), set just before its name,
-        // or just before the diamond when the name is on its right.
-        if (grp.pin != null) {
-          const it = grp.items[0], cx = X(grp.pin), textX = grp.side === "left" ? cx - 6 - textW(it) : cx + 6;
-          point(it, cx, textX);
-          if (grp.label) laneLabels.push({ node: titled(T(base, "bnote", (grp.side === "left" ? textX : cx - 4) - 9, sy + 10.4, grp.label), grp.labelTip), sy });
-          return;
-        }
-        // A prophet's bar runs from his first year ("at") to his last ("to") on the row's timeline,
-        // to scale, or, without "to", as far as his name and years need. A bar to scale that is too
-        // short for its name and years has them just past its end ("outside").
-        // When only the name fits, the name stays inside and the years go just past the end ("split").
-        const sized = grp.items.map(it => {
-          if (!grp.points && grp.to != null) {
-            const w = X(grp.to) - X(grp.at);
-            const outside = textW(it) + 7 > w;
-            return { it, w, outside, split: outside && measure(svg, "pname", it.label) + 7 <= w };
-          }
-          return { it, w: grp.points ? textW(it) + 10 : Math.max(textW(it) + 10, it.min || 0) };
-        });
-        const gapW = grp.points ? 13 : 4;
-        const total = sized.reduce((sum, z) => sum + z.w, 0) + gapW * (sized.length - 1);
-        let x = grp.align === "right" ? X(grp.at) - total : X(grp.at);
-        if (grp.label) laneLabels.push({ node: titled(T(base, "bnote", x - 5, sy + 10.4, grp.label), grp.labelTip), sy });
-        sized.forEach(z => {
-          if (grp.points) {
-            point(z.it, x + 4, x + 10);
-          } else {
-            const g = titled(add(base, "g", { class: "book span" }), tip(z.it));
-            // A darker bar at each end marks where his years start and stop.
-            g.appendChild(el("rect", { x, y: sy + 0.5, width: z.w, height: 13.5, rx: RADIUS }));
-            g.appendChild(el("path", { class: "span-end", d: `M${x} ${sy - 1} V${sy + 15.5} M${x + z.w} ${sy - 1} V${sy + 15.5}` }));
-            if (z.split) {
-              g.appendChild(el("text", { x: x + 5, y: sy + 10.4 }, z.it.label));
-              const t = el("text", { x: x + z.w + 5, y: sy + 10.4 });
-              t.appendChild(el("tspan", { class: "pyr" }, z.it.yr));
-              g.appendChild(t);
-            } else label(g, z.outside ? x + z.w + 5 : x + 5, z.it);
-          }
-          x += z.w + gapW;
-        });
-      });
-      // A lane's label ("label", like "in Israel") names only the prophets after it in its own lane
-      // and box. A thin frame goes around the label and those prophets, so the label is not read as
-      // naming everyone in the lane, and the next box's prophets in that lane are clearly outside it.
-      laneLabels.forEach(({ node, sy }) => {
-        const lb = node.getBBox(), k = [0, 1, 2].find(n => lb.x + lb.width / 2 <= tileR(n) + GUT / 2);
-        const named = [...base.querySelectorAll(":scope > g.book.span")].map(g => g.getBBox())
-          .filter(b => b.y < sy + 14 && b.y + b.height > sy && b.x + b.width / 2 >= tileL(k) && b.x + b.width / 2 <= tileR(k));
-        const x1 = Math.max(lb.x + lb.width, ...named.map(b => b.x + b.width)) + 4;
-        node.before(add(base, "rect", { class: "lane-frame", x: lb.x - 4, y: sy + 0.5, width: x1 - lb.x + 4, height: 13, rx: RADIUS }));
+        const sy = laneTop(grp.lane), it = grp.items[0], need = measure(svg, "chip", it.label) + 8;
+        let x0, x1;
+        if (grp.to != null) { x0 = X(grp.at) + 1; x1 = X(grp.to) - 1; if (x1 - x0 < need) x1 = x0 + need; }
+        else [x0, x1] = grp.side === "left" ? chipAt(X(grp.pin) - need / 2 + 4, need) : grp.side === "right" ? chipAt(X(grp.pin) + need / 2 - 2, need) : chipAt(X(grp.pin), need);
+        const g = titled(add(base, "g", { class: "book bar" }), it.when ? it.label + ". " + it.when : "");
+        g.appendChild(el("rect", { x: x0, y: sy, width: x1 - x0, height: 14, rx: RADIUS }));
+        g.appendChild(el("text", { x: (x0 + x1) / 2, y: sy + 10.9 }, it.label));
       });
 
       // ---- Lists on the bottom shelf ----
@@ -1540,15 +1523,30 @@
       // A box's list is a detail (level 4) unless the row gives its box another level ("listLevels"),
       // like 3 for a list of books.
       const listLevel = k => (r.listLevels || [])[k] || 4;
-      (r.heads || []).forEach((text, k) => { LV = listLevel(k); if (text) T(base, "legend", tileL(k) + 10, top + r.y.writ + 2.7, text.toUpperCase(), "start"); });
+      // On a plain sheet a heading has its column's color, since no line sets it apart.
+      const legend = k => plain ? "legend k" + (k + 1) : "legend";
+      (r.heads || []).forEach((text, k) => { LV = listLevel(k); if (text) T(base, legend(k), tileL(k) + 10, top + r.y.writ + 2.7, text.toUpperCase(), "start"); });
       [0, 1, 2].forEach(k => {
         const text = Array.isArray(r.ruleHead) ? r.ruleHead[k] : (ruleAt(k) != null ? r.ruleHead : null);
-        if (text && ruleAt(k) != null) { LV = listLevel(k); T(base, "legend", tileL(k) + 10, ruleY(k) + 2.7, text.toUpperCase(), "start"); }
+        if (text && ruleAt(k) != null) { LV = listLevel(k); T(base, legend(k), tileL(k) + 10, ruleY(k) + 2.7, text.toUpperCase(), "start"); }
       });
       (r.lists || []).forEach((box, k) => {
         LV = listLevel(k);
         const bx = tileL(k);
-        const marked = box.some(line => line.mark);
+        const marked = box.some(line => line.mark || line.dot != null);
+        // A list in order of time ("dot" on its lines) runs down a thin line in the column's
+        // color, with a dot for each group. A numbered dot is the same number as on the line above,
+        // like the letters Paul wrote on his three journeys.
+        const dots = box.map((line, n) => ({ dot: line.dot, y: listY(n, k) - 3.8, tip: line.noteTip || (line.books && line.books[0] ? tip(line.books[0]) : "") })).filter(d => d.dot != null);
+        if (dots.length) {
+          add(base, "path", { class: "listline k" + (k + 1), d: `M${bx + 17} ${dots[0].y} V${dots[dots.length - 1].y}` });
+          dots.forEach(d => {
+            if (!d.dot) { titled(add(base, "circle", { class: "station", cx: bx + 17, cy: d.y, r: 3.2 }), d.tip); return; }
+            const g = titled(add(base, "g", { class: "ndot" }), d.tip);
+            g.appendChild(el("circle", { cx: bx + 17, cy: d.y, r: 5.7 }));
+            g.appendChild(el("text", { x: bx + 17, y: d.y + 3.8 }, String(d.dot)));
+          });
+        }
         box.forEach((line, n) => {
           // A line can sit a little lower than its place ("drop"), to clear marks on the line above.
           const y = listY(n, k) + (line.drop || 0);
@@ -1570,9 +1568,9 @@
           if (line.chips) {
             let cx = bx + 10;
             line.books.forEach(item => {
-              const w = measure(svg, line.poetry ? "poem" : "chip", item.label) + (line.poetry ? 18 : 14);
-              const g = titled(add(base, "g", { class: "book " + (line.poetry ? "poetry" : "bar") }), tip(item));
-              g.appendChild(el("rect", { x: cx, y: y - 10, width: w, height: 13.5, rx: line.poetry ? 6.75 : RADIUS }));
+              const w = measure(svg, "chip", item.label) + 10;
+              const g = titled(add(base, "g", { class: "book bar" }), tip(item));
+              g.appendChild(el("rect", { x: cx, y: y - 11.3, width: w, height: 15, rx: RADIUS }));
               g.appendChild(el("text", { x: cx + w / 2, y }, item.label));
               cx += w + 5;
             });
@@ -1584,7 +1582,7 @@
           // shares the hover note of what it marks.
           const lineTip = line.noteTip || (line.books[0] && tip(line.books[0]));
           if (line.mark) wmark(base, bx + 15, y - 3.4, { t: line.mark, paul: true, tip: lineTip });
-          let x = bx + (marked ? 27 : 10);
+          let x = bx + (dots.length ? 28 : marked ? 27 : 10);
           line.books.forEach((item, j) => {
             if (item.mk) { wmark(base, x + 7, y - 3.4, { t: item.mk, tip: tip(item) }); x += 18; }
             const text = item.label + ((j === line.books.length - 1 && !line.cont) ? "" : ",");
@@ -1673,9 +1671,10 @@
       // The key starts at the boxes' left edge, as the terms of use on the right end at their
       // right edge, so the foot line is as wide as the boxes above it.
       let kx = GX0;
-      // The words are set in capitals, and the note's heading keeps them as written ("data-name").
+      // The words are set in capitals, unless the sheet is plain, and the note's heading keeps them
+      // as written ("data-name").
       keyed.forEach(([kind, draw, name, note]) => {
-        const text = name.toUpperCase();
+        const text = caps(cfg, name);
         draw(key, kx + 3, fy - 3.4);
         titled(T(key, "mast-meta", kx + 11, fy, text, "start"), note).setAttribute("data-name", name);
         kx += 11 + measure(svg, "mast-meta", text) + 20;
@@ -1820,7 +1819,7 @@
     // puts more of its extra between them.
     // A roomy sheet ("roomy") sets each reference on its own line under its answer (REFLINE), and
     // the key's words under the key's name (KEYTOP), so both can use the whole width of the box.
-    const roomy = !!cfg.roomy, n = cfg.fields.length;
+    const roomy = !!cfg.roomy, n = cfg.fields.length, FOOT = footOf(cfg);
     if (roomy) svg.classList.add("roomy");
     const SHELF = roomy ? 64 : 60, KEYLINE = roomy ? 18 : 15, REFLINE = roomy ? 14 : 0, KEYTOP = roomy ? 21 : 0;
     const factPitch = PITCH + REFLINE, keyH = roomy ? KEYTOP + KEYLINE + 14 : 2 * KEYLINE + 12;
@@ -2053,7 +2052,7 @@
       if (firstLevel(cfg) === 0) { fiveLevels(filled); fiveLevels(blank); }
       blank.querySelectorAll("title").forEach(t => t.remove());
       slots(blank);
-      controls(blank);
+      controls(blank, cfg);
       document.documentElement.classList.remove("drawing");
       // site.js waits for this before it prints from a link (?print).
       document.dispatchEvent(new Event("twelve:drawn"));

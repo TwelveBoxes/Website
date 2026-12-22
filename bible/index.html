@@ -26,8 +26,9 @@
 <link rel="stylesheet" href="../assets/sheet.css">
 <script src="../assets/site.js"></script>
 <style>
-  /* The Bible sheet is taller than the others, so it prints a little narrower to fit one page. */
-  :root { --print-width: 7.65in; }
+  /* The Bible sheet is taller than the others, so it prints a little narrower to fit one page. At
+     this width its smallest type prints at 6 points. */
+  :root { --print-width: 7.6in; --print-top: 0.26in; }
 </style>
 </head>
 <body>
@@ -44,7 +45,7 @@
       <li><b>Way</b><span>Word · Atonement · You will be my witnesses</span></li>
     </ol>
     <p>The phrase echoes two verses. Moses tells Israel to “remember the whole way that the LORD your God has led you” (Deuteronomy 8:2 ESV). Jesus says, “I am the way, and the truth, and the life. No one comes to the Father except through me” (John 14:6 ESV).</p>
-    <p>To learn it a level at a time, open View and step through Detail. Outline has the four words and the twelve titles. Turning points adds the eight big names: Creation, Abraham, Moses, David, Split, Exile, Jesus and Pentecost. In each row, the first box's title leads to its first name (Garden to Creation) and the third box's title to its second (Descendants to Abraham). Story, Books and All fill in the rest.</p>
+    <p>To learn it a level at a time, open View and step through Detail. Outline has the four words and the twelve titles. Turning points adds the eight big names: Creation, Abraham, Moses, David, Split, Exile, Jesus and Pentecost. In each row, the first box's title leads to its first name (Garden to Creation) and the third box's title to its second (Descendants to Abraham). Story, where the sheet opens, adds the people, events, dates and places. Books and All fill in the rest.</p>
     <p>Print it on letter paper at 100% scale, filled to study or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
     <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
   </div>
@@ -72,8 +73,8 @@
       // and 215 years from Abraham's call to Jacob's move to Egypt (Genesis 12:4; 21:5; 25:26; 47:9).
       range: ["2091-1876 BC", "215 years,", "Abraham to Egypt"],
       tip: "Creation, the fall, the flood and Babel (Genesis 1 to 11), then one family: from Abraham's call in 2091 BC to Jacob's family going down to Egypt in 1876 BC (Genesis 12 to 50).",
-      rh: 270,
-      y: { high: 104, low: 118, dates: 142, place: 151, story: 168, writ: 212 },
+      rh: 271,
+      y: { high: 104, low: 118, dates: 142, place: 151, story: 168, writ: 218 },
       // Each box names its own bottom shelf, so each can hold what belongs to it.
       shelf: [],
       // Points ahead to Jesus: a small cross after a person, event or thing the New Testament says
@@ -86,7 +87,7 @@
         { at: "Isaac", name: "Isaac offered", tip: "God tells Abraham to offer \"your only son Isaac, whom you love\" (Genesis 22:2 ESV), and then provides a ram in his place. Abraham receives Isaac back from the dead, \"figuratively speaking\" (Hebrews 11:17-19 ESV). God \"did not spare his own Son\" (Romans 8:32 ESV)." }
       ],
       heads: ["The 7 days of creation", "Noah's 3 sons and their nations", "Israel's 12 sons"],
-      listTop: 15,
+      listTop: 16,
       pitch: 14,
       badges: [null, [{ t: "3 sons of Noah", kind: "trio", tip: "Noah's three sons, Shem, Ham and Japheth. The nations come from them (Genesis 10)." }], [
         { t: "3 patriarchs", kind: "trio", tip: "Abraham, Isaac and Jacob, the fathers God makes his covenant with. He calls himself the God of Abraham, the God of Isaac, and the God of Jacob (Exodus 3:6 ESV)." },
@@ -174,7 +175,7 @@
       bars: [
         { x0: 110, x1: 890, lane: 0, ...b("Genesis", "The beginning: creation, the fall and the flood, then God's promise to Abraham, carried on through Isaac, Jacob and Joseph, who ends in Egypt.") },
         // Job is set in the time of the patriarchs, so it sits under Genesis as a book of the same years.
-        { x0: 732, x1: 768, lane: 1, poetry: true, ...b("Job", "The first of the five poetry books. It is set in the time of the patriarchs. The date it was written is unknown.") }
+        { x0: 732, x1: 768, lane: 1, ...b("Job", "The first of the five poetry books. It is set in the time of the patriarchs. The date it was written is unknown.") }
       ],
       // Box 1: the days in two columns, so each day of forming (1 to 3) sits beside the day that
       // fills it (4 to 6): light and the lights, sky and seas and what flies and swims, land and
@@ -218,14 +219,14 @@
       name: "A nation",
       range: ["1446-931 BC", "~500 years"],
       tip: "From the exodus in 1446 BC to Solomon's death in 931 BC: Israel becomes a nation, with God's law, the land he promised, and a king.",
-      rh: 259,
-      y: { high: 104, low: 118, dates: 142, place: 151, story: 168, writ: 212 },
+      rh: 262,
+      y: { high: 104, low: 118, dates: 142, place: 151, story: 168, writ: 219 },
       shelf: [],
       // Finds outside the Bible: a small spade after the name a find confirms (twelve.js, "finds").
       // The sheet's twelve finds are spread over rows II to IV. Earlier times left few named records.
       // Pictures of Jesus (see row I).
       pictures: [
-        { at: "Moses", name: "A prophet like Moses", tip: "Moses promises, \"The LORD your God will raise up for you a prophet like me\" (Deuteronomy 18:15 ESV). Peter says Jesus is that prophet (Acts 3:20-22), and Hebrews says Jesus is worthy of more glory than Moses (Hebrews 3:3)." },
+        { at: "Moses", dx: -2, name: "A prophet like Moses", tip: "Moses promises, \"The LORD your God will raise up for you a prophet like me\" (Deuteronomy 18:15 ESV). Peter says Jesus is that prophet (Acts 3:20-22), and Hebrews says Jesus is worthy of more glory than Moses (Hebrews 3:3)." },
         { at: "Exodus", name: "The Passover lamb", tip: "At the last plague, the blood of a lamb without blemish on the doorposts saves Israel's firstborn (Exodus 12:5-13). \"Christ, our Passover lamb, has been sacrificed\" (1 Corinthians 5:7 ESV), and none of his bones is broken, like the Passover lamb's (John 19:36; Exodus 12:46)." },
         { at: "40 years", before: true, count: 3, name: "Manna, the rock and the bronze serpent", tip: "In the wilderness God feeds Israel with manna, and Jesus says, \"I am the bread of life\" (John 6:31-35 ESV). Water comes from the rock, \"and the Rock was Christ\" (1 Corinthians 10:4 ESV). Bitten people look at a bronze serpent on a pole and live, and \"so must the Son of Man be lifted up\" (John 3:14 ESV; Numbers 21:8-9)." },
         { at: "Tabernacle", name: "The tabernacle", tip: "God dwells among his people in the tabernacle. \"The Word became flesh and dwelt among us\" (John 1:14 ESV), and the word for \"dwelt\" means he pitched his tent. Christ enters \"the greater and more perfect tent\" with his own blood (Hebrews 9:11-12 ESV)." },
@@ -238,7 +239,7 @@
       heads: ["Joshua's conquest, in order", "The 12 judges", "Poetry books"],
       // The poetry books are books (level 3). The cities and the judges are details.
       listLevels: [4, 4, 3],
-      // A little more room under the headings than row I, because the poetry pills are taller than text.
+      // A little more room under the headings than a list of words needs, for the poetry books' bars.
       listTop: 18,
       pitch: 16,
       badges: [
@@ -282,18 +283,18 @@
         //   great-grandfather (Ruth 4:21-22).
         //   Box 6: to scale, 1010 BC at 630 and 931 BC at 886, about 3.24 per year.
         // The plagues and the sea come between Egypt and Sinai, all in 1446 BC.
-        { x: 150, name: "10 plagues", tip: "God sends ten plagues on Egypt. The last strikes the firstborn, and Israel keeps the first Passover (Exodus 7 to 12)." },
+        { x: 150, labelX: 144, name: "10 plagues", tip: "God sends ten plagues on Egypt. The last strikes the firstborn, and Israel keeps the first Passover (Exodus 7 to 12)." },
         { x: 192, name: "Red Sea", tip: "God drives the sea back, and Israel crosses on dry ground. The sea returns over Pharaoh's army (Exodus 14:21-28)." },
-        { x: 235, name: "Sinai", cov: "Mosaic covenant", tip: "Israel camps at Mount Sinai, and God gives the law there (Exodus 19 to Numbers 10).",
+        { x: 235, labelX: 238, name: "Sinai", cov: "Mosaic covenant", tip: "Israel camps at Mount Sinai, and God gives the law there (Exodus 19 to Numbers 10).",
           covTip: "At Sinai God makes Israel his treasured possession and gives his law, and the people say, \"All that the LORD has spoken we will do\" (Exodus 19:5-8; 24:7-8 ESV)." },
-        { x: 282, name: "40 years", tip: "Israel refuses to go into the land, so they wander 40 years in the wilderness (Numbers 14:33-34)." },
-        { x: 322, name: "Joshua", date: "1406", tip: "Joshua leads Israel across the Jordan into Canaan in 1406 BC (Joshua 3 to 4)." },
+        { x: 282, labelX: 283, name: "40 years", tip: "Israel refuses to go into the land, so they wander 40 years in the wilderness (Numbers 14:33-34)." },
+        { x: 322, labelX: 328, name: "Joshua", date: "1406", tip: "Joshua leads Israel across the Jordan into Canaan in 1406 BC (Joshua 3 to 4)." },
         { x: 402, name: "Deborah", tip: "A prophetess who judges Israel. With Barak she defeats Sisera (Judges 4 to 5)." },
         { x: 455, name: "Gideon", tip: "God gives Gideon victory over Midian with only 300 men (Judges 7)." },
         { x: 508, name: "Samson", tip: "A Nazirite of great strength, the last judge in the book of Judges, who fights the Philistines. Betrayed by Delilah, he dies bringing down the temple of Dagon on them (Judges 13 to 16)." },
         { x: 556, name: "Saul", date: "1050", n: 1, role: "first king", tip: "Saul is Israel's first king, 1050 to 1010 BC. Samuel, the last judge, anoints him (1 Samuel 10:1)." },
-        { x: 795.3, labelX: 798.5, name: "Temple", tip: "Solomon begins the temple in 966 BC, 480 years after the exodus (1 Kings 6:1), and finishes it seven years later, in 959 BC (1 Kings 6:38)." },
-        { x: 690, name: "Ark to Jerusalem", tip: "David takes Jerusalem and makes it his capital, the city of David (2 Samuel 5:6-9). Then he brings the ark of God up to it with rejoicing (2 Samuel 6:12-15)." },
+        { x: 795.3, labelX: 806, name: "Temple", tip: "Solomon begins the temple in 966 BC, 480 years after the exodus (1 Kings 6:1), and finishes it seven years later, in 959 BC (1 Kings 6:38)." },
+        { x: 690, labelX: 687, name: "Ark to Jerusalem", tip: "David takes Jerusalem and makes it his capital, the city of David (2 Samuel 5:6-9). Then he brings the ark of God up to it with rejoicing (2 Samuel 6:12-15)." },
         { x: 760, name: "Solomon", date: "970", n: 3, tip: "Solomon reigns 970 to 931 BC. He begins the temple in his fourth year, 966 BC, which 1 Kings 6:1 says is 480 years after the exodus. The Old Testament dates on this page are counted back from that verse." }
       ],
       dates: [
@@ -318,7 +319,7 @@
         { x0: 110, x1: 160, label: "Egypt", tip: "Israel is made to serve as slaves in Egypt until the exodus (Exodus 1:13-14)." },
         { x0: 160, x1: 212, label: "Red Sea", tip: "God parts the sea, and Israel crosses on dry ground (Exodus 14:21-22)." },
         { x0: 212, x1: 258, label: "Sinai", tip: "Israel camps at Mount Sinai, where God gives the law (Exodus 19:1-2)." },
-        { x0: 258, x1: 322, label: "wilderness", tip: "The wilderness where Israel wanders 40 years (Numbers 14:33)." },
+        { x0: 258, x1: 322, label: "Wilderness", tip: "The wilderness where Israel wanders 40 years (Numbers 14:33)." },
         { x0: 322, x1: 630, label: "Canaan", tip: "The land God promised, taken under Joshua and shared among the tribes (Joshua 21:43)." },
         { x0: 630, x1: 890, label: "Jerusalem", tip: "David takes Jerusalem and makes it the city of David (2 Samuel 5:6-9)." }
       ],
@@ -332,11 +333,11 @@
         { x0: 760, x1: 890, lane: 0, ...b("1 Kings 1-11", "Solomon's reign, 970 to 931 BC.", ["1 Kings"]) },
         // Leviticus is given at Sinai, so it sits under Sinai. Deuteronomy ends where Israel crosses
         // into the land in 1406 (322). Ruth is after Gideon (see the note on box 5 above).
-        { x0: 212, x1: 258, lane: 1, side: true, ...b("Leviticus", "Laws given at Sinai for the sacrifices, the priests and the feasts. \"You shall be holy, for I the LORD your God am holy\" (Leviticus 19:2 ESV).") },
-        { x0: 258, x1: 322, lane: 1, side: true, ...b("Deuteronomy", "Moses repeats the law at the end of the 40 years, before Israel enters the land.") },
-        { x0: 466, x1: 500, lane: 1, side: true, ...b("Ruth", "Set in the days of the judges. Boaz is the great-grandfather of David (Ruth 4:21-22).") },
-        { x0: 630, x1: 760, lane: 1, side: true, ...b("1 Chronicles", "Retells David's reign, with his care for the ark and his plans for the temple and its worship.") },
-        { x0: 760, x1: 890, lane: 1, side: true, ...b("2 Chronicles 1-9", "Retells Solomon's reign and the building of the temple, which the glory of the LORD fills (2 Chronicles 7:1).", ["2 Chronicles"]) }
+        { x0: 212, x1: 258, lane: 1, ...b("Leviticus", "Laws given at Sinai for the sacrifices, the priests and the feasts. \"You shall be holy, for I the LORD your God am holy\" (Leviticus 19:2 ESV).") },
+        { x0: 258, x1: 322, lane: 1, ...b("Deuteronomy", "Moses repeats the law at the end of the 40 years, before Israel enters the land.") },
+        { x0: 466, x1: 500, lane: 1, ...b("Ruth", "Set in the days of the judges. Boaz is the great-grandfather of David (Ruth 4:21-22).") },
+        { x0: 630, x1: 760, lane: 1, ...b("1 Chronicles", "Retells David's reign, with his care for the ark and his plans for the temple and its worship.") },
+        { x0: 760, x1: 890, lane: 1, ...b("2 Chronicles 1-9", "Retells Solomon's reign and the building of the temple, which the glory of the LORD fills (2 Chronicles 7:1).", ["2 Chronicles"]) }
       ],
       lists: [
         // Box 4: the cities Joshua takes, in order. Jericho and Ai in the center of the land
@@ -377,13 +378,13 @@
           ], note: "Judges 3-16", noteTip: "The twelve judges are named in Judges 3 to 16. Eli and Samuel judge Israel after them (1 Samuel 4:18; 7:15)." }
         ],
         [
-          // The poetry books are small book boxes ("chips") in the poetry style, the same as Job in row I.
-          { chips: true, poetry: true, books: [
+          // The poetry books are small bars, each as wide as its name ("chips"), like every other book.
+          { chips: true, books: [
             b("Psalms", "Israel's 150 songs and prayers, of praise, lament and trust. About half are titled as David's."),
             b("Proverbs", "Wise sayings, mostly Solomon's. \"The fear of the LORD is the beginning of knowledge\" (Proverbs 1:1, 7 ESV)."),
             b("Ecclesiastes", "The Preacher looks for meaning under the sun and finds all of it vanity, and ends: fear God and keep his commandments (Ecclesiastes 1:2; 12:13). Traditionally Solomon's.")
           ] },
-          { chips: true, poetry: true, books: [b("Song of Solomon", "A song of love between a bride and her beloved. It is titled as Solomon's (Song of Solomon 1:1).")] }
+          { chips: true, books: [b("Song of Solomon", "A song of love between a bride and her beloved. It is titled as Solomon's (Song of Solomon 1:1).")] }
         ]
       ]
     },
@@ -395,7 +396,7 @@
       // Its line ends with a bar in the gap between boxes 7 and 8, where Assyria's line starts, because
       // Assyria takes the northern kingdom in 722. The length of Israel's kingdom runs from the Split
       // mark's 931 to 722. After 722 the northern tribes are carried off and scattered, and never
-      // return as a nation, so short dashed lines fan out from the end of Israel's line into box 8.
+      // return as a nation. A few words after the bar say so.
       split: {
         end: 370, startDate: "931", endDate: "722", length: "210 years",
         endTip: "Assyria takes Samaria in 722 BC and carries Israel away (2 Kings 17:6).",
@@ -406,40 +407,40 @@
         // Jeroboam II 793. Elisha (about 848) is too close to Jehu for his own dot, so he is in
         // Jehu's hover note.
         rise: 59,
-        upper: { name: "Israel", note: ": Jeroboam, 1st of 19 kings, 0 good",
-          tip: "Israel, the ten northern tribes, has 19 kings, and none of them does what is right in the eyes of the LORD. Assyria takes it in 722 BC (2 Kings 17:6-8).",
+        upper: { name: "Israel", note: ": 19 kings, none good",
+          tip: "Israel, the ten northern tribes, starts with Jeroboam. It has 19 kings, and none of them does what is right in the eyes of the LORD. Assyria takes it in 722 BC (2 Kings 17:6-8).",
           events: [
             // Its name sits a little left of its dot, to keep a clear gap before "Jehu".
             { x: 180.9, labelX: 177, name: "Ahab, Elijah", tip: "Ahab reigns 874 to 853 BC. With his wife Jezebel he serves Baal and builds him a temple in Samaria (1 Kings 16:29-33). Elijah stands against them, and on Mount Carmel the LORD answers by fire (1 Kings 18:20-39)." },
             { x: 222, name: "Jehu", tip: "In 841 BC Elisha sends a prophet to anoint Jehu king (2 Kings 9:1-3). Jehu kills Joram of Israel, Ahaziah of Judah and Jezebel, and wipes out Ahab's house and the worship of Baal in Israel (2 Kings 9-10). With Ahaziah dead, his mother Athaliah takes Judah's throne the same year (2 Kings 11:1)." },
             { x: 281.7, name: "Jeroboam II", tip: "Jeroboam II reigns 793 to 753 BC, longer than any other king of Israel. He wins back Israel's borders, as Jonah had said (2 Kings 14:23-25). Jonah, Amos and Hosea prophesy in his days (Amos 1:1; Hosea 1:1). He is Israel's last strong king. About 30 years after his reign ends, Assyria takes Samaria." }
           ] },
-        lower: { name: "Judah", note: ": Rehoboam, 1st of 20 rulers, 8 good", check: true,
-          tip: "Judah, with Benjamin, keeps David's line on the throne: 20 rulers, 8 of whom do what is right in the eyes of the LORD. Babylon takes it in 586 BC (2 Kings 25)." },
+        lower: { name: "Judah", note: ": 20 rulers, 8 good", check: true,
+          tip: "Judah, with Benjamin, keeps David's line on the throne, starting with Rehoboam: 20 rulers, 8 of whom do what is right in the eyes of the LORD. Babylon takes it in 586 BC (2 Kings 25)." },
         // Israel's line has no return arrow, unlike Judah's exile in box 9: the northern kingdom never comes back.
-        scatter: { note: "carried off by Assyria and scattered",
+        scatter: { note: "falls to Assyria",
           tip: "In 722 BC Assyria takes Samaria and carries Israel away to Assyria (2 Kings 17:6). Israel never returns as a kingdom: unlike Judah, it has no return from exile. Assyria settles other peoples in Samaria (2 Kings 17:24). They mix with the Israelites left in the land, and their descendants are the Samaritans of Jesus' day." }
       },
       // The fullest row, so it is the tallest, with the most room for the prophets.
       // It is the only row with a kings shelf, between the story books and the prophets.
-      rh: 339,
-      y: { high: 136, low: 150, dates: 170, place: 191, story: 205, kings: 243, writ: 259 },
-      lanePitch: 14,
+      rh: 358,
+      y: { high: 134, low: 148, dates: 168, place: 205, story: 220, kings: 258, writ: 272 },
+      lanePitch: 16,
       // Finds outside the Bible (see row II). "count" is how many finds one spade stands for.
       finds: [
         { at: "Ahab, Elijah", before: true, name: "Mesha Stele", tip: "Found in 1868 east of the Dead Sea, from about 840 BC. Mesha, king of Moab, paid tribute to Ahab and rebelled when Ahab died (2 Kings 3:4-5). On this stone Mesha tells of that revolt. He names Omri, Ahab's father, as the king of Israel who held Moab down, says Moab broke free in his son's days, and names the LORD, Israel's God. It is kept in the Louvre in Paris." },
         { at: "Jehu", count: 2, name: "Black Obelisk and Tel Dan Stele", tip: "The Black Obelisk of Shalmaneser III of Assyria, found in 1846, shows Jehu, or his envoy, bowing with tribute in 841 BC. It is the only picture of an Israelite king, and it is kept in the British Museum. The Tel Dan Stele, found in northern Israel in 1993, has an Aramean king boasting that he killed the king of Israel and the king of the \"House of David\" (2 Kings 9:14-28). It is the oldest mention of David outside the Bible, and it is kept in the Israel Museum." },
         { at: "Jerusalem spared", count: 2, name: "Sennacherib's Prism and Hezekiah's seal", tip: "Sennacherib's own record of 701 BC says he shut Hezekiah up in Jerusalem \"like a bird in a cage\". It lists the cities he took, and Jerusalem is not one of them (2 Kings 18:13 to 19:36). Copies are kept in the British Museum, in Chicago and in Jerusalem. A clay seal impression found in Jerusalem in 2009 reads \"Belonging to Hezekiah son of Ahaz, king of Judah\" (2 Kings 18:1)." },
         { at: "Law found", before: true, name: "Ketef Hinnom silver scrolls", tip: "Two tiny rolled-up silver scrolls found in a tomb outside Jerusalem in 1979, from about 600 BC, near the time the Book of the Law is found. They carry the priestly blessing, \"The LORD bless you and keep you\" (Numbers 6:24-26 ESV). They are the oldest known copy of words from the Bible, and they are kept in the Israel Museum." },
-        { at: "Ezekiel", before: true, dx: -5, dy: 1, count: 2, name: "Babylonian Chronicle and Jehoiachin's rations", tip: "Ezekiel is taken to Babylon in 597 BC with King Jehoiachin, who had reigned only three months (2 Kings 24:8-16; Ezekiel 1:2). A Babylonian Chronicle tablet records Nebuchadnezzar taking Jerusalem that year and setting up a king of his own choice: Jehoiachin's uncle Zedekiah, Judah's last king (2 Kings 24:17). Ration tablets from Babylon still call the captive \"Jehoiachin, king of Judah\", and list oil for him and his sons. The chronicle is kept in the British Museum, and the ration tablets in Berlin." },
-        { at: "Jeremiah", before: true, dx: -5, name: "Seals of Jeremiah's officials", tip: "Clay seal impressions of Jehucal son of Shelemiah and Gedaliah son of Pashhur, found in the City of David in 2005 and 2008. Both men are among the officials who have Jeremiah thrown into a muddy cistern (Jeremiah 38:1-6)." },
+        { at: "Ezekiel", dx: 4, count: 2, name: "Babylonian Chronicle and Jehoiachin's rations", tip: "Ezekiel is taken to Babylon in 597 BC with King Jehoiachin, who had reigned only three months (2 Kings 24:8-16; Ezekiel 1:2). A Babylonian Chronicle tablet records Nebuchadnezzar taking Jerusalem that year and setting up a king of his own choice: Jehoiachin's uncle Zedekiah, Judah's last king (2 Kings 24:17). Ration tablets from Babylon still call the captive \"Jehoiachin, king of Judah\", and list oil for him and his sons. The chronicle is kept in the British Museum, and the ration tablets in Berlin." },
+        { at: "Jeremiah", name: "Seals of Jeremiah's officials", tip: "Clay seal impressions of Jehucal son of Shelemiah and Gedaliah son of Pashhur, found in the City of David in 2005 and 2008. Both men are among the officials who have Jeremiah thrown into a muddy cistern (Jeremiah 38:1-6)." },
         { at: "Cyrus", before: true, dx: -3, name: "Cyrus Cylinder", tip: "Found in Babylon in 1879. Cyrus tells how he took Babylon in 539 BC and sent conquered peoples home to rebuild their temples, the same thing Ezra 1:1-4 says he did for the Jews. It is kept in the British Museum." },
         { at: "430 silent years (Persia, Greece, Rome)", before: true, name: "Dead Sea Scrolls", tip: "Found in caves near Qumran from 1947. They hold copies of every Old Testament book except Esther, made from about 250 BC to AD 68. The Great Isaiah Scroll, from about 125 BC, is about 1,000 years older than the copies known before it. Most are kept in the Israel Museum in Jerusalem." }
       ],
       // The minor prophets' label sits in the middle of their two lanes, between the rules above and
       // below them, as the kings' label sits in its shelf ("lane: 0.25"). Its note names them box by
       // box. "all to Judah" is a small italic line under the major prophets' label ("sub").
-      shelf: [{ text: "kings of Judah", dy: 253, level: 4 }, { text: "minor prophets", lane: 0.25, tip: "The twelve minor prophets: Jonah, Amos, Hosea and Micah in box 7; Nahum, Zephaniah and Habakkuk in box 8; Obadiah, Haggai, Zechariah, Joel and Malachi in box 9." }, { text: "major prophets", lane: 3 }, { text: "all to Judah", lane: 3.85, sub: true, tip: "Every major prophet speaks to Judah. Isaiah and Jeremiah prophesy in Jerusalem, Lamentations mourns its fall, and Ezekiel and Daniel are among Judah's exiles in Babylon (Isaiah 1:1; Jeremiah 1:1-3; Ezekiel 1:1-3; Daniel 1:1-6)." }],
+      shelf: [{ text: "Kings of Judah", dy: 269.8, level: 4, tip: "Seven of Judah's 20 rulers, each at the years of his reign. A check marks a good king." }, { text: "Minor prophets", lane: 0.5, tip: "The twelve minor prophets: Jonah, Amos, Hosea and Micah in box 7; Nahum, Zephaniah and Habakkuk in box 8; Obadiah, Haggai, Zechariah, Joel and Malachi in box 9." }, { text: "Major prophets", lane: 3, tip: "Every major prophet speaks to Judah. Isaiah and Jeremiah prophesy in Jerusalem, Lamentations mourns its fall, and Ezekiel and Daniel are among Judah's exiles in Babylon (Isaiah 1:1; Jeremiah 1:1-3; Ezekiel 1:1-3; Daniel 1:1-6)." }],
       // Judah has 20 rulers in these 345 years, and some reign only months, so not every name fits.
       // These are the long reigns whose names fit inside their bars, plus Zedekiah, the last king, so the
       // prophets below can be read against them (Isaiah 1:1; Jeremiah 1:2-3; Zephaniah 1:1). Each bar runs from the
@@ -454,9 +455,8 @@
         { x0: 383.4, x1: 438.8, name: "Hezekiah", good: true, tip: "Hezekiah, the 13th ruler, reigns 715 to 686 BC. He does what is right and trusts in the LORD, and the angel of the LORD strikes the Assyrians in 701 BC (2 Kings 18:3-5; 19:35)." },
         { x0: 438.8, x1: 522.9, name: "Manasseh", tip: "Manasseh, the 14th ruler, reigns 697 to 642 BC, the longest of any king of Judah. He does much evil (2 Kings 21:1-2), then humbles himself (2 Chronicles 33:12-13). The bar starts in 686 BC, when Hezekiah dies." },
         { x0: 526.8, x1: 586, name: "Josiah", good: true, tip: "Josiah, the 16th ruler, reigns 640 to 609 BC. He does what is right in the eyes of the LORD (2 Kings 22:2). The Book of the Law is found in the temple, and he leads Judah back to the LORD (2 Kings 22:8; 23:25). Zephaniah and Jeremiah begin under him." },
-        // Zedekiah's bar is too short for his name, so the name sits past the end of the bar, in
-        // box 9, with a short line to it ("out").
-        { x0: 609, x1: 630, name: "Zedekiah", out: true, tip: "Zedekiah, the 20th and last ruler of Judah, reigns 597 to 586 BC. Babylon makes him king. He does what is evil, and he rebels against Babylon (2 Kings 24:19-20). Jerusalem falls in 586 BC (2 Kings 24:17 to 25:7)." }
+        // His reign is short, so his name is set to end at 586, where it ends, inside box 8 ("dx").
+        { x0: 609, x1: 630, name: "Zedekiah", dx: -17, tip: "Zedekiah, the 20th and last ruler of Judah, reigns 597 to 586 BC. Babylon makes him king. He does what is evil, and he rebels against Babylon (2 Kings 24:19-20). Jerusalem falls in 586 BC (2 Kings 24:17 to 25:7)." }
       ],
       // The twelve minor prophets are spread across the whole row, so each box shows its share.
       // The three deportations and the three returns are a matching pair of trios.
@@ -486,10 +486,7 @@
       marks: [
         { x: 110, name: "Split", date: "931", dx: 40, lift: -18,
           tip: "After Solomon dies, ten tribes follow Jeroboam, and only Judah and Benjamin stay with Rehoboam, David's grandson (1 Kings 12:16-21)." },
-        // The name sits high ("lift") so Jeremiah's 70 years can be written under it. The covenant
-        // sits a little lower than the name ("covLift" below 0), clear of the Persian kings above it
-        // and of the 70 years under it.
-        { x: 630, name: "Exile", date: "586", n: 3, cov: "New covenant promised", covOpen: true, lift: 20, covLift: -2,
+        { x: 630, name: "Exile", date: "586", cov: "New covenant promised", covOpen: true,
           tip: "Babylon destroys Jerusalem and the temple in 586 BC and carries the people away (2 Kings 25:8-11).",
           covTip: "God promises a new covenant: \"I will put my law within them, and I will write it on their hearts\" (Jeremiah 31:31-33 ESV). Jeremiah gives this promise while Babylon besieges Jerusalem, just before it falls (Jeremiah 32:1-2). Jesus makes the covenant at the Last Supper." }
       ],
@@ -504,20 +501,19 @@
         // the box's dates line holds Israel's 210 years. Athaliah at 841 BC, just before Joash's bar
         // starts, and the Immanuel sign about 734 BC, just after Isaiah starts in 740 and Micah in
         // 735. Its name is set to the left of its dot ("labelX"), to stay inside box 7.
-        { x: 222, name: "Athaliah", tip: "Athaliah, of Ahab's family, takes Judah's throne in 841 BC and kills the royal family. Only the baby Joash is saved, hidden in the temple for six years, so David's line goes on (2 Kings 11:1-3). She is the only queen to rule Judah." },
         { x: 355.1, labelX: 330, name: "Immanuel sign", tip: "About 734 BC, as Syria and Israel threaten Jerusalem, Isaiah gives King Ahaz a sign: \"Behold, the virgin shall conceive and bear a son, and shall call his name Immanuel\" (Isaiah 7:14 ESV). Matthew says it is fulfilled in Jesus' birth (Matthew 1:22-23)." },
         // 605 and 597 are close, so their years sit a little apart ("dateX").
-        { x: 593.7, dateX: 588.8, name: "", date: "605", n: 1, tip: "The first deportation, 605 BC: Babylon takes Daniel and others away (Daniel 1:1-6)." },
-        { x: 609, dateX: 608.8, name: "", date: "597", n: 2, tip: "The second deportation, 597 BC: King Jehoiachin, Ezekiel and 10,000 captives are taken to Babylon (2 Kings 24:12-16; Ezekiel 1:2)." },
+        { x: 593.7, dateX: 591.6, name: "", date: "605", tip: "The first deportation, 605 BC: Babylon takes Daniel and others away (Daniel 1:1-6)." },
+        { x: 609, dateX: 610.3, name: "", date: "597", tip: "The second deportation, 597 BC: King Jehoiachin, Ezekiel and 10,000 captives are taken to Babylon (2 Kings 24:12-16; Ezekiel 1:2)." },
         // Above Ezra and Nehemiah is what each restored: the law, the wall. Zerubbabel's work is
         // the temple, the next dot along.
         // Names nudged apart where dots are close ("labelX"): Zerubbabel and the temple, Ezra and
         // Nehemiah. Each role (law, wall) sits over its name. "2nd temple" is wider than the other
         // names, so it and Zerubbabel each sit a little out from their dots.
-        { x: 708.8, labelX: 701, name: "Zerubbabel", date: "538", n: 1, tip: "Zerubbabel is the governor of Judah and comes from David's royal line. He leads the first return in 538 BC and rebuilds the temple (Ezra 2:2; 3:8; Haggai 1:1; Matthew 1:12)." },
-        { x: 744.9, labelX: 752, name: "2nd temple", date: "516", tip: "The second temple takes 20 years. The returned exiles lay its foundation in 536 BC (Ezra 3:8-10), and then the work stops (Ezra 4:24). Haggai and Zechariah stir the people to build again in 520 BC (Ezra 5:1-2; Haggai 1:14-15). That year Haggai compares the house they are building with the first temple (Haggai 2:3, 9). It is finished in 516 BC, in the sixth year of Darius (Ezra 6:15)." },
-        { x: 840, labelX: 831, dateX: 838.8, name: "Ezra", date: "458", n: 2, role: "law", tip: "Ezra is a priest and scribe. He leads the second return in 458 BC. He \"had set his heart to study the Law of the LORD, and to do it and to teach his statutes and rules in Israel\" (Ezra 7:10 ESV)." },
-        { x: 861.4, labelX: 865, dateX: 859, name: "Nehemiah", date: "445", n: 3, role: "wall", tip: "Nehemiah is the governor. He leads the third return in 445 BC and rebuilds the wall of Jerusalem in 52 days (Nehemiah 6:15)." }
+        { x: 708.8, labelX: 694, name: "Zerubbabel", date: "538", tip: "Zerubbabel is the governor of Judah and comes from David's royal line. He leads the first return in 538 BC and rebuilds the temple (Ezra 2:2; 3:8; Haggai 1:1; Matthew 1:12)." },
+        { x: 744.9, labelX: 757, name: "2nd temple", date: "516", tip: "The second temple takes 20 years. The returned exiles lay its foundation in 536 BC (Ezra 3:8-10), and then the work stops (Ezra 4:24). Haggai and Zechariah stir the people to build again in 520 BC (Ezra 5:1-2; Haggai 1:14-15). That year Haggai compares the house they are building with the first temple (Haggai 2:3, 9). It is finished in 516 BC, in the sixth year of Darius (Ezra 6:15)." },
+        { x: 840, labelX: 822, name: "Ezra", date: "458", tip: "Ezra is a priest and scribe. He leads the second return in 458 BC. He \"had set his heart to study the Law of the LORD, and to do it and to teach his statutes and rules in Israel\" (Ezra 7:10 ESV)." },
+        { x: 861.4, labelX: 861, name: "Nehemiah", date: "445", tip: "Nehemiah is the governor. He leads the third return in 445 BC and rebuilds the wall of Jerusalem in 52 days (Nehemiah 6:15)." }
       ],
       // The powers that rule over Judah, shown above the timeline in boxes 8 and 9.
       empires: {
@@ -542,37 +538,25 @@
           { x: 828.5, name: "Artaxerxes", tip: "Artaxerxes I, son of Xerxes, king of Persia 465 to 424 BC. He sends Ezra in his seventh year, 458 BC, and Nehemiah in his twentieth, 445 BC (Ezra 7:7-8; Nehemiah 2:1-8)." }
         ]
       },
-      // Under the line: "finished" under "2nd temple" above it, so the two read as one phrase, like
-      // "built 966-959" under Solomon's temple in row II (Ezra 6:15 says "finished").
-      captions: [
-        { x: 744.9, dy: 156, text: "finished", tip: "The second temple is finished in 516 BC (Ezra 6:15). Haggai compares it with the first temple (Haggai 2:3, 9)." }
-      ],
       dates: [
-        { x: 410.1, text: "701 Hezekiah", tick: true, label: "Jerusalem spared",
+        { x: 410.1, text: "701", tick: true, label: "Jerusalem spared", labelX: 418,
           tip: "In 701 BC Sennacherib of Assyria surrounds Jerusalem. The angel of the LORD strikes down 185,000 Assyrians in one night, and the city is spared (2 Kings 19:35; Isaiah 37:36)." },
         // Josiah's reform, 622 BC: the tick at its year, and its date written a little to the left
         // ("textX") so it clears 605.
-        { x: 561.2, textX: 553, text: "622 Josiah", tick: true, label: "Law found",
+        { x: 561.2, text: "622", tick: true, label: "Law found",
           tip: "In 622 BC, Josiah's 18th year, the Book of the Law is found in the temple. Josiah reads it to the people and renews the covenant (2 Kings 22:3-8; 23:1-3)." },
-        // The row ends in 430, with Malachi, the last Old Testament prophet.
-        { x: 886, text: "430", anchor: "end", tip: "Malachi prophesies about 430 BC. He is the last Old Testament prophet." }
       ],
-      // The exile: a thin line drops from each of the three deportations ("out") to a track under
-      // the dates, and rises again at each of the three returns ("back"). Under the Exile name are the
-      // Bible's two counts of 70 years ("years"): the exile, from the first deportation to the first
-      // return, and the temple, from its fall to its rebuilding.
-      exile: { out: [593.7, 609, 630], back: [708.8, 840, 861.4], note: "exile in Babylon",
-        tip: "Judah's people live in exile in Babylon. The first are taken in 605 BC, and the first return home in 538 BC (Daniel 1:1; Ezra 1:1-3).",
-        years: [
-          { from: 593.7, to: 708.8, text: "70 years", ref: "(Jeremiah 25:11)",
-            tip: "Jeremiah's 70 years: the nations serve the king of Babylon 70 years, and then the exiles come home (Jeremiah 25:11-12; 29:10). From the first deportation in 605 BC to the first return in 538 BC is about 70 years (Daniel 9:2; Ezra 1:1)." },
-          { from: 630, to: 744.9, text: "70 years", ref: "(Zechariah 1:12)",
-            tip: "Zechariah's 70 years: in 519 BC the angel asks how long God will withhold mercy from Jerusalem, angry \"these seventy years\" (Zechariah 1:12; 7:5 ESV). From the temple's fall in 586 BC to the new temple in 516 BC is 70 years." }
-        ] },
+      // The exile: an arrow down at each of the three deportations and up at each of the three
+      // returns, and the Bible's two counts of 70 years: the exile, from the first deportation to the
+      // first return, and the temple, from its fall to its rebuilding.
+      exile: { out: [593.7, 609, 630], back: [708.8, 840, 861.4], note: "70 years",
+        tip: "Judah's people live in exile in Babylon for about 70 years, as Jeremiah foretold (Jeremiah 25:11-12; 29:10). The first are taken in 605 BC, and the first return home in 538 BC (Daniel 1:1; Ezra 1:1-3).",
+        second: { from: 630, to: 744.9, text: "70 years without a temple",
+          tip: "In 519 BC the angel asks how long God will withhold mercy from Jerusalem, angry \"these seventy years\" (Zechariah 1:12; 7:5 ESV). From the temple's fall in 586 BC to the new temple in 516 BC is 70 years." } },
       places: [
         // Judah's 2 are Judah and Benjamin (1 Kings 12:21). The Levites, who had no land of their own,
         // moved south when Jeroboam set up his own priests (2 Chronicles 11:13-14).
-        { x0: 110, x1: 370, label: "Israel (10 tribes) and Judah (2, plus the Levites)", tip: "Ten tribes follow Jeroboam as Israel. Judah and Benjamin stay with David's line (1 Kings 12:20-21). The Levites move south to Judah (2 Chronicles 11:13-14)." },
+        { x0: 110, x1: 370, label: "Israel (10 tribes) and Judah (2)", tip: "Ten tribes follow Jeroboam as Israel. Judah and Benjamin stay with David's line (1 Kings 12:20-21). The Levites move south to Judah (2 Chronicles 11:13-14)." },
         { x0: 370, x1: 630, label: "Judah", tip: "Judah stands alone after Israel falls in 722 BC." },
         { x0: 630, x1: 708.8, label: "Babylon", tip: "By the waters of Babylon, there we sat down and wept, when we remembered Zion (Psalm 137:1 ESV)." },
         { x0: 708.8, x1: 890, label: "Judah", tip: "The exiles come home to Jerusalem and Judah, each to his own town (Ezra 2:1)." }
@@ -586,9 +570,9 @@
         // about 432) are too short a bar for its name, so the two share one bar, 538 to 432 BC.
         { x0: 708.8, x1: 882.7, lane: 0, ...b("Ezra, Nehemiah", "Ezra and Nehemiah are one book in the Hebrew Bible. Ezra: the return and the temple, 538 to 516 BC, then Ezra's own return in 458 BC. Nehemiah: the wall, from 445 to about 432 BC.", ["Ezra", "Nehemiah"]) },
         // 2 Chronicles ends with Cyrus's decree in 538 BC (2 Chronicles 36:22-23).
-        { x0: 110, x1: 708.8, lane: 1, side: true, ...b("2 Chronicles 10-36", "Retells the kings of Judah, and ends with Cyrus's decree in 538 BC (2 Chronicles 36:22-23).", ["2 Chronicles"]) },
+        { x0: 110, x1: 708.8, lane: 1, ...b("2 Chronicles 10-36", "Retells the kings of Judah, and ends with Cyrus's decree in 538 BC (2 Chronicles 36:22-23).", ["2 Chronicles"]) },
         // Esther's ten years are too short a bar for its name, so the name sits just past it ("out").
-        { x0: 799, x1: 815.4, lane: 1, side: true, out: true, ...b("Esther", "A Jewish queen of Persia risks her life to save her people from Haman's plot, \"for such a time as this\" (Esther 4:14-16 ESV). About 483 to 473 BC, between Ezra chapters 6 and 7.") }
+        { x0: 799, x1: 815.4, lane: 1, ...b("Esther", "A Jewish queen of Persia risks her life to save her people from Haman's plot, \"for such a time as this\" (Esther 4:14-16 ESV). About 483 to 473 BC, between Ezra chapters 6 and 7.") }
       ],
       // The row's timeline. Each box is to scale, and every line in it (events, dates, places, books,
       // kings, powers, prophets) uses the same scale, so things that happen at the same time line up:
@@ -604,15 +588,14 @@
       // name on its right, which may run a little into the gap after box 7.
       // After Israel falls in 722 the lines are not groups. Boxes 8 and 9 use both lines only to
       // keep each prophet at his own years.
-      spanRule: 2,
       spans: [
         // The labels say where these prophets prophesy, not who they speak to: Jonah, from Israel,
         // is also sent to Nineveh, and Amos, from Judah, prophesies in Israel. A thin frame around
         // each label and its prophets keeps the label from reading as naming the whole lane.
-        { lane: 0, pin: 322.7, side: "left", label: "in Israel", labelTip: "Jonah, Amos and Hosea prophesy in the northern kingdom, Israel, before it falls in 722 BC. Jonah, a prophet from Israel (2 Kings 14:25), is also sent to Nineveh (Jonah 1:2). Amos comes from Judah but prophesies at Bethel in Israel (Amos 1:1; 7:10-13).",
+        { lane: 0, pin: 322.7, side: "left", labelTip: "Jonah, Amos and Hosea prophesy in the northern kingdom, Israel, before it falls in 722 BC. Jonah, a prophet from Israel (2 Kings 14:25), is also sent to Nineveh (Jonah 1:2). Amos comes from Judah but prophesies at Bethel in Israel (Amos 1:1; 7:10-13).",
           items: [yr("760", b("Jonah, Amos", "Both about 760 BC. Jonah, a prophet from Israel, runs from God's call to Nineveh and is swallowed by a great fish. When he preaches there, Nineveh repents. Amos, a shepherd from Judah, calls Israel to \"let justice roll down like waters\" (Amos 1:1; 5:24 ESV).", ["Jonah", "Amos"]))] },
         { lane: 0, pin: 335.2, side: "right", items: [yr("750", b("Hosea", "About 750 BC, to Israel. God tells Hosea to marry Gomer, an unfaithful wife, and to love her still: a picture of Israel's unfaithfulness and God's faithful love (Hosea 1:2-3; 3:1)."))] },
-        { lane: 1, pin: 353.8, side: "left", label: "in Judah", labelTip: "Micah prophesies in Judah, the southern kingdom, before and after Israel falls. His words concern both Samaria and Jerusalem (Micah 1:1).",
+        { lane: 1, pin: 353.8, labelTip: "Micah prophesies in Judah, the southern kingdom, before and after Israel falls. His words concern both Samaria and Jerusalem (Micah 1:1).",
           items: [yr("735", b("Micah", "To Judah, about 735 to 700 BC. He starts before Israel falls in 722. He foretells that Israel's ruler will come from Bethlehem (Micah 5:2)."))] },
         // A prophet with one year is a diamond at that year, with his name beside it.
         // "pin" is the diamond's place on the timeline and "side" is where the name goes.
@@ -620,13 +603,13 @@
         // Obadiah and Joel name no king. They follow the ESV Study Bible's dates:
         // Obadiah after Jerusalem falls in 586, and Joel about 500, after the return. Obadiah's
         // diamond sits just inside box 9, a few years after 586, rather than in the gap between boxes.
-        { lane: 0, pin: 507.6, side: "left", items: [yr("650", b("Nahum", "To Judah, about 650 BC. He announces the fall of Nineveh."))] },
-        { lane: 1, pin: 545.9, side: "right", items: [yr("630", b("Zephaniah", "To Judah, about 630 BC, under Josiah. He warns of the great day of the LORD, and promises that God will rejoice over his people with singing (Zephaniah 1:14; 3:17)."))] },
-        { lane: 0, pin: 589.9, side: "left", items: [yr("607", b("Habakkuk", "To Judah, about 607 BC, as Babylon rises. He asks God why evil goes on, and hears that \"the righteous shall live by his faith\" (Habakkuk 1:2-4; 2:4 ESV)."))] },
+        { lane: 0, pin: 507.6, items: [yr("650", b("Nahum", "To Judah, about 650 BC. He announces the fall of Nineveh."))] },
+        { lane: 1, pin: 545.9, items: [yr("630", b("Zephaniah", "To Judah, about 630 BC, under Josiah. He warns of the great day of the LORD, and promises that God will rejoice over his people with singing (Zephaniah 1:14; 3:17)."))] },
+        { lane: 0, pin: 589.9, items: [yr("607", b("Habakkuk", "To Judah, about 607 BC, as Babylon rises. He asks God why evil goes on, and hears that \"the righteous shall live by his faith\" (Habakkuk 1:2-4; 2:4 ESV)."))] },
         { lane: 1, pin: 631.6, side: "right", items: [yr("585", b("Obadiah", "After Jerusalem falls in 586 BC and before 553 BC. About Edom, which gloated over Judah's fall."))] },
         // Haggai and Zechariah both begin in 520, so they share one diamond, like Jonah and Amos.
-        { lane: 0, pin: 738.3, side: "left", items: [yr("520", b("Haggai, Zechariah", "Both to the returned exiles in Judah: Haggai in 520 BC, and Zechariah from 520 to 518 BC. Together they stir the people to rebuild the temple (Ezra 5:1-2).", ["Haggai", "Zechariah"]))] },
-        { lane: 1, pin: 771.1, side: "right", items: [yr("500", b("Joel", "To Judah, about 500 BC, after the return from exile. The book names no king, so the date is debated. He foretells God pouring out his Spirit on all flesh, which Peter says happens at Pentecost (Joel 2:28-32; Acts 2:16-21)."))] },
+        { lane: 0, pin: 738.3, items: [yr("520", b("Haggai, Zechariah", "Both to the returned exiles in Judah: Haggai in 520 BC, and Zechariah from 520 to 518 BC. Together they stir the people to rebuild the temple (Ezra 5:1-2).", ["Haggai", "Zechariah"]))] },
+        { lane: 1, pin: 771.1, items: [yr("500", b("Joel", "To Judah, about 500 BC, after the return from exile. The book names no king, so the date is debated. He foretells God pouring out his Spirit on all flesh, which Peter says happens at Pentecost (Joel 2:28-32; Acts 2:16-21)."))] },
         { lane: 0, pin: 886, side: "left", items: [yr("430", b("Malachi", "To Judah, about 430 BC. He is the last Old Testament prophet. He foretells a messenger who will prepare the way, and Jesus says it is John the Baptist (Malachi 3:1; Matthew 11:10)."))] },
         { lane: 2, at: 347.6, to: 412.1, items: [yr("740-700", b("Isaiah", "About 740 to 700 BC, to Judah. He starts before Israel falls in 722. He foretells the virgin's son, Immanuel, and the servant who is \"pierced for our transgressions\" (Isaiah 7:14; 53:5 ESV)."))] },
         { lane: 2, at: 551.6, to: 630, items: [yr("627-586", b("Jeremiah", "From 627 BC until after 586 BC. He warns Judah for 40 years and stays in Jerusalem until it falls. He promises a new covenant, written on the heart (Jeremiah 31:31-33)."))] },
@@ -650,9 +633,9 @@
       // return and the new creation (Revelation 20 to 21), so "after" is true in every view.
       endNote: "after Jesus returns",
       endTip: "God makes all things new: a new heaven and a new earth, where he dwells with his people (Revelation 21:1-5). It comes after Jesus returns (Acts 1:11; Revelation 22:20).",
-      rh: 325,
-      y: { high: 88, low: 102, dates: 119, place: 125, story: 141, writ: 183 },
-      pitch: 14.5,
+      rh: 320,
+      y: { high: 101, low: 115, dates: 138, place: 146, story: 163, writ: 198 },
+      pitch: 14,
       // Finds outside the Bible (see row II).
       finds: [
         { at: "Cross", before: true, count: 2, name: "Pilate Stone and Caiaphas's bone box", tip: "A stone found at Caesarea in 1961 names \"Pontius Pilate, prefect of Judea\" (Luke 23:1). A bone box found in Jerusalem in 1990 is carved \"Joseph son of Caiaphas\", the high priest at Jesus' trial (Matthew 26:57). Both are kept in the Israel Museum." },
@@ -662,14 +645,14 @@
       // Each box's bottom shelf holds something different, so each box names its own shelf.
       // Box 12 has a second shelf, for the letters by other writers.
       shelf: [],
-      heads: ["The 4 Gospels", "Passion Week to Pentecost", "Paul's letters"],
+      heads: ["The 4 Gospels", "Passion Week to Pentecost", "The letters, as they were written"],
       // The letters are books (level 3). The other two lists are details.
       listLevels: [4, 4, 3],
       // Each box has a second shelf: the twelve disciples under the Gospels (from line 4), the seven
       // sayings from the cross under the days to Pentecost (from line 4), and the letters by other
       // writers under Paul's (from line 6).
-      ruleHead: ["The 12 disciples", "The 7 sayings from the cross", "Other letters"],
-      listRule: [4, 4, 6],
+      ruleHead: ["The 12 disciples", "The 7 sayings from the cross", null],
+      listRule: [4, 3, null],
       listTop: 16,
       listGap: 15,
       badges: [
@@ -710,7 +693,7 @@
       // Paul's three missionary journeys are numbered dots, with their years under them.
       // With Jesus born in 0 AD, the year of each event in box 10 is also his age.
       people: [
-        { x: 222, name: "In the temple", role: "Jerusalem", date: "12", tip: "Jesus at 12, at the Passover in Jerusalem (Luke 2:41-52)." },
+        { x: 222, name: "In the temple", role: "Jerusalem", roleLevel: 2, date: "12", tip: "Jesus at 12, at the Passover in Jerusalem (Luke 2:41-52)." },
         // His ministry, from the baptism in 30 (276) to the last week in 33 (370), about 31 per year.
         // The twelve are chosen about 31, the 5,000 are fed near the Passover of 32 (John 6:4), and
         // the transfiguration is later in 32. The names take three heights so they all fit: a name
@@ -728,12 +711,12 @@
         // and its name stays further left, where there is room for it.
         { x: 612, labelX: 592, name: "Ascension", tip:"Forty days after the resurrection, Jesus is taken up into heaven (Acts 1:3, 9-11)." },
         { x: 712, name: "", n: 1, date: "47-48", tip: "Paul's first journey, about 47 to 48 AD: Cyprus and Galatia (Acts 13 to 14)." },
-        { x: 750, name: "Paul", n: 2, date: "49-52", tip: "Paul's second journey, about 49 to 52 AD: Philippi, Thessalonica, Athens and Corinth (Acts 15:36 to 18:22)." },
+        { x: 750, labelX: 757, name: "Paul", n: 2, date: "49-52", tip: "Paul's second journey, about 49 to 52 AD: Philippi, Thessalonica, Athens and Corinth (Acts 15:36 to 18:22)." },
         { x: 788, name: "", n: 3, date: "53-57", tip: "Paul's third journey, about 53 to 57 AD: Ephesus, then Macedonia and Greece (Acts 18:23 to 21:16)." }
       ],
       captions: [
-        { x: 276, dy: 108, text: "ministry begins", tip: "Jesus is about 30 when he is baptized and his ministry begins (Luke 3:23)." },
-        { x: 750, dy: 108, text: "missionary journeys", tip: "Paul's three missionary journeys, about 47 to 57 AD (Acts 13 to 21)." }
+        { x: 276, dy: 121, text: "ministry begins", tip: "Jesus is about 30 when he is baptized and his ministry begins (Luke 3:23)." },
+        { x: 750, dy: 121, text: "missionary journeys", tip: "Paul's three missionary journeys, about 47 to 57 AD (Acts 13 to 21)." }
       ],
       // The row ends in 95, when John writes Revelation. The temple falls in 70: Jesus foretells it,
       // and the New Testament does not record it, so it is drawn in grey with a dashed tick.
@@ -758,33 +741,17 @@
         { x0: 256, x1: 296, label: "Jordan", tip: "John baptizes Jesus in the Jordan (Mark 1:9)." },
         { x0: 296, x1: 370, label: "Galilee", tip: "Jesus teaches and heals throughout Galilee (Matthew 4:23)." },
         // The church scatters from Jerusalem after Stephen dies, about 35 AD (Acts 8:1).
-        { x0: 370, x1: 641.7, label: "Jerusalem", tip: "Jesus dies and rises in Jerusalem, and the church begins there (Luke 24:47; Acts 2:5)." },
-        { x0: 641.7, x1: 890, label: "Judea, Samaria, then to Rome", tip: "You will be my witnesses in Jerusalem and in all Judea and Samaria, and to the end of the earth (Acts 1:8 ESV). Acts ends with Paul in Rome (Acts 28:16)." }
+        { x0: 370, x1: 630, label: "Jerusalem", tip: "Jesus dies and rises in Jerusalem, and the church begins there (Luke 24:47; Acts 2:5)." },
+        { x0: 630, x1: 890, label: "Judea, Samaria, then to Rome", tip: "You will be my witnesses in Jerusalem and in all Judea and Samaria, and to the end of the earth (Acts 1:8 ESV). Acts ends with Paul in Rome (Acts 28:16)." }
       ],
       bars: [
         // The Gospels end with the ascension, and Acts begins with it (Luke 24:50-53; Acts 1:9-11),
         // so they meet at the Ascension's dot. Acts ends in 62, with Paul two years in Rome
         // (Acts 28:30). Revelation is given at one time, about 95, so it is a diamond at that year
         // ("pin"), with its name before it.
-        { x0: 110, x1: 612, lane: 0, note: "written ~55 to 90 AD", ...b("Matthew, Mark, Luke, John", "Four accounts of the life, death and resurrection of Jesus. Mark, Matthew and Luke were written about 55 to 65 AD, and John about 85 to 90 AD. The dates are estimates.", ["Matthew", "Mark", "Luke", "John"]) },
+        { x0: 110, x1: 612, lane: 0, ...b("Matthew, Mark, Luke, John", "Four accounts of the life, death and resurrection of Jesus. Mark, Matthew and Luke were written about 55 to 65 AD, and John about 85 to 90 AD. The dates are estimates.", ["Matthew", "Mark", "Luke", "John"]) },
         { x0: 612, x1: 821.9, lane: 0, ...b("Acts", "Covers about 33 to 62 AD. It opens with the ascension, where Luke's Gospel ends (Luke 24:50-53; Acts 1:9-11). Luke wrote it about 62 AD.") },
         { pin: 886, lane: 0, ...b("Revelation", "About 95 AD. John sees the risen Jesus, and the book ends with the new creation.") }
-      ],
-      // When the letters were written, left to right. A round mark is one of Paul's groups and
-      // carries the same number as its line in the list below. The first three sit under his three
-      // journeys. A square mark is another writer, and the same square sits beside that letter in the list.
-      writtenTip: "When each letter was written, left to right. A round mark is a group of Paul's letters, and a square mark is a letter by another writer.",
-      written: [
-        { x: 694, t: "J", tip: "James, about 45 to 48 AD." },
-        { x: 712, t: "1", paul: true, tip: "Galatians, about 48 AD, after journey 1." },
-        { x: 750, t: "2", paul: true, tip: "1 and 2 Thessalonians, about 50 to 51 AD, on journey 2." },
-        { x: 788, t: "3", paul: true, tip: "1 and 2 Corinthians and Romans, about 55 to 57 AD, on journey 3." },
-        { x: 803.5, t: "4", paul: true, tip: "Ephesians, Philippians, Colossians and Philemon, about 60 to 62 AD, from prison in Rome." },
-        { x: 819, t: "3", paul: true, tip: "1 Timothy, Titus and 2 Timothy, about 62 to 67 AD, after Acts ends." },
-        { x: 834.5, t: "P", tip: "1 and 2 Peter, about 62 to 67 AD." },
-        { x: 850, t: "H", tip: "Hebrews, before 70 AD. The author is unknown." },
-        { x: 865.5, t: "Jd", tip: "Jude, about 65 to 80 AD." },
-        { x: 881, t: "Jn", tip: "1, 2 and 3 John, about 85 to 95 AD." }
       ],
       lists: [
         // Box 10: each Gospel shows Jesus a different way, for a different first reader.
@@ -821,8 +788,7 @@
         // Box 11: Passion Week, then the days the Bible counts from the tomb to Pentecost.
         // The note gives the chapter where Passion Week begins in each Gospel.
         [
-          { books: [b("Passion Week", "From the entry into Jerusalem to the resurrection. The four Gospels give about a third of their chapters to this one week.")], note: "Matthew 21; Mark 11; Luke 19; John 12" },
-          { books: [b("3 days in the tomb", "He is raised on the third day (1 Corinthians 15:4).")], note: "1 Corinthians 15:4" },
+          { books: [b("Passion Week", "From the entry into Jerusalem to the resurrection. The four Gospels give about a third of their chapters to this one week.")], note: "Mt 21, Mk 11, Lk 19, Jn 12" },
           { books: [b("40 days of appearances", "He appears to the apostles over 40 days (Acts 1:2-3), then ascends (Acts 1:9). Each Gospel ends with his appearances (Matthew 28; Mark 16; Luke 24; John 20 to 21), and Paul lists them in 1 Corinthians 15:5-8.")], note: "end of each Gospel, Acts 1:3" },
           { books: [b("50 days to Pentecost", "Pentecost is the fiftieth day after the Passover Sabbath (Leviticus 23:15-16). The Spirit comes (Acts 2:1-4).")], note: "Acts 2:1" },
           // The seven sayings from the cross, in the order most harmonies give. They count down the
@@ -847,37 +813,40 @@
           ] }
         ],
         [
-          // The number in each round mark is how many letters are in that group: 1, 2, 3, 4, 3.
-          // The note says so, so the second 3 does not read like a mistake in an order.
-          { mark: "1", note: "1 letter, after journey 1", books: [b("Galatians", "About 48 AD, after the first journey. Some date it later. Paul defends the gospel: a person is justified by faith in Christ, not by works of the law (Galatians 2:16).")] },
-          { mark: "2", note: "2 letters, on journey 2", books: [b("1-2 Thessalonians", "About 50 to 51 AD, on the second journey. To a young church under persecution, with teaching on Jesus' return (1 Thessalonians 4:13-18).", ["1 Thessalonians", "2 Thessalonians"])] },
-          { mark: "3", note: "3 letters, on journey 3", books: [
+          // One list in the order they were written, down a thin line. The numbered dots are Paul's
+          // three journeys, the same numbers as on the line above. Most of the years are estimates.
+          { dot: 0, note: "45-48 AD", books: [
+            b("James", "About 45 to 48 AD, likely the earliest letter. James, the brother of Jesus, teaches that faith without works is dead (James 2:17).")
+          ] },
+          { dot: 1, note: "Paul, 48", books: [
+            b("Galatians", "About 48 AD, after the first journey. Some date it later. Paul defends the gospel: a person is justified by faith in Christ, not by works of the law (Galatians 2:16).")
+          ] },
+          { dot: 2, note: "Paul, 50-51", books: [
+            b("1-2 Thessalonians", "About 50 to 51 AD, on the second journey. To a young church under persecution, with teaching on Jesus' return (1 Thessalonians 4:13-18).", ["1 Thessalonians", "2 Thessalonians"])
+          ] },
+          { dot: 3, note: "Paul, 55-57", books: [
             b("1-2 Corinthians", "About 55 to 56 AD, on the third journey. To a gifted but divided church: on unity, love and the resurrection (1 Corinthians 1:10; 13; 15).", ["1 Corinthians", "2 Corinthians"]),
             b("Romans", "About 57 AD, on the third journey. Paul's fullest telling of the gospel: all have sinned and are justified by God's grace as a gift (Romans 3:23-24).")
           ] },
-          { mark: "4", note: "4 letters, from prison", cont: true, books: [
+          { dot: 0, note: "Paul, 60-62", cont: true, books: [
             b("Ephesians", "About 60 to 62 AD, from prison in Rome. Saved by grace through faith, Jews and Gentiles are one body in Christ (Ephesians 2:8-16)."),
             b("Philippians", "About 60 to 62 AD, from prison in Rome. A letter of joy, written in chains: \"Rejoice in the Lord always\" (Philippians 1:13; 4:4 ESV).")
           ] },
-          { books: [
+          { note: "from prison", books: [
             b("Colossians", "About 60 to 62 AD, from prison in Rome. Christ is the image of the invisible God, over all things (Colossians 1:15-18)."),
             b("Philemon", "About 60 to 62 AD, from prison in Rome. Paul asks Philemon to welcome back Onesimus, his runaway slave, as a brother (Philemon 15-16).")
           ] },
-          { mark: "3", note: "3 letters, after prison", books: [
+          { dot: 0, note: "Paul, 62-67", books: [
             b("1 Timothy", "About 62 to 64 AD, after Acts ends. To Timothy, leading the church in Ephesus: on sound teaching and on its leaders (1 Timothy 1:3; 3:1-13)."),
             b("Titus", "About 62 to 64 AD, after Acts ends. To Titus on Crete: appoint elders, and live by the grace of God that has appeared (Titus 1:5; 2:11-12)."),
             b("2 Timothy", "About 66 to 67 AD. Paul's last letter, from prison: \"I have fought the good fight, I have finished the race, I have kept the faith\" (2 Timothy 4:7 ESV).")
           ] },
-          { cont: true, books: [
-            { ...b("James", "About 45 to 48 AD, likely the earliest letter. James, the brother of Jesus, teaches that faith without works is dead (James 2:17)."), mk: "J" },
-            { ...b("1-2 Peter", "About 62 to 67 AD. Peter writes to believers who suffer, about their living hope and holy lives (1 Peter 1:3-7, 15).", ["1 Peter", "2 Peter"]), mk: "P" },
-            { ...b("Hebrews", "Before 70 AD. The author is unknown. Jesus is the great high priest, whose one sacrifice is better than all the old ones (Hebrews 4:14; 10:11-14)."), mk: "H" }
+          { dot: 0, note: "62-95", books: [
+            b("1-2 Peter", "About 62 to 67 AD. Peter writes to believers who suffer, about their living hope and holy lives (1 Peter 1:3-7, 15).", ["1 Peter", "2 Peter"]),
+            b("Hebrews", "Before 70 AD. The author is unknown. Jesus is the great high priest, whose one sacrifice is better than all the old ones (Hebrews 4:14; 10:11-14)."),
+            b("Jude", "About 65 to 80 AD. Jude, the brother of James, urges believers to contend for the faith (Jude 1, 3)."),
+            b("1-3 John", "About 85 to 95 AD. God is love, and those who believe can know that they have eternal life (1 John 4:8; 5:13).", ["1 John", "2 John", "3 John"])
           ] },
-          // Both lines of other letters have square marks, so the second sits a little lower ("drop").
-          { drop: 2.5, books: [
-            { ...b("Jude", "About 65 to 80 AD. Jude, the brother of James, urges believers to contend for the faith (Jude 1, 3)."), mk: "Jd" },
-            { ...b("1-3 John", "About 85 to 95 AD. God is love, and those who believe can know that they have eternal life (1 John 4:8; 5:13).", ["1 John", "2 John", "3 John"]), mk: "Jn" }
-          ] }
         ]
       ]
     }
@@ -910,8 +879,43 @@
     { title: "Now it's yours", text: "Tap or click any name to read its note and the verses behind it. To build the sheet up again yourself, open View and step through Detail, from Outline to All. Print it filled in to study, or blank to fill in from memory." }
   ] };
 
+  // The story in twelve sentences, one for each box, for someone new to the Bible. They show only at
+  // Story, where the space for the books is still empty ("tale" in sheet.css), and the books and
+  // lists take their place at the later levels.
+  const TALE = [
+    ["God makes a good world and puts the first man and woman in a garden, where he walks with them.",
+     "They disobey and are sent out. Evil spreads. God sends a flood, saves Noah, and scatters proud Babel.",
+     "God chooses one man, Abraham, and promises to bless the whole world through his family."],
+    ["God rescues Abraham's family from slavery in Egypt, gives them his law, and lives among them in a tent.",
+     "In their new land they turn from God again and again. Each time, he sends a judge to save them.",
+     "God promises King David a son whose throne will last forever. David's son Solomon builds the temple."],
+    ["The kingdom splits in two. Most kings turn from God, though his prophets warn them. Israel falls.",
+     "King Hezekiah trusts God, and Jerusalem is spared. Later kings turn away, and Babylon burns the temple.",
+     "The people are captives in Babylon for 70 years. God brings them home, and they wait for his king."],
+    ["God comes to live with us. Jesus, the promised son of David, teaches, heals, and calls people to follow him.",
+     "Jesus dies on a cross for our sins. On the third day God raises him from the dead. He appears to his followers for 40 days, then returns to heaven.",
+     "God's Spirit sends his people to every nation with the good news, until Jesus makes all things new."]
+  ];
+  const tale = ({ i, r, top, base, T, measure, tileL, tileR, level }) => {
+    level(2);
+    const from = r.y.place + 14, sets = TALE[i].map((text, k) => {
+      const wide = tileR(k) - tileL(k) - 22, lines = [""];
+      text.split(" ").forEach(w => {
+        const next = (lines[lines.length - 1] + " " + w).trim();
+        if (measure("tale", next) > wide) lines.push(w); else lines[lines.length - 1] = next;
+      });
+      return lines;
+    });
+    const step = 21, first = (from + r.rh - Math.max(...sets.map(l => l.length)) * step) / 2 + 15;
+    sets.forEach((lines, k) => lines.forEach((line, n) => T(base, "tale", tileL(k) + 11, top + first + n * step, line, "start")));
+  };
+
   TwelveBoxes.draw({
+    rowExtra: tale,
     path: "bible",
+    // The quieter look, and it opens on Story, with a button for everything (twelve.js).
+    plain: true,
+    opens: "2",
     // Each box heading is set apart as a header, with no colored bar (twelve.js, "headBand").
     headBand: true,
     // Five levels, to teach in the order a newcomer learns it: the words and titles, then the big
@@ -921,7 +925,7 @@
     title: ["The Bible ", "in twelve boxes"],
     // How to read it, beside the title, for someone seeing the sheet for the first time.
     deck: ["Read left to right, 1 to 12.", "Each row repeats Presence, Pride, Promise."],
-    meta: ["GENESIS TO REVELATION", "66 BOOKS IN 12 BOXES"],
+    meta: ["66 books in 12 boxes"],
     // The first three rows are the Old Testament and the fourth the New, marked in the margin
     // between rows III and IV.
     // "Testament" means covenant, and each part is named for one.

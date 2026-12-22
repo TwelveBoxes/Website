@@ -345,6 +345,16 @@ svg.blank .slot.revealed rect { opacity: 0; }
 .find-ring { fill: none; stroke: var(--c2); stroke-width: 2; pointer-events: none; animation: find-ring 1.3s ease-in-out 2; }
 @keyframes find-ring { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .replay { display: none; } }
+/* The button between a sheet's opening level and All (twelve.js, "opens"), before View. */
+.morebtn { flex: none; border: 1px solid currentColor; border-radius: 999px; padding: 7px 18px; background: none; color: inherit; cursor: pointer;
+  font: inherit; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.morebtn:hover { background: var(--desk-ink); color: var(--desk); }
+.morebtn:focus-visible { outline: 2px solid var(--c2); outline-offset: 3px; }
+/* On a phone the button takes a line of its own, under View and Print. */
+@media (max-width: 560px) {
+  .sheet-tools .tools-end { flex-wrap: wrap; row-gap: 10px; }
+  .morebtn { order: 1; }
+}
 .canvas { overflow-x: auto; background: var(--paper); border-radius: 2px;
   box-shadow: 0 1px 1px rgb(0 0 0 / .08), 0 4px 10px rgb(0 0 0 / .06), 0 24px 60px rgb(0 0 0 / .14); }
 /* With both sheets shown, the blank one comes first, and each has its page number above it,
@@ -536,7 +546,6 @@ stop.s1 { stop-color: var(--c1); } stop.s2 { stop-color: var(--c2); } stop.s3 { 
 .route { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .branch { fill: none; stroke-width: 2.25; stroke-linecap: round; }
 .branch-end { fill: none; stroke: var(--ink); stroke-width: 2.25; stroke-linecap: round; }
-.scatter { fill: none; stroke: var(--ink4); stroke-width: 1.25; stroke-dasharray: 3 3; stroke-linecap: round; }
 .exile { fill: none; stroke-width: 2.25; stroke-linecap: round; }
 .arrow { fill: var(--c3); }
 /* The return to the next row: the line's colors (set in twelve.js), thinner than the line. */
@@ -581,8 +590,6 @@ svg.blank .find-key :is(.find, .pic) { visibility: visible; }
 .dur { font-size: 9px; fill: var(--ink3); text-anchor: middle; }
 .durline { fill: none; stroke: var(--ink3); stroke-width: .75; }
 .durhead { fill: var(--ink3); }
-.durline.yearspan { stroke: var(--ink2); stroke-width: 1.25; }
-.durhead.yearspan { fill: var(--ink2); }
 .tick { fill: none; stroke: var(--ink); stroke-width: 1.25; stroke-linecap: round; }
 .yearline { fill: none; stroke: var(--ink); stroke-width: 1.25; }
 .tick.foretold { stroke: var(--ink3); stroke-dasharray: 2 1.6; stroke-linecap: butt; }
@@ -612,11 +619,6 @@ svg.blank .find-key :is(.find, .pic) { visibility: visible; }
    book's bar shows through it. */
 .book rect.lead { fill: none; stroke: var(--ink3); stroke-width: .75; stroke-dasharray: 2.5 2; }
 .book.aside text { font-weight: 400; font-style: italic; }
-/* The five poetry books (Job to Song of Solomon) share one look wherever they sit: a rounded
-   outline and italic serif names, unlike the square story books and the dashed books of the same years. */
-.book.poetry rect { fill: var(--paper); stroke: var(--ink3); stroke-width: .75; }
-.book.poetry text, .poem { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 10px; }
-.book.poetry text { fill: var(--ink); }
 .book text.barnote { font-family: var(--serif); font-size: 9px; font-style: italic; font-weight: 400; fill: var(--ink3); text-anchor: end; }
 .bname { font-size: 10px; fill: var(--ink2); }
 .dnum { font-size: 10px; font-weight: 700; }
@@ -624,19 +626,11 @@ svg.blank .find-key :is(.find, .pic) { visibility: visible; }
 .chip { font-size: 10px; font-weight: 600; }
 .bnote { font-family: var(--serif); font-size: 9px; font-style: italic; fill: var(--ink3); text-anchor: end; }
 
-/* Prophets. A diamond is a prophet at one year. An outlined box is a prophet over a span of years. */
-.pname, .book.span text { font-size: 10px; font-weight: 400; fill: var(--ink2); text-anchor: start; }
-/* Kings: a light rounded bar for the years of a king's reign, with his name in small serif italic
-   inside it, so the kings read as people and not as books. */
+/* Kings: names in small serif italic, so the kings read as people and not as books. */
 .king { font-family: var(--serif); font-style: italic; font-size: 10px; fill: var(--ink2); stroke: none; }
-.reign rect { fill: none; stroke: var(--ink4); stroke-width: .75; }
-/* A thin frame around a lane's label and the prophets it names ("in Israel"). */
-.lane-frame { fill: none; stroke: var(--ink4); stroke-width: .75; }
-.reign-lead, .bar-lead, .person-lead { fill: none; stroke: var(--ink4); stroke-width: .75; }
+.bar-lead, .person-lead { fill: none; stroke: var(--ink4); stroke-width: .75; }
 .good-check { fill: none; stroke: var(--ink2); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
-.pyr, .book.span text .pyr { font-size: 9px; font-weight: 600; fill: var(--ink3); font-variant-numeric: tabular-nums; }
-.book.span rect { fill: var(--paper); stroke: var(--ink4); stroke-width: .75; }
-.span-end { fill: none; stroke: var(--ink2); stroke-width: 1.25; }
+.pyr { font-size: 9px; font-weight: 600; fill: var(--ink3); font-variant-numeric: tabular-nums; }
 .pin { fill: var(--ink); }
 
 /* Letters. A round mark is one of Paul's groups and a square mark is another writer. */
@@ -646,6 +640,52 @@ svg.blank .find-key :is(.find, .pic) { visibility: visible; }
 .wmark.other rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1.25; }
 .wmark.other text { font-size: 8px; font-weight: 700; text-anchor: middle; }
 .wline { fill: none; stroke: var(--ink4); stroke-width: .75; }
+
+/* A plain sheet (twelve.js, "plain"), the Bible's quieter look.
+   Sizes. The small words use three sizes, 13, 12 and 11, in place of the six above. At the Bible's
+   letter print width 11 prints at 6 points, so nothing on a letter page is smaller than that.
+   Labels. A grey bar is a book, and an outlined pill is a group of 3 or 12. Everything else is words.
+   Small labels are in ordinary letters, so they are quieter than spaced capitals and take less room. */
+.plain .era { font-size: 1em; letter-spacing: 0; }
+.plain .deck, .plain .col-sub, .plain .gap, .plain .side, .plain .epigraph { font-size: 13px; }
+.plain .mast-meta, .plain .epiref { font-size: 11px; font-weight: 500; letter-spacing: .01em; font-stretch: 100%; }
+.plain .box-title { font-size: 12.5px; letter-spacing: .06em; }
+.plain .box-title .initial { font-size: 15px; }
+.plain .dwell { font-size: 12px; }
+.plain .badgem, .plain .badge text { font-size: 11px; font-weight: 600; letter-spacing: 0; font-stretch: 100%; }
+.plain .row-range { font-size: 12px; }
+.plain .row-sub { font-size: 11px; }
+.plain .shelf-lab { font-size: 11px; font-weight: 500; letter-spacing: 0; font-stretch: 100%; }
+/* A list's heading is set like a box's title, in capitals, and in its column's color, so it reads as
+   a heading and not as the first line of its list. It uses no new font or size. */
+.plain .legend { font-size: 11px; font-weight: 700; letter-spacing: .06em; font-stretch: 88%; stroke: none; }
+.plain .legend.k1 { fill: var(--c1d); }
+.plain .legend.k2 { fill: var(--c2d); }
+.plain .legend.k3 { fill: var(--c3d); }
+/* The exile's track, and a list that runs down a line in time. */
+.plain .exile { stroke-width: 1.5; }
+.plain .exile-years { font-weight: 600; fill: var(--ink); }
+.plain .listline { fill: none; stroke-width: 1.5; }
+.plain .listline.k1 { stroke: var(--c1); }
+.plain .listline.k2 { stroke: var(--c2); }
+.plain .listline.k3 { stroke: var(--c3); }
+.plain .testament { font-size: 11px; letter-spacing: 0; fill: var(--ink3); }
+.plain .person, .plain .date { font-size: 12px; }
+.plain .ndot text, .plain .mark-num { font-size: 11px; }
+.plain .role, .plain .cap, .plain .end-note, .plain .dur, .plain .note, .plain .gap.gap-note { font-size: 11px; }
+.plain .cov { font-size: 12px; }
+.plain .place { font-size: 11px; font-weight: 500; letter-spacing: 0; font-stretch: 100%; }
+.plain .emp { font-size: 11px; font-weight: 600; letter-spacing: 0; font-stretch: 100%; }
+.plain .emp:not(.halo) { fill: var(--ink3); }
+.plain .book text, .plain .chip { font-size: 11px; font-weight: 500; }
+.plain .bname, .plain .lead, .plain .bnote, .plain .dnum { font-size: 11px; }
+.plain .king { font-size: 11px; }
+/* The reference layer (books and details) is a step quieter than the story above it. */
+.plain .bname, .plain .king, .plain .book text { fill: var(--ink2); }
+.plain .rulers { font-size: 11px; }
+/* The story in twelve sentences (bible/index.html, TALE): only at Story, before the books come in. */
+.tale { font-family: var(--serif); font-size: 16px; font-weight: 400; fill: var(--ink2); stroke: none; }
+:root:is([data-level="0"], [data-level="1"], [data-level="3"], [data-level="4"]) :is(.tale, .slot:has(+ .tale)) { display: none; }
 
 /* Levels. Every part of a drawing belongs to a level from 1 to 4 (data-lv), or from 0 to 4 on a
    page with five levels (the Bible), and the Level choice shows the sheet up to one level. */
