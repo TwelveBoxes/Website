@@ -329,6 +329,12 @@
             radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / 0.04), transparent 70%),
             var(--desk);
         }
+        /* The picture is the dark sheet here, close to the page's own color, so it gets a thin edge. */
+        .show {
+          box-shadow:
+            0 0 0 1px rgb(255 255 255 / 0.12),
+            0 34px 70px rgb(0 0 0 / 0.4);
+        }
         .sheet {
           --paper: #24221f;
           --ink: #f1ebdf; --ink2: #d8d1c4; --ink3: #aca598; --ink4: #7d776e; --hair: #3a3733;
@@ -618,12 +624,18 @@
         </div>
         <!-- The real sheet, made with the other pictures by tools/make-share-images.sh. -->
         <a class="show" href="bible/" aria-label="Open the Bible sheet">
-          <img
-            src="assets/pages/bible.webp"
-            width="1000"
-            height="1500"
-            alt="The Bible sheet: four rows of three boxes, with a gold, red and blue line running through them from Creation to the New Creation"
-          />
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/bible-dark.webp"
+            />
+            <img
+              src="assets/pages/bible.webp"
+              width="1000"
+              height="1500"
+              alt="The Bible sheet: four rows of three boxes, with a gold, red and blue line running through them from Creation to the New Creation"
+            />
+          </picture>
         </a>
       </section>
 
@@ -778,13 +790,19 @@
           </div>
         </li>
         <li class="sheet theme-church-history">
-          <img
-            src="assets/pages/church-history.webp"
-            width="500"
-            height="750"
-            loading="lazy"
-            alt=""
-          />
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/church-history-dark.webp"
+            />
+            <img
+              src="assets/pages/church-history.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">AD 70 to today &middot; 2,000 years</p>
             <h3><a href="church-history/">Church History</a></h3>
@@ -1122,13 +1140,19 @@
           </div>
         </li>
         <li class="sheet theme-teachings">
-          <img
-            src="assets/pages/teachings.webp"
-            width="500"
-            height="750"
-            loading="lazy"
-            alt=""
-          />
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/teachings-dark.webp"
+            />
+            <img
+              src="assets/pages/teachings.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">Matthew to Revelation &middot; 12 places</p>
             <h3><a href="teachings/">New Testament Teaching</a></h3>
@@ -1158,13 +1182,19 @@
           </div>
         </li>
         <li class="sheet theme-help">
-          <img
-            src="assets/pages/help.webp"
-            width="500"
-            height="750"
-            loading="lazy"
-            alt=""
-          />
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/help-dark.webp"
+            />
+            <img
+              src="assets/pages/help.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">Psalm 46:1 &middot; 12 hard times</p>
             <h3><a href="help/">Help in Trouble</a></h3>
@@ -1194,13 +1224,19 @@
           </div>
         </li>
         <li class="sheet theme-worship">
-          <img
-            src="assets/pages/worship.webp"
-            width="500"
-            height="750"
-            loading="lazy"
-            alt=""
-          />
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/worship-dark.webp"
+            />
+            <img
+              src="assets/pages/worship.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">Acts 2:42 &middot; Genesis to Revelation</p>
             <h3><a href="worship/">Worship</a></h3>

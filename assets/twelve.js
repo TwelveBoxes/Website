@@ -66,7 +66,7 @@
   // or sheet.css that changes how that sheet looks. Set the date part to today, and the last part
   // to the next number for that day (2026.11.30.1, 2026.11.30.2, then 2026.12.1.1 the next day).
   const VERSIONS = {
-    bible: "2026.12.21.17",
+    bible: "2026.12.22.1",
     history: "2026.12.1.1",
     gospels: "2026.12.21.1",
     church: "2026.12.21.1",
@@ -462,8 +462,7 @@
       "font-weight": ["400", true], "font-stretch": ["100%", true], "font-variant-numeric": ["normal", true],
       "font-variation-settings": ["normal", true],
       "letter-spacing": ["normal", true], "word-spacing": ["0px", true], "text-anchor": ["start", true],
-      "dominant-baseline": ["auto", true], "stop-color": ["rgb(0, 0, 0)"], "stop-opacity": ["1"], transform: ["none"],
-      translate: ["none"], scale: ["none"], "transform-box": ["view-box"], "transform-origin": ["0px 0px"]
+      "dominant-baseline": ["auto", true], "stop-color": ["rgb(0, 0, 0)"], "stop-opacity": ["1"], transform: ["none"]
     };
     const HIDDEN_OK = new Set(["defs", "linearGradient", "radialGradient", "stop"]);
     // "sheet" is the filled or the blank sheet. A poster is always the filled sheet, as a poster
@@ -1924,7 +1923,6 @@
   const OUTLINE = ".tile, .head-band, .head-rule, .tilebar, .hair, .box-num, .box-title, .row-word, .row-num, " +
     ".testament, .testament-line, .route, .branch, .branch-end, .link, .taper, .chev, .arrow";
   function fiveLevels(svg) {
-    svg.classList.add("five");
     svg.querySelectorAll('[data-lv="1"]').forEach(e => {
       if (e.closest(".mast") || e.matches(OUTLINE)) e.dataset.lv = "0";
       else if (e.matches(".dwell, .house, .strike")) e.dataset.lv = "2";
@@ -1939,7 +1937,7 @@
       if (["mark-num", "fact", "keyline", "halo", "deck"].some(c => t.classList.contains(c)) || !t.textContent.trim()) return;
       const bb = t.getBBox();
       if (!bb.width) return;
-      const g = el("g", { class: t.matches(".box-title") ? "slot for-title" : "slot" });
+      const g = el("g", { class: "slot" });
       if (t.hasAttribute("data-lv")) g.setAttribute("data-lv", t.getAttribute("data-lv"));
       // A slot comes in on screen with the word it stands for (render, "--a").
       [...t.classList].filter(c => c.startsWith("a-")).forEach(c => g.classList.add(c));
