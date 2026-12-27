@@ -71,7 +71,7 @@
   // or sheet.css that changes how that sheet looks. Set it to today's date. An older entry still has
   // a fourth part, a number for the day; leave that off when the sheet next changes.
   const VERSIONS = {
-    bible: "2026.12.22",
+    bible: "2026.12.27",
     history: "2026.12.1.1",
     gospels: "2026.12.21.1",
     church: "2026.12.21.1",

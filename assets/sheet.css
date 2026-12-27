@@ -659,7 +659,11 @@ svg.blank .find-key :is(.find, .pic) { visibility: visible; }
 .plain .deck, .plain .col-sub, .plain .gap, .plain .side, .plain .epigraph { font-size: 13px; }
 .plain .mast-meta, .plain .epiref { font-size: 11px; font-weight: 500; letter-spacing: .01em; font-stretch: 100%; }
 .plain .box-title { font-size: 12.5px; letter-spacing: .06em; }
-.plain .box-title .initial { font-size: 15px; }
+/* On the Bible sheet the first letter is set like the row's word in the margin, GOD, LED, THE and WAY,
+   which it helps to spell: the same typeface, larger, in full ink. The rest of the title is a shade
+   quieter, so the three letters of a row read across as that word. */
+.plain .box-title { fill: var(--ink2); }
+.plain .box-title .initial { font-family: var(--display); font-weight: 500; font-variation-settings: "opsz" 16; font-stretch: normal; font-size: 23px; letter-spacing: .02em; fill: var(--ink); }
 .plain .dwell { font-size: 12px; }
 .plain .badgem, .plain .badge text { font-size: 11px; font-weight: 600; letter-spacing: 0; font-stretch: 100%; }
 .plain .row-range { font-size: 12px; }
