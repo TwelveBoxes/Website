@@ -6,7 +6,7 @@
     <title>Twelve Boxes · Printable Bible Charts, Timelines and Posters</title>
     <meta
       name="description"
-      content="Free printable Bible and church history charts, each on one page in twelve boxes: the whole story of Scripture with every book in its place, what the New Testament teaches, worship from Israel to the church, verses for hard times, and the church from AD 70 to today. More sheets are coming soon."
+      content="Free printable Bible and church history charts, each on one page in twelve boxes: the whole story of Scripture with every book in its place, what the New Testament teaches, worship from Israel to the church, verses for hard times, reasons for faith, a guide to sharing it, and the church from AD 70 to today."
     />
     <!-- What shows when a link to this page is shared. The picture is the Bible sheet's
      (assets/share/bible.png) -->
@@ -18,7 +18,7 @@
     />
     <meta
       property="og:description"
-      content="The whole Bible on one printable page, in twelve boxes, from creation to new creation, with what the New Testament teaches and the story of the church from AD 70 to today. More sheets are coming soon."
+      content="The whole Bible on one printable page, in twelve boxes, from creation to new creation, with what the New Testament teaches and the story of the church from AD 70 to today."
     />
     <meta property="og:url" content="https://twelveboxes.com/" />
     <meta
@@ -314,6 +314,11 @@
         --c2: #8f5e2a; --c2d: #6f4519;
         --c3: #4a8a2e; --c3d: #376a1f;
       }
+      .sheet.theme-evangelism {
+        --c1: #b5325f; --c1d: #8f244a;
+        --c2: #1f7390; --c2d: #155a72;
+        --c3: #b06a12; --c3d: #87500b;
+      }
       /* The small drawing's frames, dots and lines (drawn by the script at the end of the page). */
       .sheet {
         --mini-frame: #d6d1c7;
@@ -380,6 +385,12 @@
           --c1: #6f97d6; --c1d: #9cb8e6;
           --c2: #c9945a; --c2d: #dcb283;
           --c3: #86c05a; --c3d: #a9d487;
+        }
+        .sheet.theme-evangelism {
+          --paper: #351d15; --mini-frame: #5b463e;
+          --c1: #e8769c; --c1d: #f0a0ba;
+          --c2: #5fb4cf; --c2d: #92cde0;
+          --c3: #dfa04c; --c3d: #ebbd80;
         }
         /* The list of sheets coming soon sits on the page itself, so its small lines use the
            page's light ink. */
@@ -642,7 +653,19 @@
       <h2 class="group-head">The story, in order</h2>
       <ul class="sheets">
         <li class="sheet">
-          <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/bible-dark.webp"
+            />
+            <img
+              src="assets/pages/bible.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">Genesis to Revelation &middot; 66 books</p>
             <h3><a href="bible/">The Bible</a></h3>
@@ -671,11 +694,19 @@
           </div>
         </li>
         <li class="sheet">
-          <svg
-            class="mini roster"
-            viewBox="0 0 116 150"
-            aria-hidden="true"
-          ></svg>
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/history-dark.webp"
+            />
+            <img
+              src="assets/pages/history.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">Joshua to Esther &middot; 12 books</p>
             <h3><a href="history/">The History Books</a></h3>
@@ -704,7 +735,19 @@
           </div>
         </li>
         <li class="sheet">
-          <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/gospels-dark.webp"
+            />
+            <img
+              src="assets/pages/gospels.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">Birth to ascension &middot; 4 Gospels</p>
             <h3><a href="gospels/">The Gospels</a></h3>
@@ -733,7 +776,19 @@
           </div>
         </li>
         <li class="sheet">
-          <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/church-dark.webp"
+            />
+            <img
+              src="assets/pages/church.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">Acts to Revelation &middot; 23 books</p>
             <h3><a href="church/">The Church</a></h3>
@@ -761,7 +816,19 @@
           </div>
         </li>
         <li class="sheet">
-          <svg class="mini" viewBox="0 0 116 150" aria-hidden="true"></svg>
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/revelation-dark.webp"
+            />
+            <img
+              src="assets/pages/revelation.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">Chapters 1 to 22</p>
             <h3><a href="revelation/">Revelation</a></h3>
@@ -835,11 +902,19 @@
       <h2 class="group-head">People and places</h2>
       <ul class="sheets">
         <li class="sheet">
-          <svg
-            class="mini roster"
-            viewBox="0 0 116 150"
-            aria-hidden="true"
-          ></svg>
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/tribes-dark.webp"
+            />
+            <img
+              src="assets/pages/tribes.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">The four camps of Numbers 2 &middot; 12 tribes</p>
             <h3><a href="tribes/">The Tribes</a></h3>
@@ -868,11 +943,19 @@
           </div>
         </li>
         <li class="sheet">
-          <svg
-            class="mini roster"
-            viewBox="0 0 116 150"
-            aria-hidden="true"
-          ></svg>
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/disciples-dark.webp"
+            />
+            <img
+              src="assets/pages/disciples.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">Three groups of four &middot; 12 disciples</p>
             <h3><a href="disciples/">The Disciples</a></h3>
@@ -901,11 +984,19 @@
           </div>
         </li>
         <li class="sheet">
-          <svg
-            class="mini roster"
-            viewBox="0 0 116 150"
-            aria-hidden="true"
-          ></svg>
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/nations-dark.webp"
+            />
+            <img
+              src="assets/pages/nations.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">Israel's neighbors &middot; 12 nations</p>
             <h3><a href="nations/">The Nations</a></h3>
@@ -935,11 +1026,19 @@
           </div>
         </li>
         <li class="sheet">
-          <svg
-            class="mini roster"
-            viewBox="0 0 116 150"
-            aria-hidden="true"
-          ></svg>
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/gates-dark.webp"
+            />
+            <img
+              src="assets/pages/gates.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">The city of Ezekiel 48 &middot; 12 gates</p>
             <h3><a href="gates/">The Gates</a></h3>
@@ -973,11 +1072,19 @@
       <h2 class="group-head">Worship and teaching</h2>
       <ul class="sheets">
         <li class="sheet">
-          <svg
-            class="mini roster"
-            viewBox="0 0 116 150"
-            aria-hidden="true"
-          ></svg>
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/feasts-dark.webp"
+            />
+            <img
+              src="assets/pages/feasts.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">The Hebrew year &middot; 12 months</p>
             <h3><a href="feasts/">The Feasts</a></h3>
@@ -1007,11 +1114,19 @@
           </div>
         </li>
         <li class="sheet">
-          <svg
-            class="mini roster"
-            viewBox="0 0 116 150"
-            aria-hidden="true"
-          ></svg>
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/temple-dark.webp"
+            />
+            <img
+              src="assets/pages/temple.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">Tabernacle to new Jerusalem &middot; 4 dwellings</p>
             <h3><a href="temple/">The Temple</a></h3>
@@ -1040,11 +1155,19 @@
           </div>
         </li>
         <li class="sheet">
-          <svg
-            class="mini roster"
-            viewBox="0 0 116 150"
-            aria-hidden="true"
-          ></svg>
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/breastpiece-dark.webp"
+            />
+            <img
+              src="assets/pages/breastpiece.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">Exodus 28 &middot; 12 stones</p>
             <h3><a href="breastpiece/">The Breastpiece</a></h3>
@@ -1073,11 +1196,19 @@
           </div>
         </li>
         <li class="sheet">
-          <svg
-            class="mini roster"
-            viewBox="0 0 116 150"
-            aria-hidden="true"
-          ></svg>
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/parables-dark.webp"
+            />
+            <img
+              src="assets/pages/parables.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">Four sets of three &middot; 12 parables</p>
             <h3><a href="parables/">The Parables</a></h3>
@@ -1107,11 +1238,19 @@
           </div>
         </li>
         <li class="sheet">
-          <svg
-            class="mini roster"
-            viewBox="0 0 116 150"
-            aria-hidden="true"
-          ></svg>
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/prophecies-dark.webp"
+            />
+            <img
+              src="assets/pages/prophecies.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">Luke 24:44 &middot; 12 prophecies</p>
             <h3><a href="prophecies/">The Prophecies</a></h3>
@@ -1265,11 +1404,19 @@
           </div>
         </li>
         <li class="sheet theme-apologetics">
-          <svg
-            class="mini roster"
-            viewBox="0 0 116 150"
-            aria-hidden="true"
-          ></svg>
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/apologetics-dark.webp"
+            />
+            <img
+              src="assets/pages/apologetics.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
           <div>
             <p class="meta">1 Peter 3:15 &middot; 12 questions</p>
             <h3><a href="apologetics/">Apologetics</a></h3>
@@ -1295,6 +1442,48 @@
                 >Print blank</a
               >
               <a class="view" href="apologetics/">View &rarr;</a>
+            </div>
+          </div>
+        </li>
+        <li class="sheet theme-evangelism">
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="assets/pages/evangelism-dark.webp"
+            />
+            <img
+              src="assets/pages/evangelism.webp"
+              width="500"
+              height="750"
+              loading="lazy"
+              alt=""
+            />
+          </picture>
+          <div>
+            <p class="meta">1 Corinthians 3:6 &middot; 12 places</p>
+            <h3><a href="evangelism/">Evangelism</a></h3>
+            <p class="cols">
+              <span>Heart</span><span class="dot">&middot;</span
+              ><span>Head</span><span class="dot">&middot;</span
+              ><span>Feet</span>
+            </p>
+            <p class="about">
+              Twelve places a person can be on the way to Jesus, each with
+              someone in the Bible like them, what to do, a question to ask, a
+              book, and a verse to share.
+            </p>
+            <div class="actions">
+              <a
+                class="btn solid"
+                href="evangelism/?print&amp;sheet=filled&amp;level=4&amp;ink=color"
+                >Print</a
+              >
+              <a
+                class="btn"
+                href="evangelism/?print&amp;sheet=blank&amp;level=4&amp;ink=color"
+                >Print blank</a
+              >
+              <a class="view" href="evangelism/">View &rarr;</a>
             </div>
           </div>
         </li>

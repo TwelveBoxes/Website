@@ -38,7 +38,8 @@
       { slug: "teachings", name: "Teachings" },
       { slug: "help", name: "Help" },
       { slug: "worship", name: "Worship" },
-      { slug: "apologetics", name: "Apologetics" }
+      { slug: "apologetics", name: "Apologetics" },
+      { slug: "evangelism", name: "Evangelism" }
     ] }
   ];
   const PAGES = MAIN.concat(...MORE.map(g => g.pages));
@@ -52,7 +53,11 @@
   // their pages open with a note that visitors cannot see them, so they can be worked on. The
   // all/ page (or ?all on the home page) shows every sheet, as the home page did before any were
   // finished. Add ?public to an address to see exactly what a visitor gets, redirects included.
-  const LIVE = ["bible", "church-history", "teachings", "help", "worship"];
+  //
+  // Since 2026-12-27 every sheet is public. A new sheet stays unfinished until it is added here.
+  const LIVE = ["bible", "history", "gospels", "church", "revelation", "church-history",
+    "tribes", "disciples", "nations", "gates", "feasts", "temple", "breastpiece", "parables",
+    "prophecies", "teachings", "help", "worship", "apologetics", "evangelism"];
 
   // The site's root folder, worked out from where this file lives (assets/site.js).
   const root = new URL("..", document.currentScript.src);
@@ -146,10 +151,9 @@
       if (!soon(p)) return make("a", attrs, p.name);
       return window.twelveOpenSoon ? make("a", Object.assign(attrs, { class: "soon" }), p.name) : make("span", { class: "soon" }, p.name);
     };
-    // The bar shows the finished sheets of the story. The unfinished ones move into the menu. As a
-    // visitor sees it, the bar also shows the finished sheets from the menu's groups, after the
-    // story, so every finished sheet is in view without opening the menu.
-    const bar = MAIN.filter(p => !soon(p)).concat(showAll ? [] : MORE.flatMap(g => g.pages).filter(p => LIVE.includes(p.slug)));
+    // The bar shows the finished sheets of the story. The unfinished ones move into the menu, with
+    // the sheets from the other groups.
+    const bar = MAIN.filter(p => !soon(p));
     const later = MAIN.filter(soon);
     const groups = (later.length ? [{ group: "The story, in order", pages: later }] : []).concat(MORE);
     const anySoon = groups.some(g => g.pages.some(soon));
@@ -160,8 +164,9 @@
       make("div", { class: "menu" },
         ...(anySoon ? [make("p", { class: "menu-note" }, "More sheets are coming soon.")] : []),
         ...groups.map(g => make("div", { class: "group" }, make("p", {}, g.group), ...g.pages.map(pageLink))),
-        // On this computer only, a link to the page of every sheet, finished or not.
-        ...(window.twelveOpenSoon ? [make("a", { class: "menu-foot", href: link("all/") }, "All sheets, on this computer")] : []),
+        // On this computer only, and only while some sheets are unfinished, a link to the page of
+        // every sheet.
+        ...(window.twelveOpenSoon && anySoon ? [make("a", { class: "menu-foot", href: link("all/") }, "All sheets, on this computer")] : []),
         // Under the sheets, a link to the page about the site, its sources and corrections.
         make("a", location.pathname.includes("/about/") ? { class: "menu-foot", href: link("about/"), "aria-current": "page" } : { class: "menu-foot", href: link("about/") },
           "About, sources and corrections")));

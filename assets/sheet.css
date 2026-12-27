@@ -11,8 +11,8 @@
 
    Color. Each column has one color: gold, crimson, blue (green, violet, copper on church history,
    teal, rose, indigo on New Testament teaching, plum, olive, sky on Help in trouble, slate,
-   wine, flame on Worship, and ink blue, sepia, leaf green on Apologetics, so each reads as its
-   own sheet). The line changes color as it
+   wine, flame on Worship, ink blue, sepia, leaf green on Apologetics, and rose, harbor
+   blue, amber on Evangelism, so each reads as its own sheet). The line changes color as it
    passes through the columns. The color is also on the rule under each box's heading (on a
    roster sheet, the bar at the top of each box), the
    box number, the badges and the houses. Everything else is black and grey, and nothing
@@ -64,7 +64,7 @@
    stays white, to save ink, and B&W stays white. The hairlines, frames and fills of each are the
    paper made a fixed step lighter or darker, so they sit the same way on every tone. Gold, red and
    blue are the same on every Bible sheet; church history, New Testament teaching, Help in
-   trouble, Worship and Apologetics have their own three. A new sheet needs an entry here; without one it keeps
+   trouble, Worship, Apologetics and Evangelism have their own three. A new sheet needs an entry here; without one it keeps
    the warm near-black and white paper. */
 :root { --poster-paper: #fff; --poster-hair: #ebe7e0; --poster-fill: #efece6; --poster-frame: #d6d1c7; }
 /* The Bible: warm black, warm ivory. */
@@ -137,6 +137,15 @@
   --c1: #2b4a7e; --c1d: #1f3762; --c2: #8f5e2a; --c2d: #6f4519; --c3: #4a8a2e; --c3d: #376a1f; }
 :root[data-sheet="apologetics"][data-ink="dark"] .canvas, svg:root[data-sheet="apologetics"][data-ink="dark"] {
   --c1: #6f97d6; --c1d: #9cb8e6; --c2: #c9945a; --c2d: #dcb283; --c3: #86c05a; --c3d: #a9d487; }
+/* Evangelism: deep rust, pale peach. Its own column colors: rose for the heart, harbor blue for the
+   head, and amber, a dusty road, for the feet. */
+:root[data-sheet="evangelism"] {
+  --night: #2b1710; --night-hair: #402c24; --night-frame: #5b463e; --night-fill: #3e2a22;
+  --poster-paper: #f8ede4; --poster-hair: #e2d7ce; --poster-fill: #e6dbd2; --poster-frame: #cabfb6; }
+:root[data-sheet="evangelism"]:not([data-ink="black"]) {
+  --c1: #b5325f; --c1d: #8f244a; --c2: #1f7390; --c2d: #155a72; --c3: #b06a12; --c3d: #87500b; }
+:root[data-sheet="evangelism"][data-ink="dark"] .canvas, svg:root[data-sheet="evangelism"][data-ink="dark"] {
+  --c1: #e8769c; --c1d: #f0a0ba; --c2: #5fb4cf; --c2d: #92cde0; --c3: #dfa04c; --c3d: #ebbd80; }
 /* People and places. Each of the four differs from the others in its set. */
 /* The tribes: deep olive, pale khaki. */
 :root[data-sheet="tribes"] {

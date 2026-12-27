@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Evangelism Chart, Printable · Twelve Boxes</title>
+<meta name="description" content="Personal evangelism on one printable page: twelve places a person can be, from far from God to sharing the faith, each with someone in the Bible like them, what to do, a question to ask, a book and a verse.">
+<!-- What shows when a link to this page is shared. The picture is this sheet at ?card. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Twelve Boxes">
+<meta property="og:title" content="Come and see: evangelism in twelve boxes">
+<meta property="og:description" content="Twelve places a person can be on the way to Jesus, each with someone in the Bible like them, what to do, a question to ask, a book and a verse to share.">
+<meta property="og:url" content="https://twelveboxes.com/evangelism/">
+<meta property="og:image" content="https://twelveboxes.com/assets/share/evangelism.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the sheet: its title, its three columns and its first row of boxes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- For search engines: the page's one address, and what the page is (a free teaching chart). -->
+<link rel="canonical" href="https://twelveboxes.com/evangelism/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "Come and see: evangelism in twelve boxes", "description": "Personal evangelism on one printable page: twelve places a person can be, from far from God to sharing the faith, each with someone in the Bible like them, what to do, a question to ask, a book and a verse.", "url": "https://twelveboxes.com/evangelism/", "image": "https://twelveboxes.com/assets/share/evangelism.png", "learningResourceType": "Chart", "educationalUse": "Teaching", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Twelve Boxes", "url": "https://twelveboxes.com/"}}
+</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main>
+  <!-- What is on the sheet, as text (sheet.css, .sheet-about). Keep it in step with the data below. -->
+  <div class="sheet-about">
+    <h2>On this sheet</h2>
+    <p>Twelve places a person can be on the way to Jesus. Each box gives someone in the Bible who was there, what you can do, a question to ask, a book to read, and a verse to share. Two questions find the box. How close are they: far, curious, near or new? And is it their heart, their head or their feet? The heart needs love, the head needs an explanation, and the feet need an invitation.</p>
+    <ol>
+      <li><b>Far</b><span>Resists · Ignores · Avoids</span></li>
+      <li><b>Curious</b><span>Wonders · Asks · Looks</span></li>
+      <li><b>Near</b><span>Regrets · Understands · Counts the cost</span></li>
+      <li><b>New</b><span>Believes · Learns · Goes</span></li>
+    </ol>
+    <p>The boxes help you think about what a person needs next. They do not measure how saved someone is: a person passes "from death to life" (John 5:24), and only God can bring them across. People also skip boxes, go back, or stay in one for years. Aim for the next box, not the last one.</p>
+    <p>Print it on letter paper at 100% scale, filled to keep or blank to fill in from memory. The Print menu also makes posters, from 11 × 17 to 36 × 48 inches.</p>
+    <p class="more"><a href="../">All the sheets</a> · <a href="../about/">About and sources</a></p>
+  </div>
+</main>
+
+<script src="../assets/twelve.js"></script>
+<script>
+  // ---------------------------------------------------------------
+  // Come and see (evangelism), in twelve boxes: the data. assets/twelve.js draws it as a roster,
+  // one place a person can be to a box, like Apologetics.
+  //
+  // The rows are how close a person is: far, curious, near, and new (a new believer). "Far" and
+  // "near" are Paul's words in Ephesians 2:13. Boxes 1 to 9 come before faith and 10 to 12 after
+  // it. The line in the gap above the last row says so, because nobody is partly saved.
+  //
+  // The columns are the part of the person that has to move next, the same in every row, and each
+  // one asks something different of the friend who is helping:
+  //   Heart   what they feel, so love them
+  //   Head    what they think, so explain
+  //   Feet    what they do, so invite them
+  //
+  // To make the sheet easy to remember, each box is named with a verb, and its person in the Bible
+  // fits the column: Lydia, whose heart the Lord opened, is under Heart, and the lost son, who went
+  // to a far country, is under Feet. The verses to share in boxes 7 to 10 are the Romans Road.
+  //
+  // Every box gives the same four lines, and a verse at the foot:
+  //   Like    someone in the Bible who was there; at the right, the story to read
+  //   Do      a step for the friend; at the right, a verse for the friend
+  //   Ask     a question to ask
+  //   Read    a book for a person in that box; at the right, its author
+  //   Share   a verse for the person, in ESV wording
+  // ---------------------------------------------------------------
+
+  const COLS = [
+    { word: "Heart", sub: "what they feel, so love them", tip: "What a person feels and wants. An argument seldom helps here. Kindness, prayer and your own story do. \"The Lord opened her heart\" (Acts 16:14 ESV)." },
+    { word: "Head", sub: "what they think, so explain", tip: "What a person thinks, or has never thought about. Here a good question or a clear answer helps. Paul \"reasoned with them from the Scriptures\" (Acts 17:2 ESV)." },
+    { word: "Feet", sub: "what they do, so invite them", tip: "Which way a person is moving. Here an invitation helps: to a meal, to read a Gospel, to follow Jesus, to come along. \"How beautiful are the feet of those who preach the good news!\" (Romans 10:15 ESV)." }
+  ];
+
+  const FIELDS = ["Like", "Do", "Ask", "Read"];
+
+  const rows = [
+    {
+      name: "Far",
+      range: ["not looking", "for God"],
+      gap: "Two questions find the box. How close are they? And is it the heart, the head or the feet?",
+      boxes: [
+        { name: "Resists", sub: "“Don't talk to me about God.”",
+          tip: "Someone who is against the faith, or angry at God. There is often a story behind it, such as a loss, or harm done by a church. Listen for the story.",
+          facts: [
+            { text: "Saul, before Damascus", ref: "Acts 9:1", tip: "Saul hunted Christians, \"still breathing threats and murder against the disciples of the Lord\" (Acts 9:1 ESV). Jesus met him on the road, and he became Paul. Nobody is too far away to pray for." },
+            { text: "pray, and be kind", ref: "Matthew 5:44", tip: "\"Love your enemies and pray for those who persecute you\" (Matthew 5:44 ESV). Do not try to win an argument: \"the Lord's servant must not be quarrelsome but kind to everyone\" (2 Timothy 2:24 ESV)." },
+            { text: "What has church been like for you?", tip: "It lets them tell the story behind the anger. Listen without defending. If a Christian hurt them, say that it was wrong." },
+            { text: "Surprised by Joy", ref: "C. S. Lewis", tip: "Lewis tells how he went from atheist to believer, against his own wishes (1955). It is good for someone who does not want God to be real, because the writer did not either." }
+          ],
+          key: { lines: ["Christ Jesus came into the world", "to save sinners."], ref: "1 Timothy 1:15", tip: "\"Christ Jesus came into the world to save sinners, of whom I am the foremost\" (1 Timothy 1:15 ESV). Paul wrote it, the same man who once hunted Christians." } },
+        { name: "Ignores", sub: "“I never really think about it.”",
+          tip: "Someone who is not against God, but busy or comfortable, and does not see why it matters. Answers do not help yet, because they have not asked anything.",
+          facts: [
+            { text: "Gallio, the governor", ref: "Acts 18:17", tip: "Paul was brought to Gallio's court in Corinth. Gallio called it \"a matter of questions about words and names\" (Acts 18:15 ESV) and \"paid no attention to any of this\" (18:17 ESV)." },
+            { text: "ask, then listen", ref: "James 1:19", tip: "\"Let every person be quick to hear, slow to speak, slow to anger\" (James 1:19 ESV). A good question can start someone thinking when a speech would not." },
+            { text: "What matters most to you, and why?", tip: "Most people have an answer, but few have been asked. It moves the talk from small things to what they live for." },
+            { text: "Pensées", ref: "Blaise Pascal", tip: "Pascal, a mathematician, left these notes for a defense of the faith, published in 1670 after his death. He writes about how people keep busy so they do not have to think about death or God. It is made of short pieces, so it is easy to dip into." }
+          ],
+          key: { lines: ["What does it profit a man to gain", "the whole world and forfeit his soul?"], ref: "Mark 8:36", tip: "\"For what does it profit a man to gain the whole world and forfeit his soul?\" (Mark 8:36 ESV). See also the rich fool, who planned for everything except his death (Luke 12:16-21)." } },
+        { name: "Avoids", sub: "“I'm fine. I'll pass.”",
+          tip: "Someone who keeps their distance from church and Christians. They may believe some of it, or once did. Trust comes before talk.",
+          facts: [
+            { text: "the lost son, far from home", ref: "Luke 15:13", tip: "In Jesus' story the younger son \"took a journey into a far country\" (Luke 15:13 ESV). When he turned back, \"while he was still a long way off, his father saw him and felt compassion, and ran\" (15:20 ESV)." },
+            { text: "share a meal", ref: "Luke 15:2", tip: "Jesus' critics complained, \"This man receives sinners and eats with them\" (Luke 15:2 ESV). A meal is an easy first invitation, and it asks nothing in return." },
+            { text: "Want to come over for dinner?", tip: "Someone who would say no to church will often say yes to dinner. Be a real friend, whether or not they ever take another step." },
+            { text: "The Prodigal God", ref: "Tim Keller", tip: "Keller's short book on the lost son (2008). It speaks to people who ran from God and also to people who were put off by religion, like the older brother." }
+          ],
+          key: { lines: ["The Son of Man came to seek", "and to save the lost."], ref: "Luke 19:10", tip: "\"For the Son of Man came to seek and to save the lost\" (Luke 19:10 ESV). God is not waiting for them to find their own way back." } }
+      ]
+    },
+    {
+      name: "Curious",
+      range: ["starting", "to look"],
+      gap: "Aim for the next box, not the last one. People skip boxes, go back, or stay in one for years.",
+      boxes: [
+        { name: "Wonders", sub: "“Maybe there is something to it.”",
+          tip: "Someone who has begun to want what faith offers. It may have started with a birth, a death, or a friend whose life looks different.",
+          facts: [
+            { text: "the woman at the well", ref: "John 4:15", tip: "She starts out wary, then says, \"Sir, give me this water, so that I will not be thirsty\" (John 4:15 ESV). By the end of the chapter she has asked her questions, met the Messiah, and gone to tell her town. She passes through most of this sheet in one day." },
+            { text: "tell your own story", ref: "Mark 5:19", tip: "Jesus to a man he had healed: \"Go home to your friends and tell them how much the Lord has done for you\" (Mark 5:19 ESV). Keep it short and true: before, how you met Jesus, and since." },
+            { text: "What got you thinking about God?", tip: "It shows what God may already be doing, so you can join in there instead of starting somewhere else." },
+            { text: "Confessions", ref: "Augustine", tip: "Augustine's prayer about his restless years and how God found him (about AD 400). Its first page says to God, \"our heart is restless until it rests in you.\" Pick a modern translation." }
+          ],
+          key: { lines: ["You will seek me and find me, when", "you seek me with all your heart."], ref: "Jeremiah 29:13", tip: "Jeremiah 29:13 ESV. God said it to his people in exile, far from home. See also \"Oh, taste and see that the LORD is good!\" (Psalm 34:8 ESV)." } },
+        { name: "Asks", sub: "“But how can that be true?”",
+          tip: "Someone with real questions, about suffering, science, the Bible, or other religions. Questions are a good sign. The Apologetics sheet answers twelve of the most common ones.",
+          facts: [
+            { text: "Nicodemus, at night", ref: "John 3:9", tip: "A teacher of Israel who came to Jesus after dark with his questions: \"How can these things be?\" (John 3:9 ESV). Jesus took time with him. Later Nicodemus helped to bury him (19:39)." },
+            { text: "answer honestly, and gently", ref: "1 Peter 3:15", tip: "Be ready to give \"a reason for the hope that is in you; yet do it with gentleness and respect\" (1 Peter 3:15 ESV). \"I don't know, but I will find out\" is a good answer too." },
+            { text: "What is your biggest question?", tip: "It gets to the question that matters to them, which may not be the one you prepared for." },
+            { text: "Mere Christianity", ref: "C. S. Lewis", tip: "Lewis explains what Christians believe, and why, in plain words. It began as radio talks during the Second World War (1952). Tim Keller's The Reason for God (2008) takes up more recent questions." }
+          ],
+          key: { lines: ["Come now, let us reason together,", "says the LORD."], ref: "Isaiah 1:18", tip: "\"Come now, let us reason together, says the LORD: though your sins are like scarlet, they shall be as white as snow\" (Isaiah 1:18 ESV). God invites the conversation, and it leads to forgiveness." } },
+        { name: "Looks", sub: "“Who is he, really?”",
+          tip: "Someone who has come to look at Jesus himself. Help them meet him in the Gospels, and let him speak for himself.",
+          facts: [
+            { text: "Zacchaeus, up a tree", ref: "Luke 19:4", tip: "A rich tax collector who \"was seeking to see who Jesus was\" (Luke 19:3 ESV), so he ran ahead and climbed a sycamore tree. Jesus stopped, called him by name, and went home with him." },
+            { text: "read a Gospel together", ref: "Acts 8:35", tip: "Philip sat with an Ethiopian official who was reading Isaiah, \"and beginning with this Scripture he told him the good news about Jesus\" (Acts 8:35 ESV). Mark is the shortest Gospel, and John says why it was written." },
+            { text: "Who do you think Jesus is?", tip: "Jesus asked it himself: \"But who do you say that I am?\" (Mark 8:29 ESV). Ask it again after a few chapters." },
+            { text: "The Case for Christ", ref: "Lee Strobel", tip: "Strobel, a newspaper reporter and an atheist, set out to test the claims about Jesus by questioning scholars, and came to believe (1998). Read it beside a Gospel, not in place of one." }
+          ],
+          key: { lines: ["These are written so that you may", "believe that Jesus is the Christ."], ref: "John 20:31", tip: "\"These are written so that you may believe that Jesus is the Christ, the Son of God, and that by believing you may have life in his name\" (John 20:31 ESV)." } }
+      ]
+    },
+    {
+      name: "Near",
+      range: ["the gospel", "is personal"],
+      gap: "Here a person passes “from death to life” (John 5:24). Nobody is partly saved, and God does the saving.",
+      boxes: [
+        { name: "Regrets", sub: "“I'm not okay.”",
+          tip: "Someone who sees their own sin, and not only the world's. Do not rush past it or explain it away. \"Godly grief produces a repentance that leads to salvation\" (2 Corinthians 7:10 ESV).",
+          facts: [
+            { text: "the tax collector, praying", ref: "Luke 18:13", tip: "He would not even look up, \"but beat his breast, saying, 'God, be merciful to me, a sinner!'\" (Luke 18:13 ESV). Jesus says he went home justified (18:14)." },
+            { text: "talk about grace", ref: "Ephesians 2:8", tip: "\"For by grace you have been saved through faith. And this is not your own doing; it is the gift of God\" (Ephesians 2:8 ESV). Say that you needed it too." },
+            { text: "What would being forgiven mean to you?", tip: "It turns them from what they did toward what God offers." },
+            { text: "All of Grace", ref: "Charles Spurgeon", tip: "Spurgeon, a London preacher, wrote this short book for people who want to be saved and think they are not good enough (1880s). It is free to read online." }
+          ],
+          key: { lines: ["All have sinned and fall short", "of the glory of God."], ref: "Romans 3:23", tip: "\"For all have sinned and fall short of the glory of God, and are justified by his grace as a gift\" (Romans 3:23-24 ESV). Read both verses together. This is the first of four verses called the Romans Road, in boxes 7 to 10." } },
+        { name: "Understands", sub: "“He did that for me?”",
+          tip: "Someone who is beginning to see what the cross means, and that it was for them. Keep it plain, and leave out church words.",
+          facts: [
+            { text: "Cornelius, the centurion", ref: "Acts 10:33", tip: "A Roman officer who feared God and gathered his household to hear Peter explain the good news: \"everyone who believes in him receives forgiveness of sins through his name\" (Acts 10:43 ESV)." },
+            { text: "explain the cross simply", ref: "1 Corinthians 15:3", tip: "Paul's own summary: \"Christ died for our sins in accordance with the Scriptures,\" \"he was buried,\" and \"he was raised on the third day\" (1 Corinthians 15:3-4 ESV)." },
+            { text: "In your own words, why did Jesus die?", tip: "It shows what they have understood, and what still needs explaining." },
+            { text: "Basic Christianity", ref: "John Stott", tip: "Stott explains who Jesus is, what is wrong with us, what Jesus did about it, and how to respond (1958). It is short and clear." }
+          ],
+          key: { lines: ["While we were still sinners,", "Christ died for us."], ref: "Romans 5:8", tip: "\"But God shows his love for us in that while we were still sinners, Christ died for us\" (Romans 5:8 ESV). The second verse of the Romans Road." } },
+        { name: "Counts the cost", sub: "“What would I have to give up?”",
+          tip: "Someone who believes it may be true, and is deciding whether to follow. Do not hide the cost, and do not push. Do give a clear invitation.",
+          facts: [
+            { text: "the rich young man", ref: "Mark 10:22", tip: "Jesus, \"looking at him, loved him,\" and told him what it would cost (Mark 10:21 ESV). \"He went away sorrowful, for he had great possessions\" (10:22 ESV). Jesus let him go, and did not lower the price." },
+            { text: "invite them to follow Jesus", ref: "Luke 14:28", tip: "Be honest about it, as Jesus was: \"which of you, desiring to build a tower, does not first sit down and count the cost\" (Luke 14:28 ESV). Then ask plainly whether they want to follow him, and offer to pray with them." },
+            { text: "What is holding you back?", tip: "The answer may be a question, a habit, a relationship, or fear of what family will say. Sometimes the answer is \"nothing.\"" },
+            { text: "The Cost of Discipleship", ref: "Bonhoeffer", tip: "Dietrich Bonhoeffer, a German pastor, wrote about costly grace and cheap grace in 1937. He was put to death in 1945 for opposing the Nazis. It is a harder read than the others." }
+          ],
+          key: { lines: ["The free gift of God is eternal life", "in Christ Jesus our Lord."], ref: "Romans 6:23", tip: "\"For the wages of sin is death, but the free gift of God is eternal life in Christ Jesus our Lord\" (Romans 6:23 ESV). Following Jesus costs a great deal, but salvation cannot be bought. The third verse of the Romans Road." } }
+      ]
+    },
+    {
+      name: "New",
+      range: ["a new life", "in Christ"],
+      boxes: [
+        { name: "Believes", sub: "“Jesus is Lord.”",
+          tip: "Someone who has trusted Jesus. \"For with the heart one believes and is justified\" (Romans 10:10 ESV). \"If anyone is in Christ, he is a new creation\" (2 Corinthians 5:17 ESV).",
+          facts: [
+            { text: "Lydia, by the river", ref: "Acts 16:14", tip: "A seller of purple cloth in Philippi. \"The Lord opened her heart to pay attention to what was said by Paul\" (Acts 16:14 ESV), and she and her household were baptized. The jailer in the same chapter asks, \"what must I do to be saved?\" (16:30 ESV)." },
+            { text: "celebrate, and talk baptism", ref: "Luke 15:7", tip: "\"There will be more joy in heaven over one sinner who repents than over ninety-nine righteous persons who need no repentance\" (Luke 15:7 ESV). In Acts, new believers are baptized soon after (2:41, 8:38, 16:33)." },
+            { text: "Who do you want to tell first?", tip: "Saying it out loud to someone makes it firmer: \"confess with your mouth that Jesus is Lord\" (Romans 10:9 ESV)." },
+            { text: "The Pilgrim's Progress", ref: "John Bunyan", tip: "Bunyan's story of a man named Christian, whose burden falls off at the cross and who then has a long road still to walk (1678). It shows a new believer that hard days are part of the way. Pick a modern-English edition." }
+          ],
+          key: { lines: ["Everyone who calls on the name", "of the Lord will be saved."], ref: "Romans 10:13", tip: "Romans 10:13 ESV, quoting Joel 2:32. The last verse of the Romans Road." } },
+        { name: "Learns", sub: "“Teach me more.”",
+          tip: "Someone growing in the faith, with a church around them: \"be transformed by the renewal of your mind\" (Romans 12:2 ESV). This is the box most often left out, and new believers need a friend here most.",
+          facts: [
+            { text: "the 3,000 in Jerusalem", ref: "Acts 2:42", tip: "After Pentecost the new believers \"devoted themselves to the apostles' teaching and the fellowship, to the breaking of bread and the prayers\" (Acts 2:42 ESV). The Worship sheet follows those four." },
+            { text: "bring them to church with you", ref: "Hebrews 10:25", tip: "\"Not neglecting to meet together, as is the habit of some, but encouraging one another\" (Hebrews 10:25 ESV). Sit with them. Read the Bible and pray together during the week too." },
+            { text: "What stood out in what you read?", tip: "It works for any passage, and keeps the talk on the Bible. Answer it yourself too." },
+            { text: "Knowing God", ref: "J. I. Packer", tip: "Packer explains who God is, one chapter at a time, and says that knowing about him is not the same as knowing him (1973). It is good to read with a friend, a chapter a week." }
+          ],
+          key: { lines: ["Grow in the grace and knowledge of", "our Lord and Savior Jesus Christ."], ref: "2 Peter 3:18", tip: "\"But grow in the grace and knowledge of our Lord and Savior Jesus Christ\" (2 Peter 3:18 ESV)." } },
+        { name: "Goes", sub: "“Come and see.”",
+          tip: "Someone who now brings others. New believers often do this best, because most of their friends are still in the first row. So the sheet starts again at box 1.",
+          facts: [
+            { text: "Andrew, and his brother", ref: "John 1:41", tip: "\"He first found his own brother Simon and said to him, 'We have found the Messiah'\" (John 1:41 ESV). \"He brought him to Jesus\" (1:42 ESV). Simon became Peter." },
+            { text: "go with them", ref: "Mark 6:7", tip: "Jesus \"called the twelve and began to send them out two by two\" (Mark 6:7 ESV). Take them along when you visit a friend, before you send them alone." },
+            { text: "Who do you know who is still far?", tip: "It points them back to the first row, to a person they already love. Pray for that person together." },
+            { text: "Master Plan of Evangelism", ref: "R. Coleman", tip: "Robert Coleman looks at how Jesus trained a few people who then trained others (The Master Plan of Evangelism, 1963). It is short, and good to read together." }
+          ],
+          key: { lines: ["Go therefore and make disciples", "of all nations."], ref: "Matthew 28:19", tip: "\"Go therefore and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit\" (Matthew 28:19 ESV). Jesus adds a promise: \"I am with you always, to the end of the age\" (28:20 ESV)." } }
+      ]
+    }
+  ];
+
+  TwelveBoxes.draw({
+    path: "evangelism",
+    layout: "roster",
+    name: "Come and see, in twelve boxes",
+    title: ["Come and see ", "in twelve boxes"],
+    meta: ["EVANGELISM", "12 PLACES A PERSON CAN BE"],
+    label: "Twelve places a person can be on the way to Jesus, in four rows from far to new believer, each with someone in the Bible like them, what to do, a question to ask, a book and a verse to share, drawn as a grid of twelve boxes",
+    verse: { text: "I planted, Apollos watered, but God gave the growth.", ref: "1 Corinthians 3:6" },
+    cols: COLS,
+    fields: FIELDS,
+    keyLabel: "Share",
+    // The four levels: the names, then what a person there might say, then the four lines, then
+    // the verse to share.
+    levels: ["Places", "Words", "Steps", "All"],
+    pitch: 24,
+    // As tall as the timeline sheets, so every sheet has the same shape (twelve.js, renderRoster).
+    height: 1340,
+    rows
+  });
+</script>
+</body>
+</html>

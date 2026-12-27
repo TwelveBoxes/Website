@@ -15,7 +15,7 @@ CHROME="/c/Program Files/Google/Chrome/Application/chrome.exe"
 PROFILE="$(cygpath -w "$TEMP")\\twelve-shot"
 # Start from an empty profile each time, so Chrome cannot reuse an old copy of a page or stylesheet.
 rm -rf "$TEMP/twelve-shot"
-for p in bible history gospels church revelation church-history teachings help worship apologetics tribes disciples nations gates feasts temple breastpiece parables prophecies home; do
+for p in bible history gospels church revelation church-history teachings help worship apologetics evangelism tribes disciples nations gates feasts temple breastpiece parables prophecies home; do
   if [ "$p" = home ]; then url="http://localhost:8123/?public"; else url="http://localhost:8123/$p/?card"; fi
   out="$(cygpath -w "$PWD/assets/share/$p.png")"
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
@@ -28,7 +28,7 @@ done
 # in color, and in dark ink for visitors whose browser is in dark mode (-dark.webp). The Bible's is larger, since it stands at the top of the page. Add a sheet here when it
 # is finished (LIVE in assets/site.js).
 mkdir -p assets/pages
-for p in bible church-history teachings help worship; do
+for p in bible history gospels church revelation church-history tribes disciples nations gates feasts temple breastpiece parables prophecies teachings help worship apologetics evangelism; do
   if [ "$p" = bible ]; then size=1000,1500; else size=500,750; fi
   for ink in color dark; do
     if [ "$ink" = dark ]; then name="$p-dark"; else name="$p"; fi

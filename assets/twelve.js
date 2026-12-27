@@ -81,6 +81,7 @@
     help: "2026.12.21.1",
     worship: "2026.12.21.1",
     apologetics: "2026.12.16.1",
+    evangelism: "2026.12.27",
     tribes: "2026.12.1.1",
     disciples: "2026.12.1.1",
     nations: "2026.12.1.1",
